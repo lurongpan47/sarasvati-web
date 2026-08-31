@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sarasvati.world/sitemap-index.xml

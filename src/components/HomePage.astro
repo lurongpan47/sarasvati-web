@@ -1,0 +1,142 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Local link prefix (empty for zh, /en or /ja for others)
+const p = lang === 'zh' ? '' : `/${lang}`;
+
+// Charter principles
+const principles = [1, 2, 3, 4, 5, 6].map((i) => ({
+  n: i,
+  name: t(`charter.principle.${i}.name` as any),
+  body: t(`charter.principle.${i}.body` as any),
+}));
+
+// Help roles
+const helpRoles = [1, 2, 3, 4, 5].map((i) => ({
+  n: i,
+  name: t(`help.role.${i}.name` as any),
+  body: t(`help.role.${i}.body` as any),
+}));
+
+// Roadmap phases
+const phases = [1, 2, 3, 4].map((i) => ({
+  n: i,
+  name: t(`roadmap.phase.${i}.name` as any),
+  body: t(`roadmap.phase.${i}.body` as any),
+}));
+
+const repoRoot = 'https://github.com/lurongpan47/Sarasvati';
+const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
+---
+
+<section class="hero">
+  <div class="container">
+    <h1 class="hero-title">{t('hero.title')}</h1>
+    <p class="hero-subtitle">{t('hero.subtitle')}</p>
+    <p class="hero-tagline">{t('hero.tagline')}</p>
+    <div class="btn-row">
+      <a class="btn" href="#charter">{t('hero.cta.charter')} →</a>
+      <a class="btn btn-ghost" href="#help">{t('hero.cta.help')} →</a>
+    </div>
+  </div>
+</section>
+
+<section id="charter">
+  <div class="container">
+    <h2 class="section-title">{t('charter.title')}</h2>
+    <p class="section-intro">{t('charter.intro')}</p>
+    <div class="item-grid three">
+      {principles.map((p) => (
+        <article class="item-card">
+          <span class="num">{String(p.n).padStart(2, '0')}</span>
+          <h3>{p.name}</h3>
+          <p>{p.body}</p>
+        </article>
+      ))}
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/charter/BUDDHIST-AI-CHARTER.md`} rel="noopener">{t('charter.cta')} ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="container">
+    <h2 class="section-title">{t('canon.title')}</h2>
+    <p class="section-intro">{t('canon.intro')}</p>
+    <div class="banner-block">
+      <img
+        src={`${repoRaw}/docs/timeline-banner-3lang.png`}
+        alt={t('canon.banner.alt')}
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="banner-caption">{t('canon.banner.alt')}</div>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href={`${repoRoot}/raw/main/docs/Global-Buddhist-Canon-Transmission-Timeline.pdf`} rel="noopener">{t('canon.pdf')} ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="network">
+  <div class="container">
+    <h2 class="section-title">{t('network.title')}</h2>
+    <p class="section-intro">{t('network.intro')}</p>
+    <div class="btn-row">
+      <a class="btn" href="/network/" rel="noopener">{t('network.cta')} →</a>
+    </div>
+  </div>
+</section>
+
+<section id="help">
+  <div class="container">
+    <h2 class="section-title">{t('help.title')}</h2>
+    <p class="section-intro">{t('help.intro')}</p>
+    <div class="item-grid">
+      {helpRoles.map((r) => (
+        <article class="item-card">
+          <h3>{r.name}</h3>
+          <p>{r.body}</p>
+        </article>
+      ))}
+    </div>
+    <div class="btn-row">
+      <a class="btn" href={`${repoRoot}/blob/main/CALL-FOR-HELP.md`} rel="noopener">{t('help.cta')} ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="container">
+    <h2 class="section-title">{t('roadmap.title')}</h2>
+    <p class="section-intro">{t('roadmap.intro')}</p>
+    <div class="item-grid">
+      {phases.map((ph) => (
+        <article class="item-card">
+          <h3>{ph.name}</h3>
+          <p>{ph.body}</p>
+        </article>
+      ))}
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/ROADMAP.md`} rel="noopener">{t('roadmap.cta')} ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">{t('footer.contact')}</h2>
+    <p class="section-intro">{t('footer.contact.body')}</p>
+    <div class="btn-row">
+      <a class="btn" href={`${repoRoot}/issues`} rel="noopener">GitHub Issues ↗</a>
+    </div>
+  </div>
+</section>

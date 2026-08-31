@@ -1,0 +1,28 @@
+---
+// Network graph page — iframes the GitHub-hosted interactive HTML
+import Layout from '../../layouts/Layout.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Use GitHub raw via jsDelivr / GH Pages for interactive HTML embedding
+// jsDelivr converts githubusercontent to a proper CDN URL
+const networkUrl = 'https://cdn.jsdelivr.net/gh/lurongpan47/Sarasvati@main/docs/buddhas-bodhisattvas-network.html';
+---
+<Layout title={t('network.title') + ' · Sarasvatī'}>
+  <section style="padding: 3rem 0 1.5rem;">
+    <div class="container">
+      <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">{t('network.title')}</h1>
+      <p style="color: var(--fg-soft); max-width: 68ch;">{t('network.intro')}</p>
+    </div>
+  </section>
+  <div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel);">
+    <iframe
+      src={networkUrl}
+      title={t('network.title')}
+      loading="lazy"
+      style="width: 100%; height: 82vh; min-height: 640px; border: 0; display: block; background: white;"
+    ></iframe>
+  </div>
+</Layout>
