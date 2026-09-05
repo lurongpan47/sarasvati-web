@@ -11,12 +11,16 @@ const t = useTranslations(lang);
 const title = Astro.props.title ?? t('meta.title');
 const description = Astro.props.description ?? t('meta.description');
 
-// Language switcher paths
+// Language switcher paths (en is default, served at root)
 const currentPath = Astro.url.pathname;
-const pathWithoutLang = currentPath.replace(/^\/(en|ja)\/?/, '/');
+const pathWithoutLang = currentPath.replace(/^\/(zh|bo|de|fr|it|ja)\/?/, '/');
 const langPaths: Record<Lang, string> = {
-  zh: pathWithoutLang,
-  en: '/en' + pathWithoutLang,
+  en: pathWithoutLang,
+  zh: '/zh' + pathWithoutLang,
+  bo: '/bo' + pathWithoutLang,
+  de: '/de' + pathWithoutLang,
+  fr: '/fr' + pathWithoutLang,
+  it: '/it' + pathWithoutLang,
   ja: '/ja' + pathWithoutLang,
 };
 ---
@@ -42,26 +46,30 @@ const langPaths: Record<Lang, string> = {
     <meta name="generator" content={Astro.generator} />
 
     {/* hreflang for i18n SEO */}
-    <link rel="alternate" hreflang="zh" href={new URL(langPaths.zh, Astro.site).toString()} />
     <link rel="alternate" hreflang="en" href={new URL(langPaths.en, Astro.site).toString()} />
+    <link rel="alternate" hreflang="zh" href={new URL(langPaths.zh, Astro.site).toString()} />
+    <link rel="alternate" hreflang="bo" href={new URL(langPaths.bo, Astro.site).toString()} />
+    <link rel="alternate" hreflang="de" href={new URL(langPaths.de, Astro.site).toString()} />
+    <link rel="alternate" hreflang="fr" href={new URL(langPaths.fr, Astro.site).toString()} />
+    <link rel="alternate" hreflang="it" href={new URL(langPaths.it, Astro.site).toString()} />
     <link rel="alternate" hreflang="ja" href={new URL(langPaths.ja, Astro.site).toString()} />
-    <link rel="alternate" hreflang="x-default" href={new URL(langPaths.zh, Astro.site).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL(langPaths.en, Astro.site).toString()} />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
 
     <header class="site-header">
       <div class="container header-inner">
-        <a href={lang === 'zh' ? '/' : `/${lang}/`} class="brand">
+        <a href={lang === 'en' ? '/' : `/${lang}/`} class="brand">
           <span class="brand-mark">श्री</span>
           <span class="brand-text">Sarasvatī</span>
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a href={`${lang === 'zh' ? '' : '/' + lang}/#charter`}>{t('nav.charter')}</a>
-          <a href={`${lang === 'zh' ? '' : '/' + lang}/#timeline`}>{t('nav.timeline')}</a>
-          <a href={`${lang === 'zh' ? '' : '/' + lang}/#network`}>{t('nav.network')}</a>
-          <a href={`${lang === 'zh' ? '' : '/' + lang}/#help`}>{t('nav.help')}</a>
-          <a href={`${lang === 'zh' ? '' : '/' + lang}/#roadmap`}>{t('nav.roadmap')}</a>
+          <a href={`${lang === 'en' ? '' : '/' + lang}/#charter`}>{t('nav.charter')}</a>
+          <a href={`${lang === 'en' ? '' : '/' + lang}/#timeline`}>{t('nav.timeline')}</a>
+          <a href={`${lang === 'en' ? '' : '/' + lang}/#network`}>{t('nav.network')}</a>
+          <a href={`${lang === 'en' ? '' : '/' + lang}/#help`}>{t('nav.help')}</a>
+          <a href={`${lang === 'en' ? '' : '/' + lang}/#roadmap`}>{t('nav.roadmap')}</a>
           <a href="https://github.com/lurongpan47/Sarasvati" rel="noopener" class="nav-github">{t('nav.github')} ↗</a>
         </nav>
         <div class="lang-switch" aria-label="Language">
@@ -120,6 +128,10 @@ const langPaths: Record<Lang, string> = {
         scroll-behavior: smooth;
       }
       html[lang="zh"], html[lang="ja"] { font-feature-settings: "palt"; }
+      html[lang="bo"] {
+        font-family: "Noto Sans Tibetan", "Kailasa", "Himalaya", "Jomolhari", "Microsoft Himalaya", var(--font-body);
+        line-height: 1.9;
+      }
 
       body { margin: 0; line-height: 1.65; font-size: 16.5px; }
 
@@ -174,8 +186,14 @@ const langPaths: Record<Lang, string> = {
       .site-nav a:hover, .site-nav a:focus-visible { color: var(--fg); }
       .nav-github { color: var(--fg) !important; }
 
-      .lang-switch { display: flex; gap: 0.35rem; font-size: 0.85rem; margin-left: auto; }
-      .lang-link { text-decoration: none; padding: 0.2rem 0.5rem; color: var(--fg-mute); border-radius: 2px; }
+      .lang-switch {
+        display: flex; gap: 0.15rem; font-size: 0.8rem;
+        margin-left: auto;
+        flex-wrap: wrap; justify-content: flex-end;
+        max-width: 55%;
+      }
+      .lang-link { text-decoration: none; padding: 0.15rem 0.4rem; color: var(--fg-mute); border-radius: 2px; white-space: nowrap; }
+      .lang-link[lang="bo"] { font-family: "Noto Sans Tibetan", "Kailasa", "Himalaya", "Jomolhari", serif; font-size: 0.9rem; line-height: 1; }
       .lang-link.active { color: var(--fg); background: var(--line-soft); }
       .lang-link:hover { color: var(--fg); }
 

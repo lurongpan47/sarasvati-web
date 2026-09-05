@@ -1,7 +1,15 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import HomePage from '../../components/HomePage.astro';
+// Redirect /en/ → / (English is now the default locale served at root)
 ---
-<Layout>
-  <HomePage lang="en" />
-</Layout>
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0; url=/" />
+    <link rel="canonical" href="https://sarasvati.world/" />
+    <title>Sarasvatī</title>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/">Sarasvatī</a> …</p>
+  </body>
+</html>

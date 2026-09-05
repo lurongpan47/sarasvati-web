@@ -7,8 +7,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Local link prefix (empty for zh, /en or /ja for others)
-const p = lang === 'zh' ? '' : `/${lang}`;
+// Local link prefix (empty for en default, /<lang> for others)
+const p = lang === 'en' ? '' : `/${lang}`;
 
 // Charter principles
 const principles = [1, 2, 3, 4, 5, 6].map((i) => ({

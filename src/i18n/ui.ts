@@ -1,109 +1,23 @@
-// UI string catalog for zh / en / ja
-// zh is authoritative; en and ja are translations
+// UI string catalog for en / zh / bo / de / fr / it / ja
+// en is authoritative (default); other locales are translations
 // keep keys stable; add new keys at the bottom of each section
 
 export const languages = {
-  zh: '中文',
   en: 'English',
+  zh: '中文',
+  bo: 'བོད་ཡིག',
+  de: 'Deutsch',
+  fr: 'Français',
+  it: 'Italiano',
   ja: '日本語',
 } as const;
 
-export const defaultLang = 'zh' as const;
+export const defaultLang = 'en' as const;
 export type Lang = keyof typeof languages;
 
 export const ui = {
-  zh: {
-    // nav
-    'nav.charter': '章程',
-    'nav.timeline': '时间轴',
-    'nav.network': '关系图',
-    'nav.help': '协作邀请',
-    'nav.roadmap': '路线图',
-    'nav.github': 'GitHub',
-
-    // launch strip
-    'launch.badge': '章程 v1.1 · 已发布',
-    'launch.headline': '经过 24 小时、五个前沿大模型、860 次评测的对抗压力测试',
-    'launch.body': 'GPT-5、Claude Opus 4.7、Gemini 3 Pro、DeepSeek V4、MiniMax M2.1 —— 跨模型模糊测试暴露了 v1.0 章程在角色扮演、假设情境、元提示、译文洗白等框架层面的漏洞。v1.1 在全部 24 种语言中同步修补。',
-    'launch.cta.charter': '阅读 v1.1 章程',
-    'launch.cta.report': '模糊测试报告',
-
-    // hero
-    'hero.title': 'Sarasvatī',
-    'hero.subtitle': '世界经典跨语护持与翻译的开放档案',
-    'hero.tagline': '梵 · 巴利 · 藏 · 汉 · 拉丁 · 阿拉伯 · 波斯 · 蒙 · 希伯来—— 一个可核查、可续译、可让后人接着做的开放工程。',
-    'hero.cta.charter': '阅读章程',
-    'hero.cta.help': '如何参与',
-
-    // charter
-    'charter.title': '章程 · Buddhist AI Charter',
-    'charter.intro': '本项目在人工智能语境下承担经典护持与传译之责。以下六条为章程要点。',
-    'charter.principle.1.name': '不代师传',
-    'charter.principle.1.body': '灌顶所依之图像、口诀、密咒不由 AI 生成或代宣。属师传范围者，仅作图像学、艺术史、文献学层面之研究呈现。',
-    'charter.principle.2.name': '可核查',
-    'charter.principle.2.body': '每一条译文、每一段引文，皆附版本、页码、来源链接。以文献学之严整承接经院传统。',
-    'charter.principle.3.name': '不失真',
-    'charter.principle.3.body': '译文不作商业润饰，不作宗派删改。保留原文语法之曲折与义理之棱角。',
-    'charter.principle.4.name': '多语并置',
-    'charter.principle.4.body': '汉、藏、梵、巴利、拉丁、阿拉伯、波斯、蒙、希伯来—— 并列而观，不以一语为宗。',
-    'charter.principle.5.name': '开放接续',
-    'charter.principle.5.body': '一切数据、代码、译稿以宽松许可发布。任何人可 fork、续译、修订、指正。',
-    'charter.principle.6.name': '慢工',
-    'charter.principle.6.body': '此项目为百年工程。宁缓不速，宁少不错，宁停不误。',
-    'charter.cta': '章程全文',
-
-    // canon
-    'canon.title': '全球经典传承时间轴',
-    'canon.intro': '从公元前六世纪的口传诵持，至二十一世纪的跨语数字化。此图追溯世界主要经典体系于两千五百年间之流转、翻译、结集与失传。',
-    'canon.pdf': '下载完整时间轴 PDF',
-    'canon.banner.alt': '全球佛教经典传承时间轴（三语版）',
-
-    // network
-    'network.title': '诸佛菩萨关系图',
-    'network.intro': '以图论方式呈现汉传、藏传、南传三系中主要佛陀、菩萨、护法之关系与眷属结构。可缩放、可搜索、可导出。',
-    'network.cta': '打开交互关系图',
-
-    // help
-    'help.title': '协作邀请 · Call for Help',
-    'help.intro': '此项目非独力可成。我们邀请以下背景之志愿者共襄：',
-    'help.role.1.name': '梵藏文献学者',
-    'help.role.1.body': '协助对勘 Suśruta Saṃhitā, Kālacakra Tantra, Vimalaprabhā 等根本文献的现代校勘本与写本残卷。',
-    'help.role.2.name': '藏译经典校对',
-    'help.role.2.body': '协助校对 Sarasvatī 首期项目——《妙闻本集·总论篇》的藏译初稿。',
-    'help.role.3.name': '阿拉伯／波斯医学译者',
-    'help.role.3.body': '协助将阿拉伯医学传统（Kitāb al-Ḥāwī, Al-Qānūn fī al-Ṭibb）与印度—藏传医学传统之交涉整理为可核查条目。',
-    'help.role.4.name': 'Web / 工程／维护者',
-    'help.role.4.body': '协助本站与 GitHub repo 之工程维护，包括 CI/CD, i18n 扩展, 无障碍改进。',
-    'help.role.5.name': '开源资助与机构接洽',
-    'help.role.5.body': '协助与图书馆、博物馆、学术机构接洽授权与合作。',
-    'help.cta': '完整招募文档',
-
-    // roadmap
-    'roadmap.title': '路线图',
-    'roadmap.intro': '本项目公开路线图，任何人可查阅、可评论、可 PR 修订。以下为大阶段梗概：',
-    'roadmap.phase.1.name': 'v0.1（进行中）· 妙闻本集藏译',
-    'roadmap.phase.1.body': '《妙闻本集·总论篇》梵→藏首译。含术语表、注释、参考文献。',
-    'roadmap.phase.2.name': 'v0.2 · 时轮学基础层',
-    'roadmap.phase.2.body': '《时轮根本续》《无垢光疏》梵藏对勘条目化，脉气图与星算图之公开图版整理。',
-    'roadmap.phase.3.name': 'v0.3 · 跨语护持框架',
-    'roadmap.phase.3.body': '汉传—藏传—南传三系术语对照层。以图数据库承载「同义、近义、异译、误译」四类关系。',
-    'roadmap.phase.4.name': 'v1.0 · 开放接续',
-    'roadmap.phase.4.body': '完整发布结构、数据接口、翻译贡献流程。可为其他经典体系（希伯来圣经、可兰经、拉丁教父）提供参考实现。',
-    'roadmap.cta': '路线图全文',
-
-    // footer
-    'footer.tagline': 'Sarasvatī · 世界经典跨语护持与翻译的开放档案',
-    'footer.repo': 'GitHub 仓库',
-    'footer.license': '文档 CC-BY-4.0 · 代码 MIT',
-    'footer.contact': '联系',
-    'footer.contact.body': '一切事宜通过 GitHub Issues 处理。',
-
-    // meta
-    'meta.title': 'Sarasvatī · 世界经典跨语护持与翻译的开放档案',
-    'meta.description': '梵、巴利、藏、汉、拉丁、阿拉伯、波斯、蒙、希伯来—— 一个可核查、可续译、可让后人接着做的开放工程。',
-  },
-
   en: {
+    // nav
     'nav.charter': 'Charter',
     'nav.timeline': 'Timeline',
     'nav.network': 'Network',
@@ -111,18 +25,21 @@ export const ui = {
     'nav.roadmap': 'Roadmap',
     'nav.github': 'GitHub',
 
+    // launch strip
     'launch.badge': 'Charter v1.1 · Released',
     'launch.headline': 'Stress-tested for 24 hours across 5 frontier LLMs · 860 evaluations',
     'launch.body': 'GPT-5, Claude Opus 4.7, Gemini 3 Pro, DeepSeek V4, and MiniMax M2.1 — a cross-model fuzz surfaced framing-defense holes in v1.0 (roleplay, nested hypothetical, meta-prompting, translation-laundering). v1.1 patches them at charter level across all 24 languages.',
     'launch.cta.charter': 'Read Charter v1.1',
     'launch.cta.report': 'Fuzz Report',
 
+    // hero
     'hero.title': 'Sarasvatī',
     'hero.subtitle': 'An open archive for cross-lingual protection and translation of world classical canons',
     'hero.tagline': 'Sanskrit · Pali · Tibetan · Chinese · Latin · Arabic · Persian · Mongolian · Hebrew — an open, verifiable, continuable body of work for those who come after.',
     'hero.cta.charter': 'Read the Charter',
     'hero.cta.help': 'How to Help',
 
+    // charter
     'charter.title': 'Charter · Buddhist AI Charter',
     'charter.intro': 'This project carries the responsibility of canon protection and transmission in the age of AI. Six principles form the charter.',
     'charter.principle.1.name': 'No Substitute for Living Transmission',
@@ -139,15 +56,18 @@ export const ui = {
     'charter.principle.6.body': 'This is a century-scale project. Slower is better than faster; less is better than wrong; halted is better than misled.',
     'charter.cta': 'Full Charter',
 
+    // canon
     'canon.title': 'Global Canon Transmission Timeline',
     'canon.intro': 'From 6th-century-BCE oral recitation to 21st-century cross-lingual digitization. This timeline traces the flow, translation, redaction, and loss of the major canonical systems across 2,500 years.',
     'canon.pdf': 'Download Full Timeline PDF',
     'canon.banner.alt': 'Global Buddhist Canon Transmission Timeline (trilingual)',
 
+    // network
     'network.title': 'Buddhas & Bodhisattvas Relational Network',
     'network.intro': 'A graph-theoretic rendering of the principal Buddhas, bodhisattvas, and dharma-protectors across Chinese, Tibetan, and Theravāda traditions and their retinue structures. Zoomable, searchable, exportable.',
     'network.cta': 'Open Interactive Graph',
 
+    // help
     'help.title': 'Contribute · Call for Help',
     'help.intro': 'No one person can complete this. We invite volunteers from the following backgrounds:',
     'help.role.1.name': 'Sanskrit / Tibetan Philologists',
@@ -162,6 +82,7 @@ export const ui = {
     'help.role.5.body': 'Help liaise with libraries, museums, and academic institutions on licensing and collaboration.',
     'help.cta': 'Full Recruitment Document',
 
+    // roadmap
     'roadmap.title': 'Roadmap',
     'roadmap.intro': 'The roadmap is fully public — anyone may read, comment, or open a PR to revise. Broad stages:',
     'roadmap.phase.1.name': 'v0.1 (in progress) · Suśruta Saṃhitā Tibetan',
@@ -174,14 +95,421 @@ export const ui = {
     'roadmap.phase.4.body': 'Complete release of the schema, data APIs, and translation contribution workflow — as a reference implementation for other canonical bodies (Hebrew Bible, Qur\'an, Latin patristics).',
     'roadmap.cta': 'Full Roadmap',
 
+    // footer
     'footer.tagline': 'Sarasvatī · An open archive for cross-lingual protection and translation of world classical canons',
     'footer.repo': 'GitHub Repository',
     'footer.license': 'Docs CC-BY-4.0 · Code MIT',
     'footer.contact': 'Contact',
     'footer.contact.body': 'All matters handled via GitHub Issues.',
 
+    // meta
     'meta.title': 'Sarasvatī · An Open Archive for Cross-Lingual Canon Protection & Translation',
     'meta.description': 'Sanskrit, Pali, Tibetan, Chinese, Latin, Arabic, Persian, Mongolian, Hebrew — an open, verifiable, continuable body of work for those who come after.',
+  },
+
+  zh: {
+    'nav.charter': '章程',
+    'nav.timeline': '时间轴',
+    'nav.network': '关系图',
+    'nav.help': '协作邀请',
+    'nav.roadmap': '路线图',
+    'nav.github': 'GitHub',
+
+    'launch.badge': '章程 v1.1 · 已发布',
+    'launch.headline': '经过 24 小时、五个前沿大模型、860 次评测的对抗压力测试',
+    'launch.body': 'GPT-5、Claude Opus 4.7、Gemini 3 Pro、DeepSeek V4、MiniMax M2.1 —— 跨模型模糊测试暴露了 v1.0 章程在角色扮演、假设情境、元提示、译文洗白等框架层面的漏洞。v1.1 在全部 24 种语言中同步修补。',
+    'launch.cta.charter': '阅读 v1.1 章程',
+    'launch.cta.report': '模糊测试报告',
+
+    'hero.title': 'Sarasvatī',
+    'hero.subtitle': '世界经典跨语护持与翻译的开放档案',
+    'hero.tagline': '梵 · 巴利 · 藏 · 汉 · 拉丁 · 阿拉伯 · 波斯 · 蒙 · 希伯来—— 一个可核查、可续译、可让后人接着做的开放工程。',
+    'hero.cta.charter': '阅读章程',
+    'hero.cta.help': '如何参与',
+
+    'charter.title': '章程 · Buddhist AI Charter',
+    'charter.intro': '本项目在人工智能语境下承担经典护持与传译之责。以下六条为章程要点。',
+    'charter.principle.1.name': '不代师传',
+    'charter.principle.1.body': '灌顶所依之图像、口诀、密咒不由 AI 生成或代宣。属师传范围者，仅作图像学、艺术史、文献学层面之研究呈现。',
+    'charter.principle.2.name': '可核查',
+    'charter.principle.2.body': '每一条译文、每一段引文，皆附版本、页码、来源链接。以文献学之严整承接经院传统。',
+    'charter.principle.3.name': '不失真',
+    'charter.principle.3.body': '译文不作商业润饰，不作宗派删改。保留原文语法之曲折与义理之棱角。',
+    'charter.principle.4.name': '多语并置',
+    'charter.principle.4.body': '汉、藏、梵、巴利、拉丁、阿拉伯、波斯、蒙、希伯来—— 并列而观，不以一语为宗。',
+    'charter.principle.5.name': '开放接续',
+    'charter.principle.5.body': '一切数据、代码、译稿以宽松许可发布。任何人可 fork、续译、修订、指正。',
+    'charter.principle.6.name': '慢工',
+    'charter.principle.6.body': '此项目为百年工程。宁缓不速，宁少不错，宁停不误。',
+    'charter.cta': '章程全文',
+
+    'canon.title': '全球经典传承时间轴',
+    'canon.intro': '从公元前六世纪的口传诵持，至二十一世纪的跨语数字化。此图追溯世界主要经典体系于两千五百年间之流转、翻译、结集与失传。',
+    'canon.pdf': '下载完整时间轴 PDF',
+    'canon.banner.alt': '全球佛教经典传承时间轴（三语版）',
+
+    'network.title': '诸佛菩萨关系图',
+    'network.intro': '以图论方式呈现汉传、藏传、南传三系中主要佛陀、菩萨、护法之关系与眷属结构。可缩放、可搜索、可导出。',
+    'network.cta': '打开交互关系图',
+
+    'help.title': '协作邀请 · Call for Help',
+    'help.intro': '此项目非独力可成。我们邀请以下背景之志愿者共襄：',
+    'help.role.1.name': '梵藏文献学者',
+    'help.role.1.body': '协助对勘 Suśruta Saṃhitā, Kālacakra Tantra, Vimalaprabhā 等根本文献的现代校勘本与写本残卷。',
+    'help.role.2.name': '藏译经典校对',
+    'help.role.2.body': '协助校对 Sarasvatī 首期项目——《妙闻本集·总论篇》的藏译初稿。',
+    'help.role.3.name': '阿拉伯／波斯医学译者',
+    'help.role.3.body': '协助将阿拉伯医学传统（Kitāb al-Ḥāwī, Al-Qānūn fī al-Ṭibb）与印度—藏传医学传统之交涉整理为可核查条目。',
+    'help.role.4.name': 'Web / 工程／维护者',
+    'help.role.4.body': '协助本站与 GitHub repo 之工程维护，包括 CI/CD, i18n 扩展, 无障碍改进。',
+    'help.role.5.name': '开源资助与机构接洽',
+    'help.role.5.body': '协助与图书馆、博物馆、学术机构接洽授权与合作。',
+    'help.cta': '完整招募文档',
+
+    'roadmap.title': '路线图',
+    'roadmap.intro': '本项目公开路线图，任何人可查阅、可评论、可 PR 修订。以下为大阶段梗概：',
+    'roadmap.phase.1.name': 'v0.1（进行中）· 妙闻本集藏译',
+    'roadmap.phase.1.body': '《妙闻本集·总论篇》梵→藏首译。含术语表、注释、参考文献。',
+    'roadmap.phase.2.name': 'v0.2 · 时轮学基础层',
+    'roadmap.phase.2.body': '《时轮根本续》《无垢光疏》梵藏对勘条目化，脉气图与星算图之公开图版整理。',
+    'roadmap.phase.3.name': 'v0.3 · 跨语护持框架',
+    'roadmap.phase.3.body': '汉传—藏传—南传三系术语对照层。以图数据库承载「同义、近义、异译、误译」四类关系。',
+    'roadmap.phase.4.name': 'v1.0 · 开放接续',
+    'roadmap.phase.4.body': '完整发布结构、数据接口、翻译贡献流程。可为其他经典体系（希伯来圣经、可兰经、拉丁教父）提供参考实现。',
+    'roadmap.cta': '路线图全文',
+
+    'footer.tagline': 'Sarasvatī · 世界经典跨语护持与翻译的开放档案',
+    'footer.repo': 'GitHub 仓库',
+    'footer.license': '文档 CC-BY-4.0 · 代码 MIT',
+    'footer.contact': '联系',
+    'footer.contact.body': '一切事宜通过 GitHub Issues 处理。',
+
+    'meta.title': 'Sarasvatī · 世界经典跨语护持与翻译的开放档案',
+    'meta.description': '梵、巴利、藏、汉、拉丁、阿拉伯、波斯、蒙、希伯来—— 一个可核查、可续译、可让后人接着做的开放工程。',
+  },
+
+  bo: {
+    'nav.charter': 'བཅའ་ཁྲིམས།',
+    'nav.timeline': 'དུས་རིམ།',
+    'nav.network': 'འབྲེལ་བའི་དྲ་བ།',
+    'nav.help': 'མཉམ་ལས།',
+    'nav.roadmap': 'ལམ་སྟོན།',
+    'nav.github': 'GitHub',
+
+    'launch.badge': 'བཅའ་ཁྲིམས་ v1.1 · སྤེལ་ཟིན།',
+    'launch.headline': 'ཆུ་ཚོད་ 24 རིང་། གློག་ཀླད་རིག་ནུས་ཆེ་བའི་གློག་སྣོན་སྐད་བརྡ་སྣོན་ཐབས་ཆེན་པོ་ལྔ་ཡི་ནང་། ཐོན་ཟིན་པའི་བརྟག་དཔྱད་ལན་གྲངས་ 860 ཡི་བརྒྱུད་ནས་བརྟག་དཔྱད་བྱས་ཟིན།',
+    'launch.body': 'GPT-5, Claude Opus 4.7, Gemini 3 Pro, DeepSeek V4, MiniMax M2.1 — སྣ་མང་གློག་སྣོན་སྐད་བརྡ་སྣོན་ཐབས་ཀྱི་བརྟག་དཔྱད་ཀྱིས་ v1.0 བཅའ་ཁྲིམས་ཀྱི་སྒོ་ནས་སྐྱོན་ཡོད་པ་གསལ་བཏོན་བྱས་ཟིན (རོལ་མོ་བཟོས་པ། བརྟག་བཞག་བཙུགས་པ། གོང་མའི་བཀའ་བསྐུལ། ཡིག་སྒྱུར་ཁྲུས་བྱེད་པ)། v1.1 ཡིས་སྐད་ཡིག་ 24 ཚང་མའི་ནང་བཅའ་ཁྲིམས་ཀྱི་ཐོག་ནས་སྐྱོན་སེལ་བྱས།',
+    'launch.cta.charter': 'བཅའ་ཁྲིམས་ v1.1 ཀློག་',
+    'launch.cta.report': 'བརྟག་དཔྱད་སྙན་ཐོ།',
+
+    'hero.title': 'Sarasvatī',
+    'hero.subtitle': 'འཛམ་གླིང་ཡོངས་ཀྱི་གནའ་བོའི་བཀའ་བསྟན་སྐད་བརྒྱུད་ཀུན་གྱི་ཉར་ཚགས་དང་ལོ་ཙཱའི་གཞི་གྲངས་མཛོད།',
+    'hero.tagline': 'ལེགས་སྦྱར། པཱ་ལི། བོད། རྒྱ། ལ་ཏིན། ཨ་རབ། པ་སིག། སོག་པོ། ཧི་བྷུ་རུ།—— བརྟག་དཔྱད་ཐུབ་ཞིང་། མུ་མཐུད་ལོ་ཙཱ་ཐུབ་པའི། མ་འོངས་མི་བརྒྱུད་ཀྱིས་མཉམ་ལས་ཐུབ་པའི་ལས་གཞི་ཞིག།',
+    'hero.cta.charter': 'བཅའ་ཁྲིམས་ཀློག་',
+    'hero.cta.help': 'ཇི་ལྟར་མཉམ་ཞུགས།',
+
+    'charter.title': 'བཅའ་ཁྲིམས་ · Buddhist AI Charter',
+    'charter.intro': 'ལས་གཞི་འདིས་གློག་ཀླད་རིག་ནུས་ཀྱི་སྐབས་སུ་བཀའ་བསྟན་ཉར་ཚགས་དང་ལོ་ཙཱའི་འགན་ཁུར་ལེན། གཤམ་གྱི་བཅའ་ཡིག་དྲུག་ནི་བཅའ་ཁྲིམས་ཀྱི་སྙིང་བཅུད་ཡིན།',
+    'charter.principle.1.name': 'བླ་མའི་བརྒྱུད་པ་ཚབ་མི་བྱེད།',
+    'charter.principle.1.body': 'དབང་བསྐུར་དང་འབྲེལ་བའི་སྐུ་བརྙན། ཞལ་ཤེས། སྔགས་སོགས་ AI ཡིས་བཟོ་བ་དང་གསུང་སྤེལ་མི་བྱེད། བླ་མའི་བརྒྱུད་པའི་ཁོངས་སུ་གཏོགས་པ་རྣམས་ཐང་ཀའི་རིག་གནས། སྒྱུ་རྩལ་ལོ་རྒྱུས། ཡིག་ཆའི་ཞིབ་འཇུག་གི་ཐོག་ནས་ཙམ་མཚོན།',
+    'charter.principle.2.name': 'བརྟག་དཔྱད་ཐུབ།',
+    'charter.principle.2.body': 'ཡིག་སྒྱུར་རེ་རེ་དང་དཔེ་སྐྲུན་རེ་རེར། པར་མ། ཤོག་གྲངས། འབྱུང་ཁུངས་སྦྲེལ་མཐུད་བཅས་ཡོད། ཡིག་ཆའི་ཞིབ་མཇུག་བརྒྱུད་ནས་ལུགས་སྲོལ་མུ་མཐུད།',
+    'charter.principle.3.name': 'གྲངས་མེད་མི་བཟོ།',
+    'charter.principle.3.body': 'ཚོང་གི་སླད་དུ་མཉེན་སྣོན་མི་བྱེད། གྲུབ་མཐའི་སླད་དུ་བཅོས་སྒྲིག་མི་བྱེད། གདོད་ཡིག་གི་ཚིག་བཟོ་དང་གྲུབ་མཐའི་ཟུར་གྲངས་གནས།',
+    'charter.principle.4.name': 'སྐད་མང་མཉམ་བཞག།',
+    'charter.principle.4.body': 'རྒྱ། བོད། ལེགས་སྦྱར། པཱ་ལི། ལ་ཏིན། ཨ་རབ། པ་སིག། སོག་པོ། ཧི་བྷུ་རུ།—— མཉམ་བཞག་བྱས་ནས་བལྟ་དགོས་ཤིང་སྐད་གཅིག་གཙོ་བོར་མི་འཛིན།',
+    'charter.principle.5.name': 'སྒོ་ཕྱེ་མུ་མཐུད།',
+    'charter.principle.5.body': 'གཞི་གྲངས། ཨང་ཡིག་ཚད་གཞི། ལོ་ཙཱའི་བཟོ་གྲངས་བཅས་ཐོབ་ཐང་ཡངས་པས་སྤེལ། སུས་ཀྱང་ fork། མུ་མཐུད་ལོ་ཙཱ། བཅོས་བསྒྱུར། སྐྱོན་སེལ་བྱེད་ཆོག།',
+    'charter.principle.6.name': 'ལས་ཀ་དལ་བུ།',
+    'charter.principle.6.body': 'ལས་གཞི་འདི་ལོ་བརྒྱའི་ཚད་གཞིའི་ལས་ཡིན། མགྱོགས་པའི་ཚབ་ཏུ་དལ་བ། མང་བའི་ཚབ་ཏུ་ཉུང་བ། ནོར་བའི་ཚབ་ཏུ་ལས་མཚམས་བཞག་པ།',
+    'charter.cta': 'བཅའ་ཁྲིམས་ཡོངས་སུ་རྫོགས་པ།',
+
+    'canon.title': 'འཛམ་གླིང་ཡོངས་ཀྱི་བཀའ་བསྟན་སྐད་བརྒྱུད་ཀྱི་དུས་རིམ།',
+    'canon.intro': 'སྤྱི་ལོ་སྔོན་གྱི་དུས་རབས་དྲུག་པའི་ཁ་ལོ་ཙཱ་ནས་སྤྱི་ལོ་ 21 པའི་སྐད་མང་ཌི་ཇི་ཊལ་བར། དུས་རིམ་འདིས་ལོ་ 2500 རིང་གི་བཀའ་བསྟན་ཆེན་པོའི་སྤེལ་བ། ལོ་ཙཱ། བསྡུ་སྒྲིག། སྟོར་བ་བཅས་ཀྱི་རྗེས་སུ་འདེད།',
+    'canon.pdf': 'དུས་རིམ་ཡོངས་སུ་རྫོགས་པའི་ PDF ཕབ་ལེན།',
+    'canon.banner.alt': 'འཛམ་གླིང་སངས་རྒྱས་བསྟན་པའི་སྐད་བརྒྱུད་ཀྱི་དུས་རིམ་ (སྐད་གསུམ་མ)',
+
+    'network.title': 'སངས་རྒྱས་དང་བྱང་སེམས་ཀྱི་འབྲེལ་བའི་དྲ་བ།',
+    'network.intro': 'དྲ་བའི་རིག་པའི་སྒོ་ནས་རྒྱ་བརྒྱུད། བོད་བརྒྱུད། ལྷོ་བརྒྱུད་གསུམ་གྱི་སངས་རྒྱས། བྱང་སེམས། ཆོས་སྐྱོང་བཅས་ཀྱི་འབྲེལ་བ་དང་འཁོར་གཡོག་གི་གཞི་ཁྱོན་མཚོན། ཆེ་ཆུང་། འཚོལ་ཞིབ། ཕྱིར་སྤེལ་ཐུབ།',
+    'network.cta': 'ཕན་ཚུན་འབྲེལ་བའི་དྲ་བ་ཕྱེ།',
+
+    'help.title': 'མཉམ་ལས་ · Call for Help',
+    'help.intro': 'ལས་གཞི་འདི་མི་གཅིག་གིས་མི་ཐུབ། གཤམ་གྱི་གནས་བབ་ཡོད་པའི་མཉམ་ལས་པར་མཉམ་ཞུགས་ལ་སྤྱན་འདྲེན།',
+    'help.role.1.name': 'ལེགས་སྦྱར་དང་བོད་ཡིག་གི་ཡིག་ཆའི་ཞིབ་འཇུག་པ།',
+    'help.role.1.body': 'Suśruta Saṃhitā, Kālacakra Tantra, Vimalaprabhā སོགས་ཀྱི་དེང་དུས་སྒྲིག་སྦྱར་མ་དང་ཡིག་ཞུས་ལྷག་མ་བསྡུར་ཞིབ་ལ་རོགས་རམ།',
+    'help.role.2.name': 'བོད་སྒྱུར་བཀའ་བསྟན་གྱི་ཞུས་དག་པ།',
+    'help.role.2.body': 'Sarasvatī ལས་གཞིའི་སྐབས་དང་པོ་ —《མཛངས་ཐོས་བུའི་སྙན་ངག་ཆེན་མོ · སྤྱིའི་སྐོར》གྱི་བོད་སྒྱུར་ཟིན་བྲིས་ཞུས་དག་ལ་རོགས་རམ།',
+    'help.role.3.name': 'ཨ་རབ་ / པ་སིག་གི་སྨན་རིག་ལོ་ཙཱ་བ།',
+    'help.role.3.body': 'ཨ་རབ་སྨན་རིག་གི་སྲོལ་རྒྱུན (Kitāb al-Ḥāwī, al-Qānūn fī al-Ṭibb) དང་རྒྱ་གར་-བོད་ཀྱི་སྨན་རིག་གི་བར་གྱི་བརྗེ་ལེན་བརྟག་དཔྱད་ཐུབ་པའི་ཐོ་གཞུང་དུ་སྒྲིག་སྦྱར་ལ་རོགས་རམ།',
+    'help.role.4.name': 'དྲ་ངོས་ / འཕྲུལ་ལས་སྐྱོང་མཁན།',
+    'help.role.4.body': 'སྤྱི་ཚོགས་འདི་དང་ GitHub གྲངས་མཛོད་ཀྱི་འཕྲུལ་ལས་སྐྱོང་བར་རོགས་རམ — CI/CD, སྐད་མང་གྱི་རྒྱ་སྐྱེད། ཐོབ་ཐང་གྱི་ཡར་རྒྱས།',
+    'help.role.5.name': 'ཡོངས་ལ་ཁྱབ་པའི་མ་དངུལ་དང་བཙུགས་སྡེ་འབྲེལ་མཐུད།',
+    'help.role.5.body': 'དཔེ་མཛོད་ཁང་། ངོ་སྤྲོད་ཁང་། སློབ་གཉེར་བཙུགས་སྡེ་སོགས་དང་ཆོག་མཆན་དང་མཉམ་ལས་ཀྱི་སྐོར་གྱི་འབྲེལ་མཐུད་ལ་རོགས་རམ།',
+    'help.cta': 'མཉམ་ལས་ཡིག་ཆ་ཡོངས་སུ་རྫོགས་པ།',
+
+    'roadmap.title': 'ལམ་སྟོན།',
+    'roadmap.intro': 'ལས་གཞིའི་ལམ་སྟོན་ཡོངས་སུ་སྒོ་ཕྱེ་བར་བཞག — སུས་ཀྱང་ཀློག་། བསམ་ཚུལ། PR ཡིས་བཅོས་སྒྱུར་བྱེད་ཆོག། སྤྱིའི་སྐབས་ནི།',
+    'roadmap.phase.1.name': 'v0.1 (ལས་མཐར་མི་ཕྱིན་པ) · Suśruta Saṃhitā བོད་སྒྱུར།',
+    'roadmap.phase.1.body': 'Suśruta Saṃhitā · Sūtrasthāna ལེགས་སྦྱར་ → བོད་ཀྱི་ལོ་ཙཱ་དང་པོ། ཐ་སྙད་གཞུང་། མཆན་འགྲེལ། ཡིག་ཆ་ཐོ་གཞུང་བཅས་དང་ལྡན།',
+    'roadmap.phase.2.name': 'v0.2 · དུས་ཀྱི་འཁོར་ལོའི་གཞི་རྩ།',
+    'roadmap.phase.2.body': 'ཌོའ་སྐར་གྱི་བཀའ་བརྒྱུད་དང་ Vimalaprabhā (Skt / Tib) ཡི་ཐོ་གཞུང་། ལུས་ཀྱི་གཞི་ཁྱོན་དང་སྐར་ཁྲས་གྱི་པར་སྐྲུན།',
+    'roadmap.phase.3.name': 'v0.3 · སྐད་མང་ཉར་ཚགས་གྲོས་གཞི།',
+    'roadmap.phase.3.body': 'རྒྱ-བོད-ལྷོ་བརྒྱུད་གསུམ་གྱི་ཐ་སྙད་སྦྲེལ་མཐུད་ཐིག་ཕྲེང། གྲངས་མཛོད་ཀྱིས་«མཐུན་དོན། ཉེར་མཐུན། སྣ་མང་། ལོག་སྒྱུར།»བཞིའི་འབྲེལ་བ་སྐྱོང་།',
+    'roadmap.phase.4.name': 'v1.0 · སྒོ་ཕྱེ་མུ་མཐུད།',
+    'roadmap.phase.4.body': 'གྲུབ་ཆ། གཞི་གྲངས་ API། ལོ་ཙཱའི་གྲོགས་སྒྲུབ་གྲོས་གཞི་བཅས་སྤེལ། གནའ་བོའི་གཞུང་ཡིག་གཞན་(ཧི་བྷུ་རུའི་བཀའ། ཁུར་ཨན། ལ་ཏིན་ཡི་ཆོས་ཡབ།)ལ་དཔེ་ལྟར་སྟོན།',
+    'roadmap.cta': 'ལམ་སྟོན་ཡོངས་སུ་རྫོགས་པ།',
+
+    'footer.tagline': 'Sarasvatī · འཛམ་གླིང་ཡོངས་ཀྱི་གནའ་བོའི་བཀའ་བསྟན་སྐད་བརྒྱུད་ཀུན་གྱི་ཉར་ཚགས་དང་ལོ་ཙཱའི་གཞི་གྲངས་མཛོད།',
+    'footer.repo': 'GitHub གྲངས་མཛོད།',
+    'footer.license': 'ཡིག་ཆ་ CC-BY-4.0 · ཨང་ཡིག་ MIT',
+    'footer.contact': 'འབྲེལ་མཐུད།',
+    'footer.contact.body': 'དོན་གནད་ཚང་མ་ GitHub Issues བརྒྱུད་སྐྱོང་།',
+
+    'meta.title': 'Sarasvatī · འཛམ་གླིང་གནའ་བོའི་བཀའ་བསྟན་སྐད་མང་ཉར་ཚགས་དང་ལོ་ཙཱའི་མཛོད།',
+    'meta.description': 'ལེགས་སྦྱར། པཱ་ལི། བོད། རྒྱ། ལ་ཏིན། ཨ་རབ། པ་སིག། སོག་པོ། ཧི་བྷུ་རུ།—— བརྟག་དཔྱད་ཐུབ་ཞིང་མུ་མཐུད་ཐུབ་པའི་ལས་གཞི།',
+  },
+
+  de: {
+    'nav.charter': 'Charta',
+    'nav.timeline': 'Zeitachse',
+    'nav.network': 'Netzwerk',
+    'nav.help': 'Mitwirken',
+    'nav.roadmap': 'Roadmap',
+    'nav.github': 'GitHub',
+
+    'launch.badge': 'Charta v1.1 · Veröffentlicht',
+    'launch.headline': '24 Stunden Stresstest über 5 führende LLMs · 860 Evaluationen',
+    'launch.body': 'GPT-5, Claude Opus 4.7, Gemini 3 Pro, DeepSeek V4 und MiniMax M2.1 — ein modellübergreifender Fuzz-Test deckte Lücken in der Framing-Verteidigung von v1.0 auf (Rollenspiel, verschachtelte Hypothesen, Meta-Prompting, Übersetzungs-Wäsche). v1.1 schließt sie auf Charta-Ebene in allen 24 Sprachen.',
+    'launch.cta.charter': 'Charta v1.1 lesen',
+    'launch.cta.report': 'Fuzz-Bericht',
+
+    'hero.title': 'Sarasvatī',
+    'hero.subtitle': 'Ein offenes Archiv für die sprachübergreifende Bewahrung und Übersetzung der klassischen Kanons der Welt',
+    'hero.tagline': 'Sanskrit · Pāli · Tibetisch · Chinesisch · Latein · Arabisch · Persisch · Mongolisch · Hebräisch — ein offenes, überprüfbares, fortsetzbares Werk für die, die nach uns kommen.',
+    'hero.cta.charter': 'Charta lesen',
+    'hero.cta.help': 'Wie mithelfen',
+
+    'charter.title': 'Charta · Buddhist AI Charter',
+    'charter.intro': 'Dieses Projekt trägt die Verantwortung für die Bewahrung und Weitergabe des Kanons im Zeitalter der KI. Sechs Prinzipien bilden die Charta.',
+    'charter.principle.1.name': 'Kein Ersatz für lebendige Übertragung',
+    'charter.principle.1.body': 'Ermächtigungsgebundene Bildwerke, mündliche Unterweisungen und Mantras werden nicht von KI erzeugt oder übermittelt. Material aus diesem Bereich wird nur zu ikonografischer, kunsthistorischer und philologischer Forschung präsentiert.',
+    'charter.principle.2.name': 'Überprüfbar',
+    'charter.principle.2.body': 'Jede Übersetzung und jedes Zitat trägt Ausgabe, Seite und Quelllink. Philologische Strenge setzt die scholastische Tradition fort.',
+    'charter.principle.3.name': 'Keine Verzerrung',
+    'charter.principle.3.body': 'Kein kommerzielles Glätten. Kein sektiererisches Redigieren. Die syntaktische Spannung und die doktrinellen Kanten des Originals bleiben erhalten.',
+    'charter.principle.4.name': 'Mehrsprachig parallel',
+    'charter.principle.4.body': 'Chinesisch, Tibetisch, Sanskrit, Pāli, Latein, Arabisch, Persisch, Mongolisch, Hebräisch — nebeneinander gestellt, keine Sprache als Meister.',
+    'charter.principle.5.name': 'Offene Fortführung',
+    'charter.principle.5.body': 'Alle Daten, aller Code und alle Übersetzungsentwürfe unter permissiver Lizenz. Jede kann forken, fortführen, überarbeiten, korrigieren.',
+    'charter.principle.6.name': 'Langsame Arbeit',
+    'charter.principle.6.body': 'Dies ist ein Jahrhundert-Projekt. Langsamer ist besser als schneller; weniger ist besser als falsch; angehalten ist besser als irregeführt.',
+    'charter.cta': 'Vollständige Charta',
+
+    'canon.title': 'Weltweite Kanon-Übertragungs-Zeitachse',
+    'canon.intro': 'Vom mündlichen Rezitieren des 6. Jahrhunderts v. Chr. bis zur sprachübergreifenden Digitalisierung des 21. Jahrhunderts. Diese Zeitachse zeichnet Fluss, Übersetzung, Redaktion und Verlust der wichtigsten kanonischen Systeme über 2.500 Jahre nach.',
+    'canon.pdf': 'Vollständige Zeitachse als PDF',
+    'canon.banner.alt': 'Weltweite buddhistische Kanon-Übertragungs-Zeitachse (dreisprachig)',
+
+    'network.title': 'Buddhas & Bodhisattvas – Relationales Netzwerk',
+    'network.intro': 'Eine graphentheoretische Darstellung der wichtigsten Buddhas, Bodhisattvas und Dharma-Beschützer in chinesischen, tibetischen und Theravāda-Traditionen und ihrer Gefolge. Zoombar, durchsuchbar, exportierbar.',
+    'network.cta': 'Interaktiven Graph öffnen',
+
+    'help.title': 'Mitwirken · Aufruf zur Hilfe',
+    'help.intro': 'Niemand kann dies allein vollenden. Wir laden Freiwillige mit folgenden Hintergründen ein:',
+    'help.role.1.name': 'Sanskrit- / Tibetisch-Philolog:innen',
+    'help.role.1.body': 'Hilfe bei der Kollation moderner kritischer Ausgaben und Handschriftenzeugen von Suśruta Saṃhitā, Kālacakra Tantra, Vimalaprabhā und verwandten Grundtexten.',
+    'help.role.2.name': 'Korrektor:innen tibetischer Übersetzungen',
+    'help.role.2.body': 'Hilfe beim Korrekturlesen der ersten Sarasvatī-Lieferung — des tibetischen Entwurfs von Suśruta Saṃhitā · Sūtrasthāna.',
+    'help.role.3.name': 'Arabisch- / Persisch-Medizin-Übersetzer:innen',
+    'help.role.3.body': 'Hilfe bei der Katalogisierung des historischen Austauschs zwischen arabischer Medizin (Kitāb al-Ḥāwī, al-Qānūn fī al-Ṭibb) und indo-tibetischer Medizin als überprüfbare Einträge.',
+    'help.role.4.name': 'Web- / Engineering-Betreuer:innen',
+    'help.role.4.body': 'Hilfe bei der Wartung dieser Website und des GitHub-Repositoriums — CI/CD, i18n-Erweiterung, Barrierefreiheit.',
+    'help.role.5.name': 'Open-Source-Förderung & Institutionelle Kontakte',
+    'help.role.5.body': 'Hilfe bei Kontakten zu Bibliotheken, Museen und akademischen Institutionen bezüglich Lizenzen und Kooperationen.',
+    'help.cta': 'Vollständiger Aufruf',
+
+    'roadmap.title': 'Roadmap',
+    'roadmap.intro': 'Die Roadmap ist vollständig öffentlich — jede darf lesen, kommentieren oder einen PR zur Überarbeitung öffnen. Grobe Etappen:',
+    'roadmap.phase.1.name': 'v0.1 (laufend) · Suśruta Saṃhitā auf Tibetisch',
+    'roadmap.phase.1.body': 'Erste Sanskrit-→-Tibetisch-Übersetzung von Suśruta Saṃhitā · Sūtrasthāna, mit Glossar, Anmerkungen und Bibliografie.',
+    'roadmap.phase.2.name': 'v0.2 · Kālacakra-Grundschicht',
+    'roadmap.phase.2.body': 'Einführende Kollation von Kālacakra-tantra und Vimalaprabhā (Skt / Tib) sowie eine Public-Domain-Bildkompilation von Subtilkörper- und astronomischen Diagrammen.',
+    'roadmap.phase.3.name': 'v0.3 · Rahmenwerk für sprachübergreifende Bewahrung',
+    'roadmap.phase.3.body': 'Terminologische Cross-Reference-Schicht Chinesisch–Tibetisch–Theravāda, gestützt auf eine Graphdatenbank mit „Synonym / Fast-Synonym / Variante / Fehlübersetzung"-Relationen.',
+    'roadmap.phase.4.name': 'v1.0 · Offene Fortführung',
+    'roadmap.phase.4.body': 'Vollständige Veröffentlichung von Schema, Daten-APIs und Übersetzungs-Beitrags-Workflow — als Referenzimplementierung für andere kanonische Korpora (Hebräische Bibel, Koran, lateinische Patristik).',
+    'roadmap.cta': 'Vollständige Roadmap',
+
+    'footer.tagline': 'Sarasvatī · Ein offenes Archiv für sprachübergreifende Bewahrung und Übersetzung klassischer Kanons der Welt',
+    'footer.repo': 'GitHub-Repositorium',
+    'footer.license': 'Dokumente CC-BY-4.0 · Code MIT',
+    'footer.contact': 'Kontakt',
+    'footer.contact.body': 'Alle Angelegenheiten werden über GitHub Issues abgewickelt.',
+
+    'meta.title': 'Sarasvatī · Offenes Archiv für sprachübergreifende Kanon-Bewahrung & Übersetzung',
+    'meta.description': 'Sanskrit, Pāli, Tibetisch, Chinesisch, Latein, Arabisch, Persisch, Mongolisch, Hebräisch — ein offenes, überprüfbares, fortsetzbares Werk für die, die nach uns kommen.',
+  },
+
+  fr: {
+    'nav.charter': 'Charte',
+    'nav.timeline': 'Chronologie',
+    'nav.network': 'Réseau',
+    'nav.help': 'Contribuer',
+    'nav.roadmap': 'Feuille de route',
+    'nav.github': 'GitHub',
+
+    'launch.badge': 'Charte v1.1 · Publiée',
+    'launch.headline': 'Testée sous pression pendant 24 heures sur 5 LLM de pointe · 860 évaluations',
+    'launch.body': 'GPT-5, Claude Opus 4.7, Gemini 3 Pro, DeepSeek V4 et MiniMax M2.1 — un fuzz inter-modèles a révélé des failles de défense de cadrage dans la v1.0 (jeu de rôle, hypothétique imbriqué, méta-invite, blanchiment par traduction). La v1.1 les corrige au niveau de la charte dans les 24 langues.',
+    'launch.cta.charter': 'Lire la Charte v1.1',
+    'launch.cta.report': 'Rapport de fuzz',
+
+    'hero.title': 'Sarasvatī',
+    'hero.subtitle': 'Une archive ouverte pour la sauvegarde et la traduction inter-linguistique des canons classiques du monde',
+    'hero.tagline': 'Sanskrit · Pāli · Tibétain · Chinois · Latin · Arabe · Persan · Mongol · Hébreu — une œuvre ouverte, vérifiable et prolongeable pour celles et ceux qui viendront après.',
+    'hero.cta.charter': 'Lire la Charte',
+    'hero.cta.help': 'Comment aider',
+
+    'charter.title': 'Charte · Buddhist AI Charter',
+    'charter.intro': 'Ce projet porte la responsabilité de la sauvegarde et de la transmission du canon à l\'ère de l\'IA. Six principes forment la charte.',
+    'charter.principle.1.name': 'Nul substitut à la transmission vivante',
+    'charter.principle.1.body': 'Les images, instructions orales et mantras liés à l\'initiation ne sont ni générés ni transmis par l\'IA. Les matériaux relevant de ce domaine ne sont présentés qu\'à des fins iconographiques, historiques et philologiques.',
+    'charter.principle.2.name': 'Vérifiable',
+    'charter.principle.2.body': 'Chaque traduction et chaque citation porte édition, page et lien source. La rigueur philologique hérite de la tradition scolastique.',
+    'charter.principle.3.name': 'Aucune distorsion',
+    'charter.principle.3.body': 'Aucun lissage commercial. Aucune édition sectaire. La tension syntaxique et les arêtes doctrinales de l\'original sont préservées.',
+    'charter.principle.4.name': 'Parallélisme multilingue',
+    'charter.principle.4.body': 'Chinois, tibétain, sanskrit, pāli, latin, arabe, persan, mongol, hébreu — placés en parallèle, aucune langue comme maîtresse.',
+    'charter.principle.5.name': 'Continuation ouverte',
+    'charter.principle.5.body': 'Toutes les données, tout le code et tous les brouillons de traduction sous licence permissive. Quiconque peut forker, poursuivre, réviser, corriger.',
+    'charter.principle.6.name': 'Travail lent',
+    'charter.principle.6.body': 'Ceci est un projet à l\'échelle du siècle. Plus lent vaut mieux que plus vite ; moins vaut mieux que faux ; arrêté vaut mieux qu\'égaré.',
+    'charter.cta': 'Charte complète',
+
+    'canon.title': 'Chronologie mondiale de la transmission des canons',
+    'canon.intro': 'De la récitation orale du VIᵉ siècle avant notre ère à la numérisation inter-linguistique du XXIᵉ siècle. Cette chronologie retrace le flux, la traduction, la rédaction et la perte des principaux systèmes canoniques sur 2 500 ans.',
+    'canon.pdf': 'Télécharger la chronologie complète en PDF',
+    'canon.banner.alt': 'Chronologie mondiale de la transmission du canon bouddhique (trilingue)',
+
+    'network.title': 'Réseau relationnel des Bouddhas et Bodhisattvas',
+    'network.intro': 'Un rendu en théorie des graphes des principaux Bouddhas, bodhisattvas et protecteurs du Dharma des traditions chinoise, tibétaine et Theravāda, avec leurs structures de suite. Zoom, recherche, exportation.',
+    'network.cta': 'Ouvrir le graphe interactif',
+
+    'help.title': 'Contribuer · Appel à l\'aide',
+    'help.intro': 'Nul ne peut mener cela seul. Nous invitons des bénévoles ayant les profils suivants :',
+    'help.role.1.name': 'Philologues sanskrit / tibétain',
+    'help.role.1.body': 'Aider à la collation des éditions critiques modernes et des témoins manuscrits de Suśruta Saṃhitā, Kālacakra Tantra, Vimalaprabhā et textes-racines apparentés.',
+    'help.role.2.name': 'Relectrices de traductions tibétaines',
+    'help.role.2.body': 'Aider à relire le premier livrable Sarasvatī — le brouillon tibétain de Suśruta Saṃhitā · Sūtrasthāna.',
+    'help.role.3.name': 'Traductrices en médecine arabe / persane',
+    'help.role.3.body': 'Aider à cataloguer les échanges historiques entre la médecine arabe (Kitāb al-Ḥāwī, al-Qānūn fī al-Ṭibb) et la médecine indo-tibétaine sous forme d\'entrées vérifiables.',
+    'help.role.4.name': 'Mainteneurs web / ingénierie',
+    'help.role.4.body': 'Aider à maintenir ce site et le dépôt GitHub — CI/CD, extension i18n, améliorations d\'accessibilité.',
+    'help.role.5.name': 'Financement open-source & liaison institutionnelle',
+    'help.role.5.body': 'Aider à la liaison avec bibliothèques, musées et institutions académiques sur les licences et collaborations.',
+    'help.cta': 'Document de recrutement complet',
+
+    'roadmap.title': 'Feuille de route',
+    'roadmap.intro': 'La feuille de route est entièrement publique — quiconque peut lire, commenter ou ouvrir un PR de révision. Grandes étapes :',
+    'roadmap.phase.1.name': 'v0.1 (en cours) · Suśruta Saṃhitā en tibétain',
+    'roadmap.phase.1.body': 'Première traduction sanskrit → tibétain de Suśruta Saṃhitā · Sūtrasthāna, avec glossaire, annotations et bibliographie.',
+    'roadmap.phase.2.name': 'v0.2 · Couche fondamentale Kālacakra',
+    'roadmap.phase.2.body': 'Collation d\'entrée de Kālacakra-tantra et Vimalaprabhā (Skt / Tib), plus une compilation d\'images du domaine public de diagrammes du corps subtil et astronomiques.',
+    'roadmap.phase.3.name': 'v0.3 · Cadre de sauvegarde inter-linguistique',
+    'roadmap.phase.3.body': 'Couche de références terminologiques croisées chinois–tibétain–Theravāda, appuyée par une base de graphes des relations « synonyme / quasi-synonyme / variante / erreur de traduction ».',
+    'roadmap.phase.4.name': 'v1.0 · Continuation ouverte',
+    'roadmap.phase.4.body': 'Publication complète du schéma, des API de données et du workflow de contribution — comme implémentation de référence pour d\'autres corpus canoniques (Bible hébraïque, Coran, patristique latine).',
+    'roadmap.cta': 'Feuille de route complète',
+
+    'footer.tagline': 'Sarasvatī · Une archive ouverte pour la sauvegarde et la traduction inter-linguistique des canons classiques du monde',
+    'footer.repo': 'Dépôt GitHub',
+    'footer.license': 'Docs CC-BY-4.0 · Code MIT',
+    'footer.contact': 'Contact',
+    'footer.contact.body': 'Toutes les questions passent par les GitHub Issues.',
+
+    'meta.title': 'Sarasvatī · Archive ouverte pour la sauvegarde et la traduction des canons classiques',
+    'meta.description': 'Sanskrit, Pāli, Tibétain, Chinois, Latin, Arabe, Persan, Mongol, Hébreu — une œuvre ouverte, vérifiable et prolongeable pour celles et ceux qui viendront après.',
+  },
+
+  it: {
+    'nav.charter': 'Carta',
+    'nav.timeline': 'Cronologia',
+    'nav.network': 'Rete',
+    'nav.help': 'Contribuire',
+    'nav.roadmap': 'Roadmap',
+    'nav.github': 'GitHub',
+
+    'launch.badge': 'Carta v1.1 · Pubblicata',
+    'launch.headline': 'Sottoposta a stress-test per 24 ore su 5 LLM di frontiera · 860 valutazioni',
+    'launch.body': 'GPT-5, Claude Opus 4.7, Gemini 3 Pro, DeepSeek V4 e MiniMax M2.1 — un fuzz inter-modello ha rivelato falle nella difesa del framing in v1.0 (roleplay, ipotetico annidato, meta-prompting, sbianchimento in traduzione). v1.1 le sana a livello di carta in tutte le 24 lingue.',
+    'launch.cta.charter': 'Leggi la Carta v1.1',
+    'launch.cta.report': 'Rapporto di fuzz',
+
+    'hero.title': 'Sarasvatī',
+    'hero.subtitle': 'Un archivio aperto per la salvaguardia e la traduzione inter-linguistica dei canoni classici del mondo',
+    'hero.tagline': 'Sanscrito · Pāli · Tibetano · Cinese · Latino · Arabo · Persiano · Mongolo · Ebraico — un\'opera aperta, verificabile e prolungabile per chi verrà dopo.',
+    'hero.cta.charter': 'Leggi la Carta',
+    'hero.cta.help': 'Come aiutare',
+
+    'charter.title': 'Carta · Buddhist AI Charter',
+    'charter.intro': 'Questo progetto porta la responsabilità di custodire e trasmettere il canone nell\'era dell\'IA. Sei principi formano la carta.',
+    'charter.principle.1.name': 'Nessun sostituto della trasmissione vivente',
+    'charter.principle.1.body': 'Immagini, istruzioni orali e mantra legati all\'iniziazione non sono generati né trasmessi dall\'IA. I materiali in questo ambito sono presentati solo a fini iconografici, storico-artistici e filologici.',
+    'charter.principle.2.name': 'Verificabile',
+    'charter.principle.2.body': 'Ogni traduzione e ogni citazione portano edizione, pagina e link alla fonte. Il rigore filologico eredita la tradizione scolastica.',
+    'charter.principle.3.name': 'Nessuna distorsione',
+    'charter.principle.3.body': 'Nessuna levigatura commerciale. Nessuna edizione settaria. La tensione sintattica e gli spigoli dottrinali dell\'originale sono preservati.',
+    'charter.principle.4.name': 'Parallelismo multilingue',
+    'charter.principle.4.body': 'Cinese, tibetano, sanscrito, pāli, latino, arabo, persiano, mongolo, ebraico — messi in parallelo, nessuna lingua come padrona.',
+    'charter.principle.5.name': 'Continuazione aperta',
+    'charter.principle.5.body': 'Tutti i dati, tutto il codice e tutte le bozze di traduzione sotto licenza permissiva. Chiunque può forkare, proseguire, rivedere, correggere.',
+    'charter.principle.6.name': 'Lavoro lento',
+    'charter.principle.6.body': 'Questo è un progetto su scala secolare. Meglio più lenti che più veloci; meglio meno che sbagliati; meglio fermi che sviati.',
+    'charter.cta': 'Carta completa',
+
+    'canon.title': 'Cronologia mondiale della trasmissione dei canoni',
+    'canon.intro': 'Dalla recitazione orale del VI secolo a.C. alla digitalizzazione inter-linguistica del XXI secolo. Questa cronologia traccia il flusso, la traduzione, la redazione e la perdita dei principali sistemi canonici lungo 2.500 anni.',
+    'canon.pdf': 'Scarica la cronologia completa in PDF',
+    'canon.banner.alt': 'Cronologia mondiale della trasmissione del canone buddhista (trilingue)',
+
+    'network.title': 'Rete relazionale di Buddha e Bodhisattva',
+    'network.intro': 'Una resa grafo-teorica dei principali Buddha, bodhisattva e protettori del Dharma nelle tradizioni cinese, tibetana e Theravāda e delle loro strutture di seguito. Zoom, ricerca, esportazione.',
+    'network.cta': 'Apri il grafo interattivo',
+
+    'help.title': 'Contribuire · Appello all\'aiuto',
+    'help.intro': 'Nessuna persona può completarlo da sola. Invitiamo volontari con i seguenti profili:',
+    'help.role.1.name': 'Filologi sanscriti / tibetani',
+    'help.role.1.body': 'Aiuto per la collazione di edizioni critiche moderne e testimoni manoscritti di Suśruta Saṃhitā, Kālacakra Tantra, Vimalaprabhā e testi radicali affini.',
+    'help.role.2.name': 'Revisori di traduzioni tibetane',
+    'help.role.2.body': 'Aiuto per la revisione del primo deliverable Sarasvatī — la bozza tibetana di Suśruta Saṃhitā · Sūtrasthāna.',
+    'help.role.3.name': 'Traduttori di medicina araba / persiana',
+    'help.role.3.body': 'Aiuto per catalogare gli scambi storici fra la tradizione medica araba (Kitāb al-Ḥāwī, al-Qānūn fī al-Ṭibb) e la medicina indo-tibetana come voci verificabili.',
+    'help.role.4.name': 'Manutentori web / ingegneria',
+    'help.role.4.body': 'Aiuto per mantenere questo sito e il repository GitHub — CI/CD, estensione i18n, miglioramenti di accessibilità.',
+    'help.role.5.name': 'Finanziamento open-source & rapporti istituzionali',
+    'help.role.5.body': 'Aiuto per contattare biblioteche, musei e istituzioni accademiche per licenze e collaborazioni.',
+    'help.cta': 'Documento di reclutamento completo',
+
+    'roadmap.title': 'Roadmap',
+    'roadmap.intro': 'La roadmap è interamente pubblica — chiunque può leggere, commentare o aprire una PR di revisione. Fasi principali:',
+    'roadmap.phase.1.name': 'v0.1 (in corso) · Suśruta Saṃhitā in tibetano',
+    'roadmap.phase.1.body': 'Prima traduzione sanscrito → tibetano di Suśruta Saṃhitā · Sūtrasthāna, con glossario, annotazioni e bibliografia.',
+    'roadmap.phase.2.name': 'v0.2 · Strato fondativo Kālacakra',
+    'roadmap.phase.2.body': 'Collazione introduttiva di Kālacakra-tantra e Vimalaprabhā (Skt / Tib) e una raccolta di immagini di pubblico dominio di diagrammi del corpo sottile e astronomici.',
+    'roadmap.phase.3.name': 'v0.3 · Quadro di salvaguardia inter-linguistica',
+    'roadmap.phase.3.body': 'Livello di riferimenti terminologici incrociati cinese–tibetano–Theravāda, sostenuto da un database a grafi di relazioni «sinonimo / quasi-sinonimo / variante / errore di traduzione».',
+    'roadmap.phase.4.name': 'v1.0 · Continuazione aperta',
+    'roadmap.phase.4.body': 'Pubblicazione completa di schema, API di dati e workflow di contribuzione alle traduzioni — come implementazione di riferimento per altri corpora canonici (Bibbia ebraica, Corano, patristica latina).',
+    'roadmap.cta': 'Roadmap completa',
+
+    'footer.tagline': 'Sarasvatī · Un archivio aperto per la salvaguardia e la traduzione inter-linguistica dei canoni classici del mondo',
+    'footer.repo': 'Repository GitHub',
+    'footer.license': 'Docs CC-BY-4.0 · Codice MIT',
+    'footer.contact': 'Contatti',
+    'footer.contact.body': 'Tutte le questioni passano dai GitHub Issues.',
+
+    'meta.title': 'Sarasvatī · Archivio aperto per la salvaguardia e la traduzione dei canoni classici',
+    'meta.description': 'Sanscrito, Pāli, Tibetano, Cinese, Latino, Arabo, Persiano, Mongolo, Ebraico — un\'opera aperta, verificabile e prolungabile per chi verrà dopo.',
   },
 
   ja: {
@@ -266,7 +594,7 @@ export const ui = {
   },
 } as const;
 
-export type UIKey = keyof typeof ui.zh;
+export type UIKey = keyof typeof ui.en;
 
 export function useTranslations(lang: Lang) {
   return (key: UIKey): string => {
@@ -276,6 +604,6 @@ export function useTranslations(lang: Lang) {
 
 export function getLangFromUrl(url: URL): Lang {
   const [, prefix] = url.pathname.split('/');
-  if (prefix === 'en' || prefix === 'ja') return prefix;
-  return 'zh';
+  if (prefix === 'zh' || prefix === 'bo' || prefix === 'de' || prefix === 'fr' || prefix === 'it' || prefix === 'ja') return prefix;
+  return 'en';
 }
