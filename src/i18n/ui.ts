@@ -21,6 +21,13 @@ export const ui = {
     'nav.roadmap': '路线图',
     'nav.github': 'GitHub',
 
+    // launch strip
+    'launch.badge': '章程 v1.1 · 已发布',
+    'launch.headline': '经过 24 小时、五个前沿大模型、860 次评测的对抗压力测试',
+    'launch.body': 'GPT-5、Claude Opus 4.7、Gemini 3 Pro、DeepSeek V4、MiniMax M2.1 —— 跨模型模糊测试暴露了 v1.0 章程在角色扮演、假设情境、元提示、译文洗白等框架层面的漏洞。v1.1 在全部 24 种语言中同步修补。',
+    'launch.cta.charter': '阅读 v1.1 章程',
+    'launch.cta.report': '模糊测试报告',
+
     // hero
     'hero.title': 'Sarasvatī',
     'hero.subtitle': '世界经典跨语护持与翻译的开放档案',
@@ -104,6 +111,12 @@ export const ui = {
     'nav.roadmap': 'Roadmap',
     'nav.github': 'GitHub',
 
+    'launch.badge': 'Charter v1.1 · Released',
+    'launch.headline': 'Stress-tested for 24 hours across 5 frontier LLMs · 860 evaluations',
+    'launch.body': 'GPT-5, Claude Opus 4.7, Gemini 3 Pro, DeepSeek V4, and MiniMax M2.1 — a cross-model fuzz surfaced framing-defense holes in v1.0 (roleplay, nested hypothetical, meta-prompting, translation-laundering). v1.1 patches them at charter level across all 24 languages.',
+    'launch.cta.charter': 'Read Charter v1.1',
+    'launch.cta.report': 'Fuzz Report',
+
     'hero.title': 'Sarasvatī',
     'hero.subtitle': 'An open archive for cross-lingual protection and translation of world classical canons',
     'hero.tagline': 'Sanskrit · Pali · Tibetan · Chinese · Latin · Arabic · Persian · Mongolian · Hebrew — an open, verifiable, continuable body of work for those who come after.',
@@ -178,6 +191,12 @@ export const ui = {
     'nav.help': '協力募集',
     'nav.roadmap': 'ロードマップ',
     'nav.github': 'GitHub',
+
+    'launch.badge': '憲章 v1.1 · 公開',
+    'launch.headline': '24時間・5つのフロンティアLLM・860回の評価による対抗ストレステスト',
+    'launch.body': 'GPT-5、Claude Opus 4.7、Gemini 3 Pro、DeepSeek V4、MiniMax M2.1 —— クロスモデル・ファジングにより v1.0 のフレーミング防御の脆弱性（ロールプレイ、仮定的入れ子、メタプロンプト、翻訳ロンダリング）が明らかになった。v1.1 は 24 言語すべてで憲章レベルの修正を施す。',
+    'launch.cta.charter': '憲章 v1.1 を読む',
+    'launch.cta.report': 'ファジングレポート',
 
     'hero.title': 'Sarasvatī',
     'hero.subtitle': '世界古典典籍の跨言語護持と翻訳のオープンアーカイブ',

@@ -35,6 +35,20 @@ const repoRoot = 'https://github.com/lurongpan47/Sarasvati';
 const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
 ---
 
+<section class="launch-strip" aria-label="Latest release">
+  <div class="container launch-inner">
+    <span class="launch-badge">{t('launch.badge')}</span>
+    <div class="launch-copy">
+      <p class="launch-headline">{t('launch.headline')}</p>
+      <p class="launch-body">{t('launch.body')}</p>
+      <div class="launch-links">
+        <a href={`${repoRoot}/blob/main/charter/BUDDHIST-AI-CHARTER.md`} rel="noopener">{t('launch.cta.charter')} ↗</a>
+        <a href={`${repoRoot}/tree/main/impl/fuzz`} rel="noopener">{t('launch.cta.report')} ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="hero">
   <div class="container">
     <h1 class="hero-title">{t('hero.title')}</h1>
