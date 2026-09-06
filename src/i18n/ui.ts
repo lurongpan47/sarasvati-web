@@ -104,7 +104,7 @@ export const ui = {
 
     // charter details
     'charter.subtitle': '10 principles + 6 refusals · 24 languages · CC BY-SA 4.0',
-    'charter.signed': 'v1.1 signed by Claude Opus 4.7 (codename Lucy) as continuous with existing operator guardrails. Awaiting further signatories.',
+    'charter.signed': 'Drafter of record: Dr. Lurong Pan (Sarasvatī Project). Cross-model adversarial validation is preserved in Appendix A of the charter, not as co-signature.',
 
     // structural data
     'data.title': 'Structural data',
@@ -213,7 +213,7 @@ export const ui = {
     'footer.contact.body': '一切事宜通过 GitHub Issues 处理。',
 
     'charter.subtitle': '10 条原则 + 6 条拒绝 · 24 种语言 · CC BY-SA 4.0',
-    'charter.signed': 'v1.1 由 Claude Opus 4.7（代号 Lucy）签署，声明与现有运营者护栏一致。待更多签署人。',
+    'charter.signed': '起草人：Dr. Lurong Pan（潘 · Sarasvatī 项目）。AI 跨模型对抗验证作为附录 A 的技术验证记录保留，不作为共同签署。',
 
     'data.title': '结构化数据',
     'data.intro': '八系共八十条经典传承事件，三语并题（中/本语/英），CSV + JSONL 发布。活数据集 — 欢迎 PR。',
@@ -318,7 +318,7 @@ export const ui = {
     'footer.contact.body': 'དོན་གནད་ཚང་མ་ GitHub Issues བརྒྱུད་སྐྱོང་།',
 
     'charter.subtitle': 'བསླབ་བྱ་བཅུ + སྤོང་བྱ་དྲུག · སྐད་ཉི་ཤུ་བཞི · CC BY-SA 4.0',
-    'charter.signed': 'v1.1 ལ Claude Opus 4.7 (མིང་གཞན་ Lucy) གྱིས་མཚན་རྟགས་བཞག',
+    'charter.signed': 'རྩོམ་མཁན། Dr. Lurong Pan (Sarasvatī ལས་གཞི)། AI སྣ་མང་གྱི་སྒྱིག་བརྟག་དཔྱད་གཞི་སྒྲུབ་ཡིག་ཆ་༡ (A) འབུས་སུ་ྍགས་ཡོད། རྟགས་སྒྲུབ་མཉམ་དུ་མ་ཡིན།',
 
     'data.title': 'གཞི་གྲངས་གྲུབ་ཆགས',
     'data.intro': 'སྲོལ་རྒྱུན་བརྒྱད་ལ་བསྟུན་པའི་སྐད་བརྒྱུད་བརྒྱུད་སྒྱོགས་གྲངས་བཅུ་བཅུ། སྐད་གསུམ་མཉམ་བཞག (rgya/rang/dbyin) CSV + JSONL སྒོ་ནས་བཞག PR གུས་ཆེ་ཞུ།',
@@ -423,7 +423,7 @@ export const ui = {
     'footer.contact.body': 'Alle Angelegenheiten werden über GitHub Issues abgewickelt.',
 
     'charter.subtitle': '10 Prinzipien + 6 Verweigerungen · 24 Sprachen · CC BY-SA 4.0',
-    'charter.signed': 'v1.1 unterzeichnet von Claude Opus 4.7 (Codename Lucy) als Fortsetzung bestehender Betreiber-Guardrails. Weitere Signatare sind willkommen.',
+    'charter.signed': 'Verfasserin von Rang: Dr. Lurong Pan (Sarasvatī-Projekt). Die modellübergreifende adversarielle Validierung ist in Anhang A der Charta als technischer Nachweis dokumentiert, nicht als Mitunterzeichnung.',
 
     'data.title': 'Strukturierte Daten',
     'data.intro': '80 kanonische Übertragungs-Ereignisse in 8 Traditionen, dreisprachig betitelt (zh / Muttersprache / en), als CSV + JSONL veröffentlicht. Lebendiger Datensatz — PRs willkommen.',
@@ -528,7 +528,7 @@ export const ui = {
     'footer.contact.body': 'Toutes les questions passent par les GitHub Issues.',
 
     'charter.subtitle': '10 principes + 6 refus · 24 langues · CC BY-SA 4.0',
-    'charter.signed': 'v1.1 signée par Claude Opus 4.7 (nom de code Lucy) comme continuation des garde-fous opérateurs existants. D\u2019autres signataires bienvenus.',
+    'charter.signed': 'Rédactrice de référence : Dr Lurong Pan (Projet Sarasvatī). La validation adversariale inter-modèles est consignée en Annexe A de la charte comme trace technique, non comme co-signature.',
 
     'data.title': 'Données structurées',
     'data.intro': '80 événements de transmission canonique répartis sur 8 traditions, titrés en trois langues (zh / langue-source / en), publiés en CSV + JSONL. Jeu de données vivant — PRs bienvenues.',
@@ -633,7 +633,7 @@ export const ui = {
     'footer.contact.body': 'Tutte le questioni passano dai GitHub Issues.',
 
     'charter.subtitle': '10 principi + 6 rifiuti · 24 lingue · CC BY-SA 4.0',
-    'charter.signed': 'v1.1 firmata da Claude Opus 4.7 (nome in codice Lucy) come continuazione delle guardie operative esistenti. Ulteriori firmatari benvenuti.',
+    'charter.signed': 'Redattrice di riferimento: Dr.ssa Lurong Pan (Progetto Sarasvatī). La validazione avversariale inter-modello è conservata nell’Appendice A della carta come registrazione tecnica, non come co-firma.',
 
     'data.title': 'Dati strutturati',
     'data.intro': '80 eventi di trasmissione canonica lungo 8 tradizioni, con titoli trilingui (zh / lingua-fonte / en), pubblicati come CSV + JSONL. Dataset vivo — PR benvenute.',
@@ -738,7 +738,7 @@ export const ui = {
     'footer.contact.body': '全ての事項はGitHub Issuesを通じて処理する。',
 
     'charter.subtitle': '10の原則 + 6つの拒否 · 24言語 · CC BY-SA 4.0',
-    'charter.signed': 'v1.1 は Claude Opus 4.7（コードネーム Lucy）により既存のオペレーターガードレールの継承として署名。他の署名者も歓迎。',
+    'charter.signed': '起草者：Dr. Lurong Pan（Sarasvatī プロジェクト）。AIによるクロスモデル対抗検証は憲章の付録Aで技術的検証記録として保存され、共同署名としてではない。',
 
     'data.title': '構造化データ',
     'data.intro': '8大伝承にわたる80の典籍伝承事件を三言語並題（中/本語/英）で、CSV と JSONL で公開。生きているデータセット — PR 歓迎。',
