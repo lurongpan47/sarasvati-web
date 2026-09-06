@@ -31,6 +31,13 @@ const phases = [1, 2, 3, 4].map((i) => ({
   body: t(`roadmap.phase.${i}.body` as any),
 }));
 
+// Protection layers
+const protectionLayers = [1, 2, 3, 4, 5].map((i) => ({
+  n: i,
+  name: t(`protection.l${i}.name` as any),
+  body: t(`protection.l${i}.body` as any),
+}));
+
 const repoRoot = 'https://github.com/lurongpan47/Sarasvati';
 const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
 ---
@@ -43,7 +50,8 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
       <p class="launch-body">{t('launch.body')}</p>
       <div class="launch-links">
         <a href={`${repoRoot}/blob/main/charter/BUDDHIST-AI-CHARTER.md`} rel="noopener">{t('launch.cta.charter')} ↗</a>
-        <a href={`${repoRoot}/tree/main/impl/fuzz`} rel="noopener">{t('launch.cta.report')} ↗</a>
+        <a href={`${repoRoot}/tree/main/impl/python/redteam/results`} rel="noopener">{t('launch.cta.report')} ↗</a>
+        <a href={`${p}/network/`}>{t('launch.cta.network')} →</a>
       </div>
     </div>
   </div>
@@ -65,15 +73,17 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   <div class="container">
     <h2 class="section-title">{t('charter.title')}</h2>
     <p class="section-intro">{t('charter.intro')}</p>
+    <p class="charter-subtitle">{t('charter.subtitle')}</p>
     <div class="item-grid three">
-      {principles.map((p) => (
+      {principles.map((pr) => (
         <article class="item-card">
-          <span class="num">{String(p.n).padStart(2, '0')}</span>
-          <h3>{p.name}</h3>
-          <p>{p.body}</p>
+          <span class="num">{String(pr.n).padStart(2, '0')}</span>
+          <h3>{pr.name}</h3>
+          <p>{pr.body}</p>
         </article>
       ))}
     </div>
+    <p class="charter-signed">{t('charter.signed')}</p>
     <div class="btn-row">
       <a class="btn btn-ghost" href={`${repoRoot}/blob/main/charter/BUDDHIST-AI-CHARTER.md`} rel="noopener">{t('charter.cta')} ↗</a>
     </div>
@@ -91,10 +101,30 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
         loading="lazy"
         decoding="async"
       />
-      <div class="banner-caption">{t('canon.banner.alt')}</div>
+      <div class="banner-caption">{t('canon.banner.alt')} · {t('data.traditions')}</div>
     </div>
     <div class="btn-row">
       <a class="btn btn-ghost" href={`${repoRoot}/raw/main/docs/Global-Buddhist-Canon-Transmission-Timeline.pdf`} rel="noopener">{t('canon.pdf')} ↗</a>
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/docs/timeline-data/events.jsonl`} rel="noopener">{t('data.jsonl')} ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="protection">
+  <div class="container">
+    <h2 class="section-title">{t('protection.title')}</h2>
+    <p class="section-intro">{t('protection.intro')}</p>
+    <div class="item-grid">
+      {protectionLayers.map((l) => (
+        <article class="item-card protection-card">
+          <span class="num">L{l.n}</span>
+          <h3>{l.name}</h3>
+          <p>{l.body}</p>
+        </article>
+      ))}
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/manifests/SHA256SUMS.ots`} rel="noopener">{t('protection.cta')} ↗</a>
     </div>
   </div>
 </section>

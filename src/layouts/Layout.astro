@@ -68,6 +68,7 @@ const langPaths: Record<Lang, string> = {
           <a href={`${lang === 'en' ? '' : '/' + lang}/#charter`}>{t('nav.charter')}</a>
           <a href={`${lang === 'en' ? '' : '/' + lang}/#timeline`}>{t('nav.timeline')}</a>
           <a href={`${lang === 'en' ? '' : '/' + lang}/#network`}>{t('nav.network')}</a>
+          <a href={`${lang === 'en' ? '' : '/' + lang}/#protection`}>{t('protection.title').split(' · ')[0]}</a>
           <a href={`${lang === 'en' ? '' : '/' + lang}/#help`}>{t('nav.help')}</a>
           <a href={`${lang === 'en' ? '' : '/' + lang}/#roadmap`}>{t('nav.roadmap')}</a>
           <a href="https://github.com/lurongpan47/Sarasvati" rel="noopener" class="nav-github">{t('nav.github')} ↗</a>
@@ -222,6 +223,38 @@ const langPaths: Record<Lang, string> = {
 
       .section-title { font-family: var(--font-serif); color: var(--fg); }
       .section-intro { color: var(--fg-soft); max-width: var(--measure); }
+
+      /* Charter subtitle + signed */
+      .charter-subtitle {
+        color: var(--fg-mute);
+        font-size: 0.88rem;
+        letter-spacing: 0.06em;
+        text-transform: none;
+        margin-top: -0.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .charter-signed {
+        margin-top: 1.75rem;
+        color: var(--fg-soft);
+        font-size: 0.88rem;
+        font-style: italic;
+        max-width: var(--measure);
+      }
+
+      /* Protection card variant */
+      .protection-card .num {
+        font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.75rem;
+        color: var(--gold, #a8802b);
+        letter-spacing: 0.15em;
+      }
+      .protection-card p {
+        font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.83rem;
+        line-height: 1.55;
+        color: var(--fg-soft);
+        word-break: break-all;
+      }
 
       /* Cards / lists (used by charter principles, help roles, roadmap phases) */
       .item-grid { display: grid; gap: 1.25rem 2rem; grid-template-columns: 1fr; margin: 2rem 0 0; max-width: none; }

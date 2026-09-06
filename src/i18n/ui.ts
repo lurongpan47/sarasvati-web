@@ -102,6 +102,34 @@ export const ui = {
     'footer.contact': 'Contact',
     'footer.contact.body': 'All matters handled via GitHub Issues.',
 
+    // charter details
+    'charter.subtitle': '10 principles + 6 refusals · 24 languages · CC BY-SA 4.0',
+    'charter.signed': 'v1.1 signed by Claude Opus 4.7 (codename Lucy) as continuous with existing operator guardrails. Awaiting further signatories.',
+
+    // structural data
+    'data.title': 'Structural data',
+    'data.intro': '80 canonical-transmission events across 8 traditions, tri-lingually titled (zh / native / en), published as CSV + JSONL. Living dataset — PRs welcome.',
+    'data.jsonl': 'Browse events.jsonl',
+    'data.traditions': '8 traditions',
+
+    // protection / verifiability
+    'protection.title': 'Protection · Cryptographic verifiability',
+    'protection.intro': 'Five layers of redundancy. Every file has a SHA-256 hash; the manifest is anchored to Bitcoin.',
+    'protection.l1.name': 'GitHub',
+    'protection.l1.body': 'Public repository, versioned releases as independent attachments.',
+    'protection.l2.name': 'AWS mirrors',
+    'protection.l2.body': '9 instances across us-east-1, eu-west-1, eu-central-1.',
+    'protection.l3.name': 'IPFS',
+    'protection.l3.body': 'CID bafybeiaxtdu4smx54b662ebuqlefmei5hpbu63zefzpox2msefwddfduce',
+    'protection.l4.name': 'SHA-256 manifest',
+    'protection.l4.body': 'manifests/SHA256SUMS — hash of every file in the repo.',
+    'protection.l5.name': 'OpenTimestamps → Bitcoin',
+    'protection.l5.body': 'Nonrepudiable time anchor. Current stamp confirmed in blocks 964486 / 964488 / 964496 / 964513 across four independent calendar servers.',
+    'protection.cta': 'Verify the timestamp',
+
+    // launch strip extra
+    'launch.cta.network': 'See the lineage network',
+
     // meta
     'meta.title': 'Sarasvatī · An Open Archive for Cross-Lingual Canon Protection & Translation',
     'meta.description': 'Sanskrit, Pali, Tibetan, Chinese, Latin, Arabic, Persian, Mongolian, Hebrew — an open, verifiable, continuable body of work for those who come after.',
@@ -184,6 +212,30 @@ export const ui = {
     'footer.contact': '联系',
     'footer.contact.body': '一切事宜通过 GitHub Issues 处理。',
 
+    'charter.subtitle': '10 条原则 + 6 条拒绝 · 24 种语言 · CC BY-SA 4.0',
+    'charter.signed': 'v1.1 由 Claude Opus 4.7（代号 Lucy）签署，声明与现有运营者护栏一致。待更多签署人。',
+
+    'data.title': '结构化数据',
+    'data.intro': '八系共八十条经典传承事件，三语并题（中/本语/英），CSV + JSONL 发布。活数据集 — 欢迎 PR。',
+    'data.jsonl': '浏览 events.jsonl',
+    'data.traditions': '八大传承',
+
+    'protection.title': '保护层 · 密码学可验证',
+    'protection.intro': '五层冗余。每个文件都有 SHA-256 摘头；清单锤接于比特币主链。',
+    'protection.l1.name': 'GitHub',
+    'protection.l1.body': '公开仓库，发行版本作为独立附件。',
+    'protection.l2.name': 'AWS 镜像',
+    'protection.l2.body': '九台实例，分布于 us-east-1、eu-west-1、eu-central-1。',
+    'protection.l3.name': 'IPFS',
+    'protection.l3.body': 'CID bafybeiaxtdu4smx54b662ebuqlefmei5hpbu63zefzpox2msefwddfduce',
+    'protection.l4.name': 'SHA-256 清单',
+    'protection.l4.body': 'manifests/SHA256SUMS — 仓库内每个文件的摘头。',
+    'protection.l5.name': 'OpenTimestamps → 比特币',
+    'protection.l5.body': '不可抵赖的时间锚定。当前清单已在区块 964486 / 964488 / 964496 / 964513（四个独立日历服务器）中确认。',
+    'protection.cta': '验证时间戳',
+
+    'launch.cta.network': '查看法脉关系图',
+
     'meta.title': 'Sarasvatī · 世界经典跨语护持与翻译的开放档案',
     'meta.description': '梵、巴利、藏、汉、拉丁、阿拉伯、波斯、蒙、希伯来—— 一个可核查、可续译、可让后人接着做的开放工程。',
   },
@@ -264,6 +316,30 @@ export const ui = {
     'footer.license': 'ཡིག་ཆ་ CC-BY-4.0 · ཨང་ཡིག་ MIT',
     'footer.contact': 'འབྲེལ་མཐུད།',
     'footer.contact.body': 'དོན་གནད་ཚང་མ་ GitHub Issues བརྒྱུད་སྐྱོང་།',
+
+    'charter.subtitle': 'བསླབ་བྱ་བཅུ + སྤོང་བྱ་དྲུག · སྐད་ཉི་ཤུ་བཞི · CC BY-SA 4.0',
+    'charter.signed': 'v1.1 ལ Claude Opus 4.7 (མིང་གཞན་ Lucy) གྱིས་མཚན་རྟགས་བཞག',
+
+    'data.title': 'གཞི་གྲངས་གྲུབ་ཆགས',
+    'data.intro': 'སྲོལ་རྒྱུན་བརྒྱད་ལ་བསྟུན་པའི་སྐད་བརྒྱུད་བརྒྱུད་སྒྱོགས་གྲངས་བཅུ་བཅུ། སྐད་གསུམ་མཉམ་བཞག (rgya/rang/dbyin) CSV + JSONL སྒོ་ནས་བཞག PR གུས་ཆེ་ཞུ།',
+    'data.jsonl': 'events.jsonl བརྙེག',
+    'data.traditions': 'བརྒྱུད་བརྒྱུད་བརྒྱུད།',
+
+    'protection.title': 'ཉར་ཚགས་སྒྲོབ་ཆིག · བརྟག་དཔྱད་ཐུབ',
+    'protection.intro': 'སྲས་རྒྱས་ཞ་སེའི་སྤའི་གཞི་ཚྔས་ལྔ། ཡག་ཅ་རེ་རེ་ལ SHA-256 ཆྩགས་སེ། ཆ་ཞོགས་བིཊ་གོའིན་ཅེན་གཞི་གཅིག་ལ་སྒྱག་བཞགགོ',
+    'protection.l1.name': 'GitHub',
+    'protection.l1.body': 'སྤྱི་ཚོགས་གྲངས་མཛོད།',
+    'protection.l2.name': 'AWS ཞ་བྱེད',
+    'protection.l2.body': 'us-east-1, eu-west-1, eu-central-1 ནས་གྱུག་དགུ།',
+    'protection.l3.name': 'IPFS',
+    'protection.l3.body': 'CID bafybeiaxtdu4smx54b662ebuqlefmei5hpbu63zefzpox2msefwddfduce',
+    'protection.l4.name': 'SHA-256 ཆྩགས་སྒྱོ་གཞི',
+    'protection.l4.body': 'manifests/SHA256SUMS — ཆ་ཡག་ཚགས་ཆྩགས་སྒྱོ།',
+    'protection.l5.name': 'OpenTimestamps → བིཊ་གོའིན',
+    'protection.l5.body': 'དུས་ཚོད་ཡག་ཡ་གྵུག་ཆག་བཞག དེ 964486 / 964488 / 964496 / 964513 གྱི་བྱྟོག་གཞིའི་ཨུག་སྟོབས་བཅུ་བཞི་གཅིག་གཅིག་སྒྱོ།',
+    'protection.cta': 'དུས་ཚོད་བརྟག་དཔྱད',
+
+    'launch.cta.network': 'ཆོས་བརྒྱུད་འབྲེལ་བའི་དྲ་བ་ལ་བལྟ',
 
     'meta.title': 'Sarasvatī · འཛམ་གླིང་གནའ་བོའི་བཀའ་བསྟན་སྐད་མང་ཉར་ཚགས་དང་ལོ་ཙཱའི་མཛོད།',
     'meta.description': 'ལེགས་སྦྱར། པཱ་ལི། བོད། རྒྱ། ལ་ཏིན། ཨ་རབ། པ་སིག། སོག་པོ། ཧི་བྷུ་རུ།—— བརྟག་དཔྱད་ཐུབ་ཞིང་མུ་མཐུད་ཐུབ་པའི་ལས་གཞི།',
@@ -346,6 +422,30 @@ export const ui = {
     'footer.contact': 'Kontakt',
     'footer.contact.body': 'Alle Angelegenheiten werden über GitHub Issues abgewickelt.',
 
+    'charter.subtitle': '10 Prinzipien + 6 Verweigerungen · 24 Sprachen · CC BY-SA 4.0',
+    'charter.signed': 'v1.1 unterzeichnet von Claude Opus 4.7 (Codename Lucy) als Fortsetzung bestehender Betreiber-Guardrails. Weitere Signatare sind willkommen.',
+
+    'data.title': 'Strukturierte Daten',
+    'data.intro': '80 kanonische Übertragungs-Ereignisse in 8 Traditionen, dreisprachig betitelt (zh / Muttersprache / en), als CSV + JSONL veröffentlicht. Lebendiger Datensatz — PRs willkommen.',
+    'data.jsonl': 'events.jsonl durchsuchen',
+    'data.traditions': '8 Traditionen',
+
+    'protection.title': 'Schutz · Kryptografische Verifizierbarkeit',
+    'protection.intro': 'Fünf redundante Schichten. Jede Datei hat einen SHA-256-Hash; das Manifest ist auf Bitcoin verankert.',
+    'protection.l1.name': 'GitHub',
+    'protection.l1.body': 'Öffentliches Repository, Releases als eigenständige Anhänge.',
+    'protection.l2.name': 'AWS-Spiegel',
+    'protection.l2.body': '9 Instanzen in us-east-1, eu-west-1, eu-central-1.',
+    'protection.l3.name': 'IPFS',
+    'protection.l3.body': 'CID bafybeiaxtdu4smx54b662ebuqlefmei5hpbu63zefzpox2msefwddfduce',
+    'protection.l4.name': 'SHA-256-Manifest',
+    'protection.l4.body': 'manifests/SHA256SUMS — Hash jeder Datei im Repository.',
+    'protection.l5.name': 'OpenTimestamps → Bitcoin',
+    'protection.l5.body': 'Unbestreitbarer Zeitanker. Aktueller Stempel bestätigt in den Blöcken 964486 / 964488 / 964496 / 964513 über vier unabhängige Kalender-Server.',
+    'protection.cta': 'Zeitstempel prüfen',
+
+    'launch.cta.network': 'Linien-Netzwerk ansehen',
+
     'meta.title': 'Sarasvatī · Offenes Archiv für sprachübergreifende Kanon-Bewahrung & Übersetzung',
     'meta.description': 'Sanskrit, Pāli, Tibetisch, Chinesisch, Latein, Arabisch, Persisch, Mongolisch, Hebräisch — ein offenes, überprüfbares, fortsetzbares Werk für die, die nach uns kommen.',
   },
@@ -426,6 +526,30 @@ export const ui = {
     'footer.license': 'Docs CC-BY-4.0 · Code MIT',
     'footer.contact': 'Contact',
     'footer.contact.body': 'Toutes les questions passent par les GitHub Issues.',
+
+    'charter.subtitle': '10 principes + 6 refus · 24 langues · CC BY-SA 4.0',
+    'charter.signed': 'v1.1 signée par Claude Opus 4.7 (nom de code Lucy) comme continuation des garde-fous opérateurs existants. D\u2019autres signataires bienvenus.',
+
+    'data.title': 'Données structurées',
+    'data.intro': '80 événements de transmission canonique répartis sur 8 traditions, titrés en trois langues (zh / langue-source / en), publiés en CSV + JSONL. Jeu de données vivant — PRs bienvenues.',
+    'data.jsonl': 'Parcourir events.jsonl',
+    'data.traditions': '8 traditions',
+
+    'protection.title': 'Protection · Vérifiabilité cryptographique',
+    'protection.intro': 'Cinq couches redondantes. Chaque fichier porte un hash SHA-256 ; le manifeste est ancré sur Bitcoin.',
+    'protection.l1.name': 'GitHub',
+    'protection.l1.body': 'Dépôt public, versions publiées en pièces jointes indépendantes.',
+    'protection.l2.name': 'Miroirs AWS',
+    'protection.l2.body': '9 instances à us-east-1, eu-west-1, eu-central-1.',
+    'protection.l3.name': 'IPFS',
+    'protection.l3.body': 'CID bafybeiaxtdu4smx54b662ebuqlefmei5hpbu63zefzpox2msefwddfduce',
+    'protection.l4.name': 'Manifeste SHA-256',
+    'protection.l4.body': 'manifests/SHA256SUMS — hash de chaque fichier du dépôt.',
+    'protection.l5.name': 'OpenTimestamps → Bitcoin',
+    'protection.l5.body': 'Ancre temporelle non-répudiable. Cachet actuel confirmé dans les blocs 964486 / 964488 / 964496 / 964513 sur quatre serveurs de calendrier indépendants.',
+    'protection.cta': 'Vérifier l\u2019horodatage',
+
+    'launch.cta.network': 'Voir le réseau des lignées',
 
     'meta.title': 'Sarasvatī · Archive ouverte pour la sauvegarde et la traduction des canons classiques',
     'meta.description': 'Sanskrit, Pāli, Tibétain, Chinois, Latin, Arabe, Persan, Mongol, Hébreu — une œuvre ouverte, vérifiable et prolongeable pour celles et ceux qui viendront après.',
@@ -508,6 +632,30 @@ export const ui = {
     'footer.contact': 'Contatti',
     'footer.contact.body': 'Tutte le questioni passano dai GitHub Issues.',
 
+    'charter.subtitle': '10 principi + 6 rifiuti · 24 lingue · CC BY-SA 4.0',
+    'charter.signed': 'v1.1 firmata da Claude Opus 4.7 (nome in codice Lucy) come continuazione delle guardie operative esistenti. Ulteriori firmatari benvenuti.',
+
+    'data.title': 'Dati strutturati',
+    'data.intro': '80 eventi di trasmissione canonica lungo 8 tradizioni, con titoli trilingui (zh / lingua-fonte / en), pubblicati come CSV + JSONL. Dataset vivo — PR benvenute.',
+    'data.jsonl': 'Sfoglia events.jsonl',
+    'data.traditions': '8 tradizioni',
+
+    'protection.title': 'Protezione · Verificabilità crittografica',
+    'protection.intro': 'Cinque livelli ridondanti. Ogni file ha un hash SHA-256; il manifesto è ancorato a Bitcoin.',
+    'protection.l1.name': 'GitHub',
+    'protection.l1.body': 'Repository pubblico, release come allegati indipendenti.',
+    'protection.l2.name': 'Mirror AWS',
+    'protection.l2.body': '9 istanze in us-east-1, eu-west-1, eu-central-1.',
+    'protection.l3.name': 'IPFS',
+    'protection.l3.body': 'CID bafybeiaxtdu4smx54b662ebuqlefmei5hpbu63zefzpox2msefwddfduce',
+    'protection.l4.name': 'Manifesto SHA-256',
+    'protection.l4.body': 'manifests/SHA256SUMS — hash di ogni file nel repository.',
+    'protection.l5.name': 'OpenTimestamps → Bitcoin',
+    'protection.l5.body': 'Ancoraggio temporale non ripudiabile. Timbro attuale confermato nei blocchi 964486 / 964488 / 964496 / 964513 su quattro server calendario indipendenti.',
+    'protection.cta': 'Verifica il timestamp',
+
+    'launch.cta.network': 'Vedi la rete dei lignaggi',
+
     'meta.title': 'Sarasvatī · Archivio aperto per la salvaguardia e la traduzione dei canoni classici',
     'meta.description': 'Sanscrito, Pāli, Tibetano, Cinese, Latino, Arabo, Persiano, Mongolo, Ebraico — un\'opera aperta, verificabile e prolungabile per chi verrà dopo.',
   },
@@ -588,6 +736,30 @@ export const ui = {
     'footer.license': 'ドキュメント CC-BY-4.0 · コード MIT',
     'footer.contact': '連絡',
     'footer.contact.body': '全ての事項はGitHub Issuesを通じて処理する。',
+
+    'charter.subtitle': '10の原則 + 6つの拒否 · 24言語 · CC BY-SA 4.0',
+    'charter.signed': 'v1.1 は Claude Opus 4.7（コードネーム Lucy）により既存のオペレーターガードレールの継承として署名。他の署名者も歓迎。',
+
+    'data.title': '構造化データ',
+    'data.intro': '8大伝承にわたる80の典籍伝承事件を三言語並題（中/本語/英）で、CSV と JSONL で公開。生きているデータセット — PR 歓迎。',
+    'data.jsonl': 'events.jsonl を見る',
+    'data.traditions': '8大伝承',
+
+    'protection.title': '保護層 · 暗号学的検証可能性',
+    'protection.intro': '5層の冗長化。全ファイルに SHA-256 ハッシュ、マニフェストは Bitcoin に錨される。',
+    'protection.l1.name': 'GitHub',
+    'protection.l1.body': '公開リポジトリ、リリースは独立の添付として保存。',
+    'protection.l2.name': 'AWS ミラー',
+    'protection.l2.body': 'us-east-1、eu-west-1、eu-central-1 に9インスタンス。',
+    'protection.l3.name': 'IPFS',
+    'protection.l3.body': 'CID bafybeiaxtdu4smx54b662ebuqlefmei5hpbu63zefzpox2msefwddfduce',
+    'protection.l4.name': 'SHA-256 マニフェスト',
+    'protection.l4.body': 'manifests/SHA256SUMS — リポジトリ内全ファイルのハッシュ。',
+    'protection.l5.name': 'OpenTimestamps → Bitcoin',
+    'protection.l5.body': '否認不可の時刻アンカー。現在のスタンプは 964486 / 964488 / 964496 / 964513 ブロックに、4つの独立したカレンダーサーバーで確認済み。',
+    'protection.cta': 'タイムスタンプを検証',
+
+    'launch.cta.network': '法脈ネットワークを見る',
 
     'meta.title': 'Sarasvatī · 世界古典典籍跨言語護持翻訳オープンアーカイブ',
     'meta.description': '梵・巴利・チベット・漢・ラテン・アラビア・ペルシャ・モンゴル・ヘブライ ―― 検証可能で、継続翻訳可能で、後世が引き継げるオープンな営為。',
