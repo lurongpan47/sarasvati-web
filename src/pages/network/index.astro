@@ -1,28 +1,36 @@
 ---
-// Network graph page — iframes the GitHub-hosted interactive HTML
+// Network graph page — serves the interactive HTML from this site's public/
+// (no jsDelivr / cross-origin lag; touch action + full-height iframe on mobile)
 import Layout from '../../layouts/Layout.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// Use GitHub raw via jsDelivr / GH Pages for interactive HTML embedding
-// jsDelivr converts githubusercontent to a proper CDN URL
-const networkUrl = 'https://cdn.jsdelivr.net/gh/lurongpan47/Sarasvati@main/docs/buddhas-bodhisattvas-network.html';
+// Served from /public/ — same-origin, no cache indirection.
+const networkUrl = '/buddhas-bodhisattvas-network.html';
 ---
 <Layout title={t('network.title') + ' · Sarasvatī'}>
   <section style="padding: 3rem 0 1.5rem;">
     <div class="container">
       <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">{t('network.title')}</h1>
       <p style="color: var(--fg-soft); max-width: 68ch;">{t('network.intro')}</p>
+      <p style="color: var(--fg-mute); font-size: 0.85rem; margin-top: 0.75rem;">
+        <a href={networkUrl} target="_blank" rel="noopener">
+          Open in new tab ↗
+        </a>
+        <span style="margin: 0 0.5rem;">·</span>
+        132 nodes · 200+ relations · pan / zoom / filter · 中文 ↔ བོད་ཡིག
+      </p>
     </div>
   </section>
-  <div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel);">
+  <div style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #101728;">
     <iframe
       src={networkUrl}
       title={t('network.title')}
       loading="lazy"
-      style="width: 100%; height: 82vh; min-height: 640px; border: 0; display: block; background: white;"
+      allow="fullscreen"
+      style="width: 100%; height: 85vh; min-height: 640px; border: 0; display: block; background: #101728;"
     ></iframe>
   </div>
 </Layout>
