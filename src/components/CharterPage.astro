@@ -1,0 +1,55 @@
+---
+// Standalone /charter/ route — summary principles + link out to the
+// canonical 24-language charter in the Sarasvati repo.
+// Option (c): the markdown in Sarasvati/charter/ stays authoritative;
+// this page summarises and points there rather than re-keying the text.
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const p = lang === 'en' ? '' : `/${lang}`;
+
+const principles = [1, 2, 3, 4, 5, 6].map((i) => ({
+  n: i,
+  name: t(`charter.principle.${i}.name` as any),
+  body: t(`charter.principle.${i}.body` as any),
+}));
+
+const repoRoot = 'https://github.com/lurongpan47/Sarasvati';
+const charterMd = `${repoRoot}/blob/main/charter/BUDDHIST-AI-CHARTER.md`;
+const charterI18n = `${repoRoot}/tree/main/charter/i18n`;
+const charterLog = `${repoRoot}/blob/main/charter/CHANGELOG.md`;
+---
+<section style="padding: 4rem 0 1rem;">
+  <div class="container">
+    <h1>{t('charter.title')}</h1>
+    <p class="charter-subtitle">{t('charter.subtitle')}</p>
+    <p class="section-intro">{t('charter.intro')}</p>
+
+    <div class="item-grid three">
+      {principles.map((pr) => (
+        <article class="item-card">
+          <span class="num">{String(pr.n).padStart(2, '0')}</span>
+          <h3>{pr.name}</h3>
+          <p>{pr.body}</p>
+        </article>
+      ))}
+    </div>
+
+    <p class="charter-signed">{t('charter.signed')}</p>
+
+    <div class="btn-row">
+      <a class="btn" href={charterMd} rel="noopener">{t('charter.cta')} ↗</a>
+      <a class="btn btn-ghost" href={charterI18n} rel="noopener">24 languages ↗</a>
+      <a class="btn btn-ghost" href={charterLog} rel="noopener">Changelog ↗</a>
+    </div>
+
+    <p style="margin-top: 2.5rem; color: var(--fg-mute); font-size: 0.88rem;">
+      <a href={`${p}/#charter`}>← {t('nav.charter')}</a>
+    </p>
+  </div>
+</section>

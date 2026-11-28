@@ -1,0 +1,9 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import CharterPage from '../../../components/CharterPage.astro';
+import { useTranslations } from '../../../i18n/ui';
+const t = useTranslations('de');
+---
+<Layout title={t('charter.title') + ' · Sarasvatī'}>
+  <CharterPage lang="de" />
+</Layout>
