@@ -1,0 +1,34 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = lang === 'en' ? '' : `/${lang}`;
+const phases = [1,2,3,4].map((i) => ({
+  n: i,
+  name: t(`roadmap.phase.${i}.name` as any),
+  body: t(`roadmap.phase.${i}.body` as any),
+}));
+const repoRoot = 'https://github.com/lurongpan47/Sarasvati';
+---
+<section style="padding: 4rem 0 1rem;">
+  <div class="container">
+    <h1>{t('roadmap.title')}</h1>
+    <p class="section-intro">{t('roadmap.intro')}</p>
+    <div class="item-grid">
+      {phases.map((ph) => (
+        <article class="item-card">
+          <span class="num">{String(ph.n).padStart(2, '0')}</span>
+          <h3>{ph.name}</h3>
+          <p>{ph.body}</p>
+        </article>
+      ))}
+    </div>
+    <div class="btn-row">
+      <a class="btn" href={`${repoRoot}/blob/main/ROADMAP.md`} rel="noopener">{t('roadmap.cta')} ↗</a>
+    </div>
+    <p style="margin-top: 2.5rem; color: var(--fg-mute); font-size: 0.88rem;">
+      <a href={`${p}/#roadmap`}>← {t('nav.roadmap')}</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import HelpPage from '../../../components/HelpPage.astro';
+import { useTranslations } from '../../../i18n/ui';
+const t = useTranslations('de');
+---
+<Layout title={t('help.title') + ' · Sarasvatī'}>
+  <HelpPage lang="de" />
+</Layout>

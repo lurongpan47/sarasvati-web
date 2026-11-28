@@ -1,0 +1,21 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = lang === 'en' ? '' : `/${lang}`;
+const repoRoot = 'https://github.com/lurongpan47/Sarasvati';
+---
+<section style="padding: 4rem 0 1rem;">
+  <div class="container">
+    <h1>{t('canon.title')}</h1>
+    <p class="section-intro">{t('canon.intro')}</p>
+    <div class="btn-row">
+      <a class="btn" href={`${repoRoot}/raw/main/docs/Global-Buddhist-Canon-Transmission-Timeline.pdf`} rel="noopener">{t('canon.pdf')} ↗</a>
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/docs/timeline-data/events.jsonl`} rel="noopener">{t('data.jsonl')} ↗</a>
+    </div>
+    <p style="margin-top: 2.5rem; color: var(--fg-mute); font-size: 0.88rem;">
+      <a href={`${p}/#timeline`}>← {t('nav.timeline')}</a>
+    </p>
+  </div>
+</section>

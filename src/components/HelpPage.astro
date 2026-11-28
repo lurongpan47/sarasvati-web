@@ -1,0 +1,35 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = lang === 'en' ? '' : `/${lang}`;
+const roles = [1,2,3,4,5].map((i) => ({
+  n: i,
+  name: t(`help.role.${i}.name` as any),
+  body: t(`help.role.${i}.body` as any),
+}));
+const repoRoot = 'https://github.com/lurongpan47/Sarasvati';
+---
+<section style="padding: 4rem 0 1rem;">
+  <div class="container">
+    <h1>{t('help.title')}</h1>
+    <p class="section-intro">{t('help.intro')}</p>
+    <div class="item-grid three">
+      {roles.map((r) => (
+        <article class="item-card">
+          <span class="num">{String(r.n).padStart(2, '0')}</span>
+          <h3>{r.name}</h3>
+          <p>{r.body}</p>
+        </article>
+      ))}
+    </div>
+    <div class="btn-row">
+      <a class="btn" href={`${repoRoot}/blob/main/CALL-FOR-HELP.md`} rel="noopener">{t('help.cta')} ↗</a>
+      <a class="btn btn-ghost" href={`${repoRoot}/issues`} rel="noopener">GitHub Issues ↗</a>
+    </div>
+    <p style="margin-top: 2.5rem; color: var(--fg-mute); font-size: 0.88rem;">
+      <a href={`${p}/#help`}>← {t('nav.help')}</a>
+    </p>
+  </div>
+</section>
