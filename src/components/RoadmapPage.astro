@@ -4,7 +4,7 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const p = lang === 'en' ? '' : `/${lang}`;
-const phases = [1,2,3,4].map((i) => ({
+const phases = [1,2,3].map((i) => ({
   n: i,
   name: t(`roadmap.phase.${i}.name` as any),
   body: t(`roadmap.phase.${i}.body` as any),
