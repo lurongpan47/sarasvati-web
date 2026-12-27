@@ -242,24 +242,6 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   </div>
 </section>
 
-<section id="protection">
-  <div class="container">
-    <h2 class="section-title">{t('protection.title')}</h2>
-    <p class="section-intro">{t('protection.intro')}</p>
-    <div class="item-grid">
-      {protectionLayers.map((l) => (
-        <article class="item-card protection-card">
-          <span class="num">L{l.n}</span>
-          <h3>{l.name}</h3>
-          <p>{l.body}</p>
-        </article>
-      ))}
-    </div>
-    <div class="btn-row">
-      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/manifests/SHA256SUMS.ots`} rel="noopener">{t('protection.cta')} ↗</a>
-    </div>
-  </div>
-</section>
 
 <section id="network">
   <div class="container">
@@ -327,6 +309,25 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
     <p class="section-intro">{t('footer.contact.body')}</p>
     <div class="btn-row">
       <a class="btn" href={`${repoRoot}/issues`} rel="noopener">GitHub Issues ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="protection">
+  <div class="container">
+    <h2 class="section-title">{t('protection.title')}</h2>
+    <p class="section-intro">{t('protection.intro')}</p>
+    <div class="item-grid">
+      {protectionLayers.map((l) => (
+        <article class="item-card protection-card">
+          <span class="num">L{l.n}</span>
+          <h3>{l.name}</h3>
+          <p>{l.body}</p>
+        </article>
+      ))}
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/manifests/SHA256SUMS.ots`} rel="noopener">{t('protection.cta')} ↗</a>
     </div>
   </div>
 </section>
