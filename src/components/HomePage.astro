@@ -2,6 +2,7 @@
 import { useTranslations, type Lang } from '../i18n/ui';
 import tlEventsRaw from '../data/timeline/events.jsonl?raw';
 import tlTraditionsRaw from '../data/timeline/traditions.jsonl?raw';
+import tlTransRaw from '../data/timeline/transmissions.jsonl?raw';
 import netNodesRaw from '../data/network/nodes.jsonl?raw';
 import netGroupsRaw from '../data/network/groups.jsonl?raw';
 import netLinksRaw from '../data/network/links.jsonl?raw';
@@ -84,8 +85,22 @@ const tlGraphEvents = tlAllRows.flatMap((r) =>
     script: ev.title_script ?? '',
   })),
 );
+// Cross-tradition transmission links. PDF legend: horizontal lines = transmission
+// between traditions; solid = direct textual descent, dashed = influence or
+// conventional attribution. Lines with a leading _comment are documentation.
+type TlTrans = {
+  from: string; to: string; kind: 'solid' | 'dashed';
+  rel_zh: string; rel_en: string; basis?: string;
+};
+const tlTrans = parseJsonl<TlTrans & { _comment?: string }>(tlTransRaw)
+  .filter((r) => !r._comment);
+
 const tlGraphPayload = JSON.stringify({
   order: tlTraditions.map((t) => t.id),
+  transmissions: tlTrans.map((r) => ({
+    from: r.from, to: r.to, kind: r.kind,
+    rel: useZh ? r.rel_zh : r.rel_en,
+  })),
   traditions: Object.fromEntries(
     tlTraditions.map((t) => [t.id, { zh: t.zh, en: t.en, ...TL_COLOURS[t.id] }]),
   ),
@@ -445,7 +460,7 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
         .text(useZh ? r.zh : r.en);
     });
 
-    // Connect consecutive events within a branch: the transmission thread.
+    // PDF legend: vertical = succession inside one tradition.
     const links = [];
     const seen = new Map();
     nodes.forEach((n) => {
@@ -453,11 +468,34 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
       if (prev) links.push({ a: prev, b: n });
       seen.set(n.tradition, n);
     });
-    gLink.selectAll('line').data(links).join('line')
+    gLink.selectAll('line.v').data(links).join('line').attr('class', 'v')
       .attr('x1', (d) => d.a.x).attr('y1', (d) => d.a.y)
       .attr('x2', (d) => d.b.x).attr('y2', (d) => d.b.y)
       .attr('stroke', (d) => data.traditions[d.a.tradition].ink)
       .attr('stroke-opacity', .3).attr('stroke-width', 1.4);
+
+    // PDF legend: horizontal = transmission BETWEEN traditions.
+    // solid = direct textual descent · dashed = influence or conventional
+    // attribution. The distinction is epistemic, so it is drawn, not flattened.
+    const byId = new Map(nodes.map((n) => [n.id, n]));
+    const xlinks = (data.transmissions || [])
+      .map((t) => ({ ...t, a: byId.get(t.from), b: byId.get(t.to) }))
+      .filter((t) => t.a && t.b);
+    const xsel = gLink.selectAll('path.x').data(xlinks).join('path').attr('class', 'x')
+      .attr('fill', 'none')
+      .attr('stroke', (d) => data.traditions[d.b.tradition].ink)
+      .attr('stroke-opacity', (d) => (d.kind === 'solid' ? .62 : .42))
+      .attr('stroke-width', (d) => (d.kind === 'solid' ? 1.8 : 1.3))
+      .attr('stroke-dasharray', (d) => (d.kind === 'solid' ? null : '5,4'))
+      .attr('d', (d) => {
+        const mx = (d.a.x + d.b.x) / 2;
+        return `M${d.a.x},${d.a.y} C${mx},${d.a.y} ${mx},${d.b.y} ${d.b.x},${d.b.y}`;
+      })
+      .style('cursor', 'pointer');
+    xsel.append('title').text((d) =>
+      `${d.rel} · ${d.kind === 'solid'
+        ? (useZh ? '直接经本传承' : 'direct textual descent')
+        : (useZh ? '影响或通说' : 'influence / conventional attribution')}`);
 
     const node = gNode.selectAll('g').data(nodes).join('g')
       .attr('transform', (d) => `translate(${d.x},${d.y})`)
