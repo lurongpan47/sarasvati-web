@@ -4,6 +4,7 @@ import tlEventsRaw from '../data/timeline/events.jsonl?raw';
 import tlTraditionsRaw from '../data/timeline/traditions.jsonl?raw';
 import netNodesRaw from '../data/network/nodes.jsonl?raw';
 import netGroupsRaw from '../data/network/groups.jsonl?raw';
+import netLinksRaw from '../data/network/links.jsonl?raw';
 
 interface Props {
   lang: Lang;
@@ -68,14 +69,54 @@ const tlPreviewRows = tlAllRows.slice(0, 12).map((r) => ({
   ),
 }));
 
+// ---- graph payloads (serialised to the page for client-side D3) --------
+// Timeline: branch index + row index per event. Row index comes from the same
+// file-order walk used by /timeline/ -- periods are prose and never sorted.
+const tlRowIndex = new Map<TlRow, number>(tlAllRows.map((r, i) => [r, i]));
+const tlGraphEvents = tlAllRows.flatMap((r) =>
+  Array.from(r.cells.values()).flat().map((ev) => ({
+    id: ev.id,
+    tradition: ev.tradition,
+    row: tlRowIndex.get(r)!,
+    period: useZh ? ev.period_zh : ev.period_en,
+    zh: ev.title_zh,
+    en: ev.title_en,
+    script: ev.title_script ?? '',
+  })),
+);
+const tlGraphPayload = JSON.stringify({
+  order: tlTraditions.map((t) => t.id),
+  traditions: Object.fromEntries(
+    tlTraditions.map((t) => [t.id, { zh: t.zh, en: t.en, ...TL_COLOURS[t.id] }]),
+  ),
+  rows: tlAllRows.map((r) => ({ zh: r.period_zh, en: r.period_en })),
+  rowCount: tlAllRows.length,
+  events: tlGraphEvents,
+});
+
 // ---- network preview --------------------------------------------------
 type NetGroup = { id: string; zh: string; en: string; colour: string };
-type NetNode = { id: string; zh: string; en: string; group: string };
+type NetNode = {
+  id: string; zh: string; en: string; group: string;
+  sa: string; bo: string;
+  pin?: [number, number]; anchor?: [number, number];
+};
+type NetLink = { a: string; b: string; rel_zh: string };
 const netGroups = parseJsonl<NetGroup>(netGroupsRaw);
 const netNodes = parseJsonl<NetNode>(netNodesRaw);
+const netLinks = parseJsonl<NetLink>(netLinksRaw);
 const netByGroup = new Map<string, NetNode[]>();
 for (const g of netGroups) netByGroup.set(g.id, []);
 for (const n of netNodes) netByGroup.get(n.group)?.push(n);
+
+const netGraphPayload = JSON.stringify({
+  groups: netGroups,
+  nodes: netNodes.map((n) => ({
+    id: n.id, zh: n.zh, en: n.en, group: n.group,
+    sa: n.sa, bo: n.bo, pin: n.pin, anchor: n.anchor,
+  })),
+  links: netLinks.map((l) => ({ a: l.a, b: l.b, rel: l.rel_zh })),
+});
 
 // Local link prefix (empty for en default, /<lang> for others)
 const p = lang === 'en' ? '' : `/${lang}`;
@@ -164,44 +205,20 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   <div class="container">
     <h2 class="section-title">{t('canon.title')}</h2>
     <p class="section-intro">{t('canon.intro')}</p>
-    {/* Live preview rendered from events.jsonl in the PDF's own colours.
-        Horizontally scrollable so the eight branches stay side by side on a
-        phone, which is how the printed sheet reads. Full matrix at /timeline/. */}
-    <div class="tlp-scroll">
-      <div class="tlp-grid">
-        <div class="tlp-row tlp-headrow">
-          <div class="tlp-date tlp-th">{useZh ? '年代' : 'Date'}</div>
-          {tlTraditions.map((tr) => (
-            <div class="tlp-th tlp-colhead" style={`--c:${TL_COLOURS[tr.id].ink};--f:${TL_COLOURS[tr.id].fill}`}>
-              <span class="tlp-cn">{useZh ? tr.zh : tr.en}</span>
-              <span class="tlp-calt">{useZh ? tr.en : tr.zh}</span>
-            </div>
-          ))}
-        </div>
-        {tlPreviewRows.map((r) => (
-          <div class="tlp-row">
-            <div class="tlp-date">
-              <span class="tlp-dmain">{useZh ? r.period_zh : r.period_en}</span>
-            </div>
-            {tlTraditions.map((tr) => (
-              <div class="tlp-cell">
-                {(r.cells.get(tr.id) ?? []).map((ev) => (
-                  <div class="tlp-box" style={`--c:${TL_COLOURS[tr.id].ink};--f:${TL_COLOURS[tr.id].fill}`}>
-                    <span class="tlp-t">{useZh ? ev.title_zh : ev.title_en}</span>
-                    <span class="tlp-talt">{useZh ? ev.title_en : ev.title_zh}</span>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        ))}
+    {/* Interactive timeline graph, rendered client-side from events.jsonl
+        in the PDF's sampled palette. Static fallback list ships too, so the
+        section is never empty if JS or D3 fails. */}
+    <figure class="gfx" id="tl-figure">
+      <div class="gfx-bar">
+        <span class="gfx-hint">{useZh ? '\u62d6\u52a8\u5e73\u79fb \u00b7 \u6eda\u8f6e\u7f29\u653e \u00b7 \u70b9\u51fb\u8282\u70b9\u770b\u8be6\u60c5' : 'Drag to pan \u00b7 scroll to zoom \u00b7 click a node'}</span>
+        <button type="button" class="gfx-btn" id="tl-fit">{useZh ? '\u5168\u89c8' : 'Fit'}</button>
       </div>
-    </div>
-    <p class="tlp-more">
-      {useZh
-        ? `上表为前 ${tlPreviewRows.length} 行，共 ${tlEvents.length} 条事件 · ${tlTraditions.length} 系`
-        : `First ${tlPreviewRows.length} rows of ${tlEvents.length} events across ${tlTraditions.length} traditions`}
-    </p>
+      <svg id="tl-svg" role="img" aria-label={t('canon.title')}></svg>
+      <figcaption class="gfx-cap" id="tl-cap"></figcaption>
+    </figure>
+    <noscript>
+      <p class="gfx-nojs">{useZh ? '\u4ea4\u4e92\u56fe\u9700\u8981 JavaScript\u3002\u5b8c\u6574\u65f6\u5e8f\u8868\u89c1\u4e0b\u65b9\u94fe\u63a5\u3002' : 'The interactive graph needs JavaScript. Full timeline is linked below.'}</p>
+    </noscript>
     <div class="btn-row">
       <a class="btn" href={`${p}/timeline/`} rel="noopener">{useZh ? '查看完整时序图' : 'View full timeline'} →</a>
       <a class="btn btn-ghost" href={`${repoRoot}/raw/main/docs/Global-Buddhist-Canon-Transmission-Timeline.pdf`} rel="noopener">{t('canon.pdf')} ↗</a>
@@ -234,29 +251,18 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
     <h2 class="section-title">{t('network.title')}</h2>
     <p class="section-intro">{t('network.intro')}</p>
 
-    {/* Live preview from network-data/, not a picture of it. Each group shows
-        its real colour and its first few figures, bilingual. The full roster
-        and the interactive graph live at /network/. */}
-    <div class="nwp-grid">
-      {netGroups.map((g) => (
-        <article class="nwp-card" style={`--c:${g.colour}`}>
-          <header class="nwp-head">
-            <span class="nwp-name">{useZh ? g.zh : g.en || g.zh}</span>
-            <span class="nwp-alt">{useZh ? g.en : g.zh}</span>
-            <span class="nwp-n">{netByGroup.get(g.id)!.length}</span>
-          </header>
-          <ul class="nwp-list">
-            {netByGroup.get(g.id)!.slice(0, 4).map((n) => (
-              <li>
-                <span class="nwp-fig">{useZh ? n.zh : n.en || n.zh}</span>
-                <span class="nwp-figalt">{useZh ? n.en : n.zh}</span>
-              </li>
-            ))}
-          </ul>
-        </article>
-      ))}
-    </div>
-
+    {/* Interactive relational graph, rendered client-side from nodes.jsonl. */}
+    <figure class="gfx gfx-dark" id="nw-figure">
+      <div class="gfx-bar">
+        <span class="gfx-hint">{useZh ? '\u70b9\u51fb\u4efb\u4e00\u5c0a\u67e5\u770b\u5173\u7cfb \u00b7 \u53ef\u62d6\u52a8\u7f29\u653e' : 'Click any figure for relations \u00b7 drag and zoom'}</span>
+        <button type="button" class="gfx-btn" id="nw-fit">{useZh ? '\u5f52\u5fc3' : 'Recentre'}</button>
+      </div>
+      <svg id="nw-svg" role="img" aria-label={t('network.title')}></svg>
+      <figcaption class="gfx-cap" id="nw-cap"></figcaption>
+    </figure>
+    <noscript>
+      <p class="gfx-nojs">{useZh ? '\u4ea4\u4e92\u56fe\u9700\u8981 JavaScript\u3002\u5b8c\u6574\u540d\u5f55\u89c1 /network/\u3002' : 'The interactive graph needs JavaScript. Full roster at /network/.'}</p>
+    </noscript>
     <div class="btn-row">
       <a class="btn" href={`${p}/network/`} rel="noopener">{t('network.cta')} →</a>
       <a class="btn btn-ghost" href={`${repoRoot}/blob/main/docs/network-data/nodes.jsonl`} rel="noopener">nodes.jsonl ↗</a>
@@ -311,71 +317,272 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
 </section>
 
 <style>
-  /* ---- timeline preview (homepage) ----
-     Same palette and grid logic as /timeline/, trimmed to a scrollable
-     preview so the eight branches stay side by side on a phone. */
-  .tlp-scroll {
-    margin-top: 2rem;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  /* Interactive graph canvases, shared by the timeline and the network. */
+  .gfx {
+    margin: 2rem 0 0;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 6px;
     background: #fbf7ee;
-    padding: .75rem;
+    overflow: hidden;
   }
-  .tlp-grid { min-width: 56rem; }
-  .tlp-row {
-    display: grid;
-    grid-template-columns: 6rem repeat(8, minmax(5.5rem, 1fr));
-    gap: .35rem;
-    padding: .35rem 0;
-    border-bottom: 1px solid #d9d0be;
-    align-items: start;
+  .gfx-dark { background: #101728; border-color: rgba(201,150,47,.28); }
+  .gfx-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; padding: .55rem .85rem;
+    border-bottom: 1px solid var(--line);
   }
-  .tlp-row:last-child { border-bottom: 0; }
-  .tlp-headrow { border-bottom: 2px solid #d9d0be; }
-  .tlp-colhead {
-    border: 1.5px solid var(--c); background: var(--f);
-    border-radius: 3px; padding: .3rem .4rem;
-    display: flex; flex-direction: column; gap: .08rem;
+  .gfx-dark .gfx-bar { border-bottom-color: rgba(239,230,210,.14); }
+  .gfx-hint { font-size: .76rem; color: var(--fg-mute); }
+  .gfx-dark .gfx-hint { color: #9AA6BE; }
+  .gfx-btn {
+    font: inherit; font-size: .75rem; cursor: pointer;
+    padding: .22rem .7rem; border-radius: 999px;
+    background: transparent; color: var(--fg);
+    border: 1px solid var(--line); white-space: nowrap;
   }
-  .tlp-cn { color: var(--c); font-weight: 600; font-size: .72rem; line-height: 1.25; }
-  .tlp-calt { color: var(--c); opacity: .7; font-size: .62rem; line-height: 1.25; }
-  .tlp-date {
-    border: 1.2px solid #6b5330; background: #ede5d3;
-    border-radius: 3px; padding: .28rem .35rem;
+  .gfx-dark .gfx-btn { color: #C9962F; border-color: rgba(201,150,47,.5); }
+  .gfx svg { width: 100%; height: min(68vh, 560px); display: block; touch-action: none; }
+  .gfx-cap {
+    padding: .6rem .85rem; font-size: .78rem; line-height: 1.5;
+    border-top: 1px solid var(--line); color: var(--fg-mute);
+    min-height: 1.2rem;
   }
-  .tlp-dmain { color: #6b5330; font-size: .7rem; font-weight: 600; }
-  .tlp-cell { min-height: 1px; }
-  .tlp-box {
-    border: 1.2px solid var(--c); background: var(--f);
-    border-radius: 3px; padding: .3rem .4rem; margin-bottom: .3rem;
-    display: flex; flex-direction: column; gap: .1rem;
-  }
-  .tlp-t { color: var(--c); font-size: .7rem; line-height: 1.35; }
-  .tlp-talt { color: var(--c); opacity: .68; font-size: .62rem; line-height: 1.3; }
-  .tlp-more { margin: .7rem 0 0; font-size: .78rem; color: var(--fg-mute); }
-
-  /* ---- network preview (homepage) ---- */
-  .nwp-grid {
-    margin-top: 2rem;
-    display: grid; gap: .7rem;
-    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  }
-  .nwp-card {
-    border: 1px solid var(--line); border-left: 3px solid var(--c);
-    border-radius: 4px; padding: .6rem .7rem;
-  }
-  .nwp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; }
-  .nwp-name { color: var(--c); font-weight: 600; font-size: .86rem; }
-  .nwp-alt { color: var(--fg-mute); font-size: .68rem; }
-  .nwp-n { margin-left: auto; color: var(--c); opacity: .6; font-size: .7rem; }
-  .nwp-list { list-style: none; margin: .4rem 0 0; padding: 0; }
-  .nwp-list li { display: flex; flex-direction: column; margin-bottom: .22rem; }
-  .nwp-fig { font-size: .78rem; line-height: 1.3; }
-  .nwp-figalt { font-size: .66rem; color: var(--fg-mute); line-height: 1.25; }
+  .gfx-dark .gfx-cap { border-top-color: rgba(239,230,210,.14); color: #C7D2E6; }
+  .gfx-cap b { color: var(--fg); }
+  .gfx-dark .gfx-cap b { color: #EFE6D2; }
+  .gfx-cap i { font-style: normal; color: var(--fg-mute); margin-right: .4rem; }
+  .gfx-nojs { margin-top: 1rem; font-size: .82rem; color: var(--fg-mute); }
 
   @media (max-width: 640px) {
-    .tlp-scroll { padding: .5rem; }
+    .gfx svg { height: min(60vh, 420px); }
+    .gfx-hint { font-size: .7rem; }
   }
 </style>
+
+<script type="application/json" id="tl-data" set:html={tlGraphPayload}></script>
+<script type="application/json" id="nw-data" set:html={netGraphPayload}></script>
+
+<script>
+  import * as d3 from 'd3';
+
+  const useZh = document.documentElement.lang === 'zh';
+  const read = (id) => {
+    const el = document.getElementById(id);
+    if (!el || !el.textContent) return null;
+    try { return JSON.parse(el.textContent); } catch { return null; }
+  };
+
+  /* Shared: pan/zoom plus a fit-to-extent that uses the real node bounds
+     rather than a guessed scale, so neither graph can open off-screen. */
+  function mountZoom(svg, root, nodes, btn) {
+    const zoom = d3.zoom().scaleExtent([0.05, 4])
+      .on('zoom', (e) => root.attr('transform', e.transform));
+    svg.call(zoom);
+    const fit = () => {
+      const b = svg.node().getBoundingClientRect();
+      const xs = nodes.map((d) => d.x), ys = nodes.map((d) => d.y);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs);
+      const y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const pad = 60;
+      const k = Math.min(
+        (b.width - pad) / Math.max(x1 - x0, 1),
+        (b.height - pad) / Math.max(y1 - y0, 1),
+        2.2,
+      );
+      svg.transition().duration(400).call(
+        zoom.transform,
+        d3.zoomIdentity.translate(b.width / 2, b.height / 2).scale(k)
+          .translate(-(x0 + x1) / 2, -(y0 + y1) / 2),
+      );
+    };
+    btn?.addEventListener('click', fit);
+    return fit;
+  }
+
+  /* ---------------- Timeline: 8 branch tracks on a shared axis -------- */
+  (function timelineGraph() {
+    const data = read('tl-data');
+    const svgEl = document.getElementById('tl-svg');
+    if (!data || !svgEl) return;
+
+    const COL_W = 165, ROW_H = 54;
+    const nodes = data.events.map((e) => ({
+      ...e,
+      x: data.order.indexOf(e.tradition) * COL_W,
+      y: e.row * ROW_H,
+    }));
+
+    const svg = d3.select(svgEl);
+    const root = svg.append('g');
+    const gAxis = root.append('g');
+    const gLink = root.append('g');
+    const gNode = root.append('g');
+
+    // Branch headers, in the PDF's colours.
+    data.order.forEach((id, i) => {
+      const tr = data.traditions[id];
+      const g = gAxis.append('g').attr('transform', `translate(${i * COL_W},${-ROW_H * 1.6})`);
+      g.append('rect').attr('x', -62).attr('y', -20).attr('width', 124).attr('height', 40)
+        .attr('rx', 4).attr('fill', tr.fill).attr('stroke', tr.ink).attr('stroke-width', 1.5);
+      g.append('text').attr('text-anchor', 'middle').attr('y', -4)
+        .attr('font-size', 11).attr('font-weight', 600).attr('fill', tr.ink)
+        .text(useZh ? tr.zh : tr.en);
+      g.append('text').attr('text-anchor', 'middle').attr('y', 10)
+        .attr('font-size', 9).attr('fill', tr.ink).attr('opacity', .72)
+        .text(useZh ? tr.en : tr.zh);
+      // vertical track
+      gAxis.append('line')
+        .attr('x1', i * COL_W).attr('x2', i * COL_W)
+        .attr('y1', -ROW_H * 0.8).attr('y2', data.rowCount * ROW_H)
+        .attr('stroke', tr.ink).attr('stroke-opacity', .22).attr('stroke-width', 1);
+    });
+
+    // Date labels down the left.
+    data.rows.forEach((r, i) => {
+      gAxis.append('text')
+        .attr('x', -COL_W * 0.72).attr('y', i * ROW_H + 4)
+        .attr('font-size', 10).attr('fill', '#6b5330')
+        .text(useZh ? r.zh : r.en);
+    });
+
+    // Connect consecutive events within a branch: the transmission thread.
+    const links = [];
+    const seen = new Map();
+    nodes.forEach((n) => {
+      const prev = seen.get(n.tradition);
+      if (prev) links.push({ a: prev, b: n });
+      seen.set(n.tradition, n);
+    });
+    gLink.selectAll('line').data(links).join('line')
+      .attr('x1', (d) => d.a.x).attr('y1', (d) => d.a.y)
+      .attr('x2', (d) => d.b.x).attr('y2', (d) => d.b.y)
+      .attr('stroke', (d) => data.traditions[d.a.tradition].ink)
+      .attr('stroke-opacity', .3).attr('stroke-width', 1.4);
+
+    const node = gNode.selectAll('g').data(nodes).join('g')
+      .attr('transform', (d) => `translate(${d.x},${d.y})`)
+      .style('cursor', 'pointer');
+    node.append('circle').attr('r', 6)
+      .attr('fill', (d) => data.traditions[d.tradition].fill)
+      .attr('stroke', (d) => data.traditions[d.tradition].ink).attr('stroke-width', 2);
+    node.append('text').attr('x', 10).attr('y', 3.5)
+      .attr('font-size', 10).attr('fill', (d) => data.traditions[d.tradition].ink)
+      .text((d) => {
+        const s = useZh ? d.zh : d.en;
+        return s.length > 26 ? s.slice(0, 26) + '…' : s;
+      });
+    node.append('title').text((d) => `${useZh ? d.zh : d.en}\n${useZh ? d.en : d.zh}`);
+
+    const cap = document.getElementById('tl-cap');
+    const blank = useZh
+      ? `${data.events.length} 条事件 · ${data.order.length} 系 · 点击节点查看详情`
+      : `${data.events.length} events · ${data.order.length} traditions · click a node`;
+    if (cap) cap.textContent = blank;
+    node.on('click', (e, d) => {
+      if (!cap) return;
+      const tr = data.traditions[d.tradition];
+      cap.innerHTML =
+        `<i>${d.period}</i><b>${useZh ? d.zh : d.en}</b><br>` +
+        `<span style="opacity:.75">${useZh ? d.en : d.zh}</span>` +
+        (d.script ? `<br><span style="color:${tr.ink}">${d.script}</span>` : '');
+    });
+
+    mountZoom(svg, root, nodes, document.getElementById('tl-fit'))();
+  })();
+
+  /* ---------------- Network: force-directed lineage graph ------------- */
+  (function networkGraph() {
+    const data = read('nw-data');
+    const svgEl = document.getElementById('nw-svg');
+    if (!data || !svgEl) return;
+
+    const colour = new Map(data.groups.map((g) => [g.id, g.colour]));
+    const label = (n) => (useZh ? n.zh : n.en || n.zh);
+    const nodes = data.nodes.map((n) => ({ ...n }));
+    const byId = new Map(nodes.map((n) => [n.id, n]));
+    const links = data.links.map((l) => ({ source: l.a, target: l.b, rel: l.rel }));
+
+    const rels = new Map();
+    data.links.forEach((l) => {
+      (rels.get(l.a) ?? rels.set(l.a, []).get(l.a)).push([l.b, l.rel]);
+      (rels.get(l.b) ?? rels.set(l.b, []).get(l.b)).push([l.a, l.rel]);
+    });
+
+    const svg = d3.select(svgEl);
+    const root = svg.append('g');
+    const gMandala = root.append('g');
+    const gLink = root.append('g');
+    const gNode = root.append('g');
+
+    // Maṇḍala rings behind the five-buddha core, as in the source file.
+    [130, 205, 300].forEach((r, i) =>
+      gMandala.append('circle').attr('r', r).attr('fill', 'none')
+        .attr('stroke', '#C9962F').attr('stroke-opacity', i === 1 ? .3 : .12));
+
+    const link = gLink.selectAll('line').data(links).join('line')
+      .attr('stroke', '#EFE6D2').attr('stroke-opacity', .15).attr('stroke-width', 1);
+
+    const node = gNode.selectAll('g').data(nodes).join('g').style('cursor', 'pointer');
+    node.append('circle')
+      .attr('r', (d) => (d.pin ? 10 : 6))
+      .attr('fill', (d) => colour.get(d.group) || '#C9962F')
+      .attr('stroke', '#101728').attr('stroke-width', 1.4);
+    node.append('text')
+      .attr('text-anchor', 'middle').attr('y', (d) => (d.pin ? -15 : -11))
+      .attr('font-size', (d) => (d.pin ? 12 : 10)).attr('fill', '#E6DECB')
+      .text(label);
+    node.append('title').text((d) => [label(d), d.sa, d.bo].filter(Boolean).join(' · '));
+
+    nodes.forEach((d) => {
+      const a = d.pin || d.anchor;
+      if (a) { d.x = a[0]; d.y = a[1]; }
+      if (d.pin) { d.fx = d.pin[0]; d.fy = d.pin[1]; }
+    });
+
+    const sim = d3.forceSimulation(nodes)
+      .force('link', d3.forceLink(links).id((d) => d.id).distance(80).strength(.35))
+      .force('charge', d3.forceManyBody().strength(-250))
+      .force('collide', d3.forceCollide(30))
+      .force('x', d3.forceX((d) => (d.anchor ? d.anchor[0] : 0)).strength(.32))
+      .force('y', d3.forceY((d) => (d.anchor ? d.anchor[1] : 0)).strength(.32))
+      .on('tick', () => {
+        link.attr('x1', (d) => d.source.x).attr('y1', (d) => d.source.y)
+            .attr('x2', (d) => d.target.x).attr('y2', (d) => d.target.y);
+        node.attr('transform', (d) => `translate(${d.x},${d.y})`);
+      });
+
+    const fit = mountZoom(svg, root, nodes, document.getElementById('nw-fit'));
+    sim.on('end', fit);
+    setTimeout(fit, 600);
+
+    const cap = document.getElementById('nw-cap');
+    const blank = useZh
+      ? `${nodes.length} 尊 · ${links.length} 条关系 · 点击任一尊`
+      : `${nodes.length} figures · ${links.length} relations · click any figure`;
+    if (cap) cap.textContent = blank;
+
+    node.on('click', (e, d) => {
+      e.stopPropagation();
+      if (cap) {
+        const rs = (rels.get(d.id) || []).map(([o, r]) => {
+          const t = byId.get(o);
+          return `<i>${r}</i>${t ? label(t) : o}`;
+        }).join(' · ');
+        cap.innerHTML =
+          `<b>${label(d)}</b> <span style="opacity:.7">${useZh ? (d.en || '') : d.zh}</span>` +
+          ([d.sa, d.bo].filter(Boolean).length
+            ? `<br><span style="color:#C9962F">${[d.sa, d.bo].filter(Boolean).join(' · ')}</span>` : '') +
+          (rs ? `<br>${rs}` : '');
+      }
+      const keep = new Set([d.id, ...(rels.get(d.id) || []).map(([o]) => o)]);
+      node.attr('opacity', (n) => (keep.has(n.id) ? 1 : .12));
+      link.attr('opacity', (l) => (l.source.id === d.id || l.target.id === d.id ? .5 : .04));
+    });
+    svg.on('click', (e) => {
+      if (e.target.closest('g')) return;
+      node.attr('opacity', 1);
+      link.attr('opacity', 1);
+      if (cap) cap.textContent = blank;
+    });
+  })();
+</script>

@@ -214,7 +214,7 @@ const payload = JSON.stringify({ nodes, links, groups });
   if (el && fig) {
     const data = JSON.parse(el.textContent || '{}');
     const useZh = document.documentElement.lang === 'zh';
-    import('https://cdn.jsdelivr.net/npm/d3@7/+esm')
+    import('d3')
       .then((d3) => {
         fig.hidden = false;
         const colour = new Map(data.groups.map((g) => [g.id, g.colour]));
