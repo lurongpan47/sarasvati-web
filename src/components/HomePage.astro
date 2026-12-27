@@ -503,13 +503,31 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
     node.append('circle').attr('r', 6)
       .attr('fill', (d) => data.traditions[d.tradition].fill)
       .attr('stroke', (d) => data.traditions[d.tradition].ink).attr('stroke-width', 2);
-    node.append('text').attr('x', 10).attr('y', 3.5)
-      .attr('font-size', 10).attr('fill', (d) => data.traditions[d.tradition].ink)
-      .text((d) => {
-        const s = useZh ? d.zh : d.en;
-        return s.length > 26 ? s.slice(0, 26) + '…' : s;
-      });
-    node.append('title').text((d) => `${useZh ? d.zh : d.en}\n${useZh ? d.en : d.zh}`);
+    // PDF box form: line 1 Chinese, line 2 indigenous script, line 3 English.
+    // All three always present; the viewer's locale only decides which is bold.
+    const clip = (s, n) => (s && s.length > n ? s.slice(0, n) + '…' : (s || ''));
+    const label = node.append('text').attr('x', 10).attr('font-size', 9.5);
+    label.append('tspan')          // 中文
+      .attr('x', 10).attr('dy', -3)
+      .attr('font-size', useZh ? 10.5 : 9.5)
+      .attr('font-weight', useZh ? 600 : 400)
+      .attr('fill', (d) => data.traditions[d.tradition].ink)
+      .text((d) => clip(d.zh, 24));
+    label.append('tspan')          // 原文字体 / 小语种
+      .attr('x', 10).attr('dy', 11)
+      .attr('font-size', 9)
+      .attr('fill', (d) => data.traditions[d.tradition].ink)
+      .attr('opacity', .9)
+      .text((d) => clip(d.script, 22));
+    label.append('tspan')          // English
+      .attr('x', 10).attr('dy', 11)
+      .attr('font-size', useZh ? 8.5 : 9.5)
+      .attr('font-weight', useZh ? 400 : 600)
+      .attr('fill', (d) => data.traditions[d.tradition].ink)
+      .attr('opacity', useZh ? .7 : 1)
+      .text((d) => clip(d.en, 30));
+    node.append('title').text((d) =>
+      [d.zh, d.script, d.en].filter(Boolean).join('\n'));
 
     const cap = document.getElementById('tl-cap');
     const blank = useZh
@@ -520,9 +538,9 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
       if (!cap) return;
       const tr = data.traditions[d.tradition];
       cap.innerHTML =
-        `<i>${d.period}</i><b>${useZh ? d.zh : d.en}</b><br>` +
-        `<span style="opacity:.75">${useZh ? d.en : d.zh}</span>` +
-        (d.script ? `<br><span style="color:${tr.ink}">${d.script}</span>` : '');
+        `<i>${d.period}</i><b>${d.zh}</b>` +
+        (d.script ? `<br><span style="color:${tr.ink}">${d.script}</span>` : '') +
+        `<br><span style="opacity:.75">${d.en}</span>`;
     });
 
     mountZoom(svg, root, nodes, document.getElementById('tl-fit'))();
@@ -565,11 +583,28 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
       .attr('r', (d) => (d.pin ? 10 : 6))
       .attr('fill', (d) => colour.get(d.group) || '#C9962F')
       .attr('stroke', '#101728').attr('stroke-width', 1.4);
-    node.append('text')
-      .attr('text-anchor', 'middle').attr('y', (d) => (d.pin ? -15 : -11))
-      .attr('font-size', (d) => (d.pin ? 12 : 10)).attr('fill', '#E6DECB')
-      .text(label);
-    node.append('title').text((d) => [label(d), d.sa, d.bo].filter(Boolean).join(' · '));
+    // Same three-register form as the timeline: 中文 / 梵·藏 / English.
+    const nclip = (s, n) => (s && s.length > n ? s.slice(0, n) + '…' : (s || ''));
+    const script = (d) => [d.sa, d.bo].filter(Boolean).join(' · ');
+    const nlab = node.append('text').attr('text-anchor', 'middle');
+    nlab.append('tspan')           // 中文
+      .attr('x', 0).attr('y', (d) => (d.pin ? -26 : -20))
+      .attr('font-size', (d) => (d.pin ? 12 : 10))
+      .attr('font-weight', useZh ? 600 : 400)
+      .attr('fill', '#E6DECB')
+      .text((d) => d.zh);
+    nlab.append('tspan')           // 梵文 / 藏文
+      .attr('x', 0).attr('dy', 10)
+      .attr('font-size', 8.5).attr('fill', '#C9962F').attr('opacity', .9)
+      .text((d) => nclip(script(d), 24));
+    nlab.append('tspan')           // English
+      .attr('x', 0).attr('dy', 10)
+      .attr('font-size', 8.5)
+      .attr('font-weight', useZh ? 400 : 600)
+      .attr('fill', '#9AA6BE')
+      .text((d) => nclip(d.en, 26));
+    node.append('title').text((d) =>
+      [d.zh, script(d), d.en].filter(Boolean).join('\n'));
 
     nodes.forEach((d) => {
       const a = d.pin || d.anchor;
@@ -607,9 +642,9 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
           return `<i>${r}</i>${t ? label(t) : o}`;
         }).join(' · ');
         cap.innerHTML =
-          `<b>${label(d)}</b> <span style="opacity:.7">${useZh ? (d.en || '') : d.zh}</span>` +
-          ([d.sa, d.bo].filter(Boolean).length
-            ? `<br><span style="color:#C9962F">${[d.sa, d.bo].filter(Boolean).join(' · ')}</span>` : '') +
+          `<b>${d.zh}</b>` +
+          (script(d) ? `<br><span style="color:#C9962F">${script(d)}</span>` : '') +
+          (d.en ? `<br><span style="opacity:.75">${d.en}</span>` : '') +
           (rs ? `<br>${rs}` : '');
       }
       const keep = new Set([d.id, ...(rels.get(d.id) || []).map(([o]) => o)]);
