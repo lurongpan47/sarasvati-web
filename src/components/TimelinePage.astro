@@ -1,21 +1,254 @@
 ---
 import { useTranslations, type Lang } from '../i18n/ui';
+import eventsRaw from '../data/timeline/events.jsonl?raw';
+import traditionsRaw from '../data/timeline/traditions.jsonl?raw';
+import provenance from '../data/timeline/provenance.json';
+
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const p = lang === 'en' ? '' : `/${lang}`;
 const repoRoot = 'https://github.com/lurongpan47/Sarasvati';
+
+type Tradition = { id: string; zh: string; en: string; note: string };
+type Event = {
+  id: string;
+  tradition: string;
+  period_zh: string;
+  period_en: string;
+  title_zh: string;
+  title_script?: string;
+  title_en: string;
+};
+
+const parseJsonl = <T,>(raw: string): T[] =>
+  raw
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => JSON.parse(l) as T);
+
+const traditions = parseJsonl<Tradition>(traditionsRaw);
+const events = parseJsonl<Event>(eventsRaw);
+
+// Canonical display order = the order traditions.jsonl declares (source → periphery).
+const order = traditions.map((tr) => tr.id);
+const bucket = new Map<string, Event[]>();
+for (const id of order) bucket.set(id, []);
+const orphans: Event[] = [];
+for (const ev of events) {
+  const b = bucket.get(ev.tradition);
+  if (b) b.push(ev);
+  else orphans.push(ev);
+}
+
+// Events are authored in chronological order in events.jsonl; preserve file order
+// rather than re-sorting, because period strings ("c. 404 BCE", "7th–11th c.")
+// are prose and not machine-comparable. Re-sorting would silently reorder.
+const useZh = lang === 'zh';
+const label = (tr: Tradition) => (useZh ? tr.zh : tr.en);
+const subLabel = (tr: Tradition) => (useZh ? tr.en : tr.zh);
+const period = (ev: Event) => (useZh ? ev.period_zh : ev.period_en);
+const title = (ev: Event) => (useZh ? ev.title_zh : ev.title_en);
+// The non-primary-language title is shown as a secondary line so that every
+// entry stays verifiable against the Chinese source data in all locales.
+const altTitle = (ev: Event) => (useZh ? ev.title_en : ev.title_zh);
+
+const CLAMP = 320; // chars before an entry is collapsed behind a disclosure
 ---
+
 <section style="padding: 4rem 0 1rem;">
   <div class="container">
     <h1>{t('canon.title')}</h1>
     <p class="section-intro">{t('canon.intro')}</p>
+
     <div class="btn-row">
       <a class="btn" href={`${repoRoot}/raw/main/docs/Global-Buddhist-Canon-Transmission-Timeline.pdf`} rel="noopener">{t('canon.pdf')} ↗</a>
       <a class="btn btn-ghost" href={`${repoRoot}/blob/main/docs/timeline-data/events.jsonl`} rel="noopener">{t('data.jsonl')} ↗</a>
     </div>
+
+    <p class="tl-provenance">
+      {provenance.events} events · {provenance.traditions} traditions ·
+      <a href={`${repoRoot}/blob/main/docs/timeline-data/events.jsonl`} rel="noopener">events.jsonl</a>
+      @ <code>{provenance.upstream_commit}</code> · CC BY-SA 4.0
+    </p>
+
+    <nav class="tl-jump" aria-label="Traditions">
+      {traditions.map((tr) => (
+        <a href={`#tr-${tr.id}`} class="tl-chip">
+          {label(tr)} <span class="tl-chip-n">{bucket.get(tr.id)!.length}</span>
+        </a>
+      ))}
+    </nav>
+
+    <div class="tl-wrap">
+      {traditions.map((tr) => (
+        <section class="tl-lane" id={`tr-${tr.id}`}>
+          <header class="tl-lane-head">
+            <h2>{label(tr)}</h2>
+            <p class="tl-lane-sub">{subLabel(tr)} · {tr.note}</p>
+          </header>
+
+          <ol class="tl-events">
+            {bucket.get(tr.id)!.map((ev) => {
+              const body = title(ev);
+              const alt = altTitle(ev);
+              const long = body.length > CLAMP;
+              return (
+                <li class="tl-event" id={ev.id}>
+                  <div class="tl-period">{period(ev)}</div>
+                  <div class="tl-body">
+                    {long ? (
+                      <details class="tl-details">
+                        <summary>
+                          <span class="tl-title">{body.slice(0, CLAMP)}…</span>
+                        </summary>
+                        <p class="tl-title tl-full">{body}</p>
+                        {alt && <p class="tl-alt">{alt}</p>}
+                      </details>
+                    ) : (
+                      <>
+                        <p class="tl-title">{body}</p>
+                        {alt && <p class="tl-alt">{alt}</p>}
+                      </>
+                    )}
+                    {ev.title_script && <p class="tl-script">{ev.title_script}</p>}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
+
+      {orphans.length > 0 && (
+        <section class="tl-lane" id="tr-other">
+          <header class="tl-lane-head">
+            <h2>{useZh ? '跨系·多支交叉' : 'Cross-tradition'}</h2>
+            <p class="tl-lane-sub">
+              {useZh
+                ? '所属传承未在 traditions.jsonl 中声明的条目'
+                : 'Entries whose tradition id is not declared in traditions.jsonl'}
+            </p>
+          </header>
+          <ol class="tl-events">
+            {orphans.map((ev) => (
+              <li class="tl-event" id={ev.id}>
+                <div class="tl-period">{period(ev)}</div>
+                <div class="tl-body">
+                  <p class="tl-title">{title(ev)}</p>
+                  {altTitle(ev) && <p class="tl-alt">{altTitle(ev)}</p>}
+                  {ev.title_script && <p class="tl-script">{ev.title_script}</p>}
+                  <p class="tl-orphan-tag">tradition: <code>{ev.tradition}</code></p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </div>
+
     <p style="margin-top: 2.5rem; color: var(--fg-mute); font-size: 0.88rem;">
       <a href={`${p}/#timeline`}>← {t('nav.timeline')}</a>
     </p>
   </div>
 </section>
+
+<style>
+  .tl-provenance {
+    margin-top: 1rem;
+    color: var(--fg-mute);
+    font-size: 0.82rem;
+  }
+  .tl-provenance code { font-size: 0.78rem; }
+
+  .tl-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1.75rem 0 0.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .tl-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-size: 0.84rem;
+    text-decoration: none;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  .tl-chip:hover, .tl-chip:focus-visible { background: var(--fg); color: var(--bg); }
+  .tl-chip-n { color: var(--fg-mute); font-size: 0.76rem; }
+  .tl-chip:hover .tl-chip-n, .tl-chip:focus-visible .tl-chip-n { color: var(--bg); }
+
+  .tl-lane { margin-top: 3rem; scroll-margin-top: 2rem; }
+  .tl-lane-head { margin-bottom: 1.25rem; }
+  .tl-lane-head h2 { margin: 0; font-size: 1.3rem; }
+  .tl-lane-sub {
+    margin: 0.25rem 0 0;
+    color: var(--fg-mute);
+    font-size: 0.85rem;
+  }
+
+  .tl-events {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.1rem;
+    border-left: 2px solid var(--line);
+  }
+  .tl-event {
+    position: relative;
+    padding: 0 0 1.6rem 1.1rem;
+    scroll-margin-top: 2rem;
+  }
+  .tl-event::before {
+    content: '';
+    position: absolute;
+    left: -1.47rem;
+    top: 0.42rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--fg);
+  }
+  .tl-period {
+    font-family: var(--font-serif);
+    font-size: 0.92rem;
+    color: var(--fg-mute);
+    margin-bottom: 0.25rem;
+  }
+  .tl-title { margin: 0; font-size: 0.97rem; line-height: 1.6; }
+  .tl-alt {
+    margin: 0.35rem 0 0;
+    color: var(--fg-mute);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+  .tl-script {
+    margin: 0.4rem 0 0;
+    font-size: 0.88rem;
+    color: var(--fg-mute);
+  }
+  .tl-orphan-tag { margin: 0.4rem 0 0; font-size: 0.78rem; color: var(--fg-mute); }
+
+  .tl-details summary {
+    cursor: pointer;
+    list-style: revert;
+  }
+  .tl-details summary::marker { color: var(--fg-mute); }
+  .tl-details[open] summary { margin-bottom: 0.5rem; }
+  .tl-details[open] summary .tl-title { display: none; }
+  .tl-full { margin: 0; }
+
+  @media (max-width: 640px) {
+    .tl-events { padding-left: 0.9rem; }
+    .tl-event { padding-left: 0.9rem; }
+    .tl-event::before { left: -1.28rem; }
+  }
+</style>

@@ -1,0 +1,9 @@
+{
+  "upstream_repo": "lurongpan47/Sarasvati",
+  "upstream_commit": "20e549e",
+  "synced_at": "2026-12-27T14:51:56Z",
+  "events": 99,
+  "traditions": 8,
+  "source_of_truth": "docs/timeline-data/events.jsonl",
+  "license": "CC BY-SA 4.0"
+}
