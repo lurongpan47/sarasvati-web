@@ -282,8 +282,8 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   <div class="container">
     <h2 class="section-title">{useZh ? '藏传法脉师承总图' : 'Tibetan Buddhist Lineages — Masters and Transmission'}</h2>
     <p class="section-intro">{useZh
-      ? '纵向为年代（自上而下），横向为教派（自左而右按形成先后）。每框一位祖师：汉文 · 藏文 · 年代。'
-      : 'Vertical axis is time (top to bottom); columns are schools, left to right by date of formation. Each box is one master: Chinese · Tibetan · dates.'}</p>
+      ? '纵向为年代（自上而下），横向为教派（自左而右按形成先后）。每框一位祖师：汉文 · 藏文 · 英文（Wylie 转写或既有英译）；点击看年代。'
+      : 'Vertical axis is time (top to bottom); columns are schools, left to right by date of formation. Each box is one master: Chinese · Tibetan · English (Wylie transliteration or an existing English form); click for dates.'}</p>
     <figure class="gfx" id="tb-figure">
       <div class="gfx-bar">
         <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击祖师' : 'Drag to pan · scroll to zoom · click a master'}</span>
@@ -755,12 +755,12 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
     const t = node.append('text').attr('text-anchor', 'middle');
     t.append('tspan').attr('x', 0).attr('y', -8).attr('font-size', 10.5).attr('font-weight', 600).attr('fill', (d) => colour.get(d.school) || '#6b5330').text((d) => clip(d.zh, 16));
     t.append('tspan').attr('x', 0).attr('dy', 12).attr('font-size', 9).attr('fill', (d) => colour.get(d.school) || '#6b5330').attr('opacity', .9).text((d) => clip(d.bo, 22));
-    t.append('tspan').attr('x', 0).attr('dy', 11).attr('font-size', 8.5).attr('fill', '#726a5e').text((d) => clip(d.note, 22));
-    node.append('title').text((d) => `${d.zh}\n${d.bo}\n${d.note}`);
+    t.append('tspan').attr('x', 0).attr('dy', 11).attr('font-size', 8.5).attr('fill', '#726a5e').text((d) => clip(d.en, 26));
+    node.append('title').text((d) => `${d.zh}\n${d.bo}\n${d.en}\n${d.note}`);
     const cap = document.getElementById('tb-cap');
     const blank = useZh ? `${nodes.length} 位祖师 · ${data.schools.length - 1} 派 · 文本依据师承 ${data.edges.length} 条` : `${nodes.length} masters · ${data.schools.length - 1} schools · ${data.edges.length} text-attested lineage links`;
     if (cap) cap.textContent = blank;
-    node.on('click', (e, d) => { if (cap) cap.innerHTML = `<b>${d.zh}</b><br><span style="color:${colour.get(d.school)}">${d.bo}</span><br><span style="opacity:.75">${d.note || ''}</span>`; });
+    node.on('click', (e, d) => { if (cap) cap.innerHTML = `<b>${d.zh}</b><br><span style="color:${colour.get(d.school)}">${d.bo}</span><br><span style="opacity:.8">${d.en || ''}</span>${d.note ? `<br><i>${d.note}</i>` : ''}`; });
     svg.on('click', (e) => { if (!e.target.closest('g') && cap) cap.textContent = blank; });
     mountZoom(svg, root, nodes, document.getElementById('tb-fit'))();
   })();
