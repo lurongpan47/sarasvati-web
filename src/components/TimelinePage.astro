@@ -22,45 +22,81 @@ type Event = {
 };
 
 const parseJsonl = <T,>(raw: string): T[] =>
-  raw
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean)
-    .map((l) => JSON.parse(l) as T);
+  raw.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => JSON.parse(l) as T);
 
 const traditions = parseJsonl<Tradition>(traditionsRaw);
 const events = parseJsonl<Event>(eventsRaw);
 
-// Canonical display order = the order traditions.jsonl declares (source → periphery).
+/*
+ * Palette sampled directly from the canonical PDF
+ * (docs/Global-Buddhist-Canon-Transmission-Timeline.pdf, rendered at 72dpi,
+ * dominant border + fill colour measured inside each header box).
+ * Not transcribed from memory or from a description of the chart.
+ */
+const PALETTE: Record<string, { ink: string; fill: string }> = {
+  india:      { ink: '#8a6a2f', fill: '#f6e7c8' },
+  sanskrit:   { ink: '#7a5a2e', fill: '#efe3d0' },
+  pali:       { ink: '#4f6b44', fill: '#dcebd6' },
+  seasia:     { ink: '#3f6b58', fill: '#d6e8de' },
+  silkroad:   { ink: '#3e5c6e', fill: '#d9e3ea' },
+  chinese:    { ink: '#8a4130', fill: '#f0dbd2' },
+  sinosphere: { ink: '#5b4680', fill: '#e2d8ec' },
+  tibetan:    { ink: '#8a5a22', fill: '#f5dfc9' },
+};
+const DATE_INK = '#6b5330';
+const FALLBACK = { ink: '#6b5330', fill: '#ede5d3' };
+const hues = (id: string) => PALETTE[id] ?? FALLBACK;
+
 const order = traditions.map((tr) => tr.id);
 const bucket = new Map<string, Event[]>();
 for (const id of order) bucket.set(id, []);
 const orphans: Event[] = [];
 for (const ev of events) {
   const b = bucket.get(ev.tradition);
-  if (b) b.push(ev);
-  else orphans.push(ev);
+  if (b) b.push(ev); else orphans.push(ev);
 }
 
-// Events are authored in chronological order in events.jsonl; preserve file order
-// rather than re-sorting, because period strings ("c. 404 BCE", "7th–11th c.")
-// are prose and not machine-comparable. Re-sorting would silently reorder.
 const useZh = lang === 'zh';
 const label = (tr: Tradition) => (useZh ? tr.zh : tr.en);
 const subLabel = (tr: Tradition) => (useZh ? tr.en : tr.zh);
 const period = (ev: Event) => (useZh ? ev.period_zh : ev.period_en);
 const title = (ev: Event) => (useZh ? ev.title_zh : ev.title_en);
-// The non-primary-language title is shown as a secondary line so that every
-// entry stays verifiable against the Chinese source data in all locales.
 const altTitle = (ev: Event) => (useZh ? ev.title_en : ev.title_zh);
 
-const CLAMP = 320; // chars before an entry is collapsed behind a disclosure
+/*
+ * Row grid. events.jsonl file order is the curated chronological sequence;
+ * period strings are prose ("c. 404 BCE", "7th-11th c.") and are NOT
+ * machine-comparable, so we never re-sort. We assign each event a row by
+ * walking the file in order and opening a new row whenever the period label
+ * changes. That reproduces the PDF's shared date axis without inventing dates.
+ */
+type Row = { period_zh: string; period_en: string; cells: Map<string, Event[]> };
+const rows: Row[] = [];
+let cur: Row | null = null;
+for (const ev of events) {
+  if (!cur || cur.period_zh !== ev.period_zh || cur.period_en !== ev.period_en) {
+    cur = { period_zh: ev.period_zh, period_en: ev.period_en, cells: new Map() };
+    rows.push(cur);
+  }
+  const list = cur.cells.get(ev.tradition) ?? [];
+  list.push(ev);
+  cur.cells.set(ev.tradition, list);
+}
+const rowPeriod = (r: Row) => (useZh ? r.period_zh : r.period_en);
+const rowAltPeriod = (r: Row) => (useZh ? r.period_en : r.period_zh);
+
+const CLAMP = 240;
+const colVars = traditions
+  .map((tr) => `--c-${tr.id}:${hues(tr.id).ink};--f-${tr.id}:${hues(tr.id).fill};`)
+  .join('');
 ---
 
-<section style="padding: 4rem 0 1rem;">
+<section class="tl-page" style={colVars}>
   <div class="container">
-    <h1>{t('canon.title')}</h1>
-    <p class="section-intro">{t('canon.intro')}</p>
+    <header class="tl-head">
+      <h1 class="tl-h1">{t('canon.title')}</h1>
+      <p class="tl-sub">{t('canon.intro')}</p>
+    </header>
 
     <div class="btn-row">
       <a class="btn" href={`${repoRoot}/raw/main/docs/Global-Buddhist-Canon-Transmission-Timeline.pdf`} rel="noopener">{t('canon.pdf')} ↗</a>
@@ -73,43 +109,122 @@ const CLAMP = 320; // chars before an entry is collapsed behind a disclosure
       @ <code>{provenance.upstream_commit}</code> · CC BY-SA 4.0
     </p>
 
-    <nav class="tl-jump" aria-label="Traditions">
+    {/* Legend doubles as the column key, as in the PDF */}
+    <nav class="tl-legend" aria-label="Traditions">
       {traditions.map((tr) => (
-        <a href={`#tr-${tr.id}`} class="tl-chip">
-          {label(tr)} <span class="tl-chip-n">{bucket.get(tr.id)!.length}</span>
+        <a
+          href={`#tr-${tr.id}`}
+          class="tl-chip"
+          data-tr={tr.id}
+          style={`--ink:var(--c-${tr.id});--fill:var(--f-${tr.id})`}
+        >
+          <span class="tl-chip-main">{label(tr)}</span>
+          <span class="tl-chip-sub">{subLabel(tr)}</span>
+          <span class="tl-chip-n">{bucket.get(tr.id)!.length}</span>
         </a>
       ))}
     </nav>
 
-    <div class="tl-wrap">
+    <div class="tl-controls">
+      <button type="button" class="tl-btn" data-act="expand">{useZh ? '全部展开' : 'Expand all'}</button>
+      <button type="button" class="tl-btn" data-act="collapse">{useZh ? '全部收起' : 'Collapse all'}</button>
+      <button type="button" class="tl-btn" data-act="clear" hidden>{useZh ? '显示全部传承' : 'Show all traditions'}</button>
+      <span class="tl-filternote" hidden></span>
+    </div>
+
+    {/* ---------- WIDE: 9-column matrix, mirroring the PDF ---------- */}
+    <div class="tl-matrix-scroll">
+      <div class="tl-matrix" role="table" aria-label={t('canon.title')}>
+        <div class="tl-mrow tl-mhead" role="row">
+          <div class="tl-mdate tl-mth" role="columnheader">{useZh ? '年代' : 'Date'}</div>
+          {traditions.map((tr) => (
+            <div
+              class="tl-mth tl-mcol-head"
+              role="columnheader"
+              data-tr={tr.id}
+              style={`--ink:var(--c-${tr.id});--fill:var(--f-${tr.id})`}
+            >
+              <span class="tl-mth-main">{label(tr)}</span>
+              <span class="tl-mth-note">{tr.note}</span>
+            </div>
+          ))}
+        </div>
+
+        {rows.map((r) => (
+          <div class="tl-mrow" role="row">
+            <div class="tl-mdate" role="rowheader">
+              <span class="tl-mdate-main">{rowPeriod(r)}</span>
+              <span class="tl-mdate-alt">{rowAltPeriod(r)}</span>
+            </div>
+            {traditions.map((tr) => {
+              const cell = r.cells.get(tr.id) ?? [];
+              return (
+                <div class="tl-mcell" role="cell" data-tr={tr.id}>
+                  {cell.map((ev) => {
+                    const body = title(ev);
+                    const long = body.length > CLAMP;
+                    return (
+                      <article
+                        class="tl-box"
+                        id={ev.id}
+                        data-tr={tr.id}
+                        style={`--ink:var(--c-${tr.id});--fill:var(--f-${tr.id})`}
+                      >
+                        {long ? (
+                          <details class="tl-det">
+                            <summary><span class="tl-bt">{body.slice(0, CLAMP)}…</span></summary>
+                            <p class="tl-bt tl-bt-full">{body}</p>
+                            <p class="tl-alt">{altTitle(ev)}</p>
+                          </details>
+                        ) : (
+                          <>
+                            <p class="tl-bt">{body}</p>
+                            <p class="tl-alt">{altTitle(ev)}</p>
+                          </>
+                        )}
+                        {ev.title_script && <p class="tl-script">{ev.title_script}</p>}
+                      </article>
+                    );
+                  })}
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* ---------- NARROW: stacked lanes, same palette ---------- */}
+    <div class="tl-lanes">
       {traditions.map((tr) => (
-        <section class="tl-lane" id={`tr-${tr.id}`}>
+        <section
+          class="tl-lane"
+          id={`tr-${tr.id}`}
+          data-tr={tr.id}
+          style={`--ink:var(--c-${tr.id});--fill:var(--f-${tr.id})`}
+        >
           <header class="tl-lane-head">
             <h2>{label(tr)}</h2>
             <p class="tl-lane-sub">{subLabel(tr)} · {tr.note}</p>
           </header>
-
           <ol class="tl-events">
             {bucket.get(tr.id)!.map((ev) => {
               const body = title(ev);
-              const alt = altTitle(ev);
               const long = body.length > CLAMP;
               return (
-                <li class="tl-event" id={ev.id}>
+                <li class="tl-event">
                   <div class="tl-period">{period(ev)}</div>
-                  <div class="tl-body">
+                  <div class="tl-box tl-box-lane">
                     {long ? (
-                      <details class="tl-details">
-                        <summary>
-                          <span class="tl-title">{body.slice(0, CLAMP)}…</span>
-                        </summary>
-                        <p class="tl-title tl-full">{body}</p>
-                        {alt && <p class="tl-alt">{alt}</p>}
+                      <details class="tl-det">
+                        <summary><span class="tl-bt">{body.slice(0, CLAMP)}…</span></summary>
+                        <p class="tl-bt tl-bt-full">{body}</p>
+                        <p class="tl-alt">{altTitle(ev)}</p>
                       </details>
                     ) : (
                       <>
-                        <p class="tl-title">{body}</p>
-                        {alt && <p class="tl-alt">{alt}</p>}
+                        <p class="tl-bt">{body}</p>
+                        <p class="tl-alt">{altTitle(ev)}</p>
                       </>
                     )}
                     {ev.title_script && <p class="tl-script">{ev.title_script}</p>}
@@ -122,24 +237,24 @@ const CLAMP = 320; // chars before an entry is collapsed behind a disclosure
       ))}
 
       {orphans.length > 0 && (
-        <section class="tl-lane" id="tr-other">
+        <section class="tl-lane" id="tr-other" style={`--ink:${FALLBACK.ink};--fill:${FALLBACK.fill}`}>
           <header class="tl-lane-head">
-            <h2>{useZh ? '跨系·多支交叉' : 'Cross-tradition'}</h2>
+            <h2>{useZh ? '跨系 · 未声明传承' : 'Cross-tradition / undeclared'}</h2>
             <p class="tl-lane-sub">
               {useZh
-                ? '所属传承未在 traditions.jsonl 中声明的条目'
-                : 'Entries whose tradition id is not declared in traditions.jsonl'}
+                ? '条目的 tradition 值不在 traditions.jsonl 中'
+                : 'tradition id not declared in traditions.jsonl'}
             </p>
           </header>
           <ol class="tl-events">
             {orphans.map((ev) => (
-              <li class="tl-event" id={ev.id}>
+              <li class="tl-event">
                 <div class="tl-period">{period(ev)}</div>
-                <div class="tl-body">
-                  <p class="tl-title">{title(ev)}</p>
-                  {altTitle(ev) && <p class="tl-alt">{altTitle(ev)}</p>}
+                <div class="tl-box tl-box-lane">
+                  <p class="tl-bt">{title(ev)}</p>
+                  <p class="tl-alt">{altTitle(ev)}</p>
                   {ev.title_script && <p class="tl-script">{ev.title_script}</p>}
-                  <p class="tl-orphan-tag">tradition: <code>{ev.tradition}</code></p>
+                  <p class="tl-orphan">tradition: <code>{ev.tradition}</code></p>
                 </div>
               </li>
             ))}
@@ -148,107 +263,189 @@ const CLAMP = 320; // chars before an entry is collapsed behind a disclosure
       )}
     </div>
 
-    <p style="margin-top: 2.5rem; color: var(--fg-mute); font-size: 0.88rem;">
-      <a href={`${p}/#timeline`}>← {t('nav.timeline')}</a>
-    </p>
+    <p class="tl-back"><a href={`${p}/#timeline`}>← {t('nav.timeline')}</a></p>
   </div>
 </section>
 
 <style>
-  .tl-provenance {
-    margin-top: 1rem;
-    color: var(--fg-mute);
-    font-size: 0.82rem;
+  /* Paper + ink sampled from the PDF */
+  .tl-page {
+    --paper: #fbf7ee;
+    --paper-box: #fffdf8;
+    --rule: #d9d0be;
+    --date-ink: #6b5330;
+    --date-fill: #ede5d3;
+    padding: 3.5rem 0 1rem;
+    background: var(--paper);
   }
+  :global(html.dark) .tl-page,
+  :global([data-theme='dark']) .tl-page {
+    --paper: #17150f;
+    --paper-box: #1d1b14;
+    --rule: #3a342a;
+  }
+
+  .tl-head { margin-bottom: 1.5rem; }
+  .tl-h1 { margin: 0; }
+  .tl-sub { margin: 0.6rem 0 0; color: var(--fg-mute); max-width: 62ch; }
+
+  .tl-provenance { margin-top: 1rem; color: var(--fg-mute); font-size: 0.82rem; }
   .tl-provenance code { font-size: 0.78rem; }
 
-  .tl-jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 1.75rem 0 0.5rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--line);
+  /* ---- legend / colour key ---- */
+  .tl-legend {
+    display: flex; flex-wrap: wrap; gap: 0.45rem;
+    margin: 1.75rem 0 1rem;
   }
   .tl-chip {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.35rem;
-    padding: 0.3rem 0.65rem;
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    font-size: 0.84rem;
+    display: flex; flex-direction: column; gap: 0.1rem;
+    padding: 0.4rem 0.7rem;
+    border: 1.5px solid var(--ink);
+    background: var(--fill);
+    border-radius: 4px;
     text-decoration: none;
-    color: var(--fg);
-    white-space: nowrap;
+    min-width: 7.5rem;
+    transition: transform .12s ease, box-shadow .12s ease;
   }
-  .tl-chip:hover, .tl-chip:focus-visible { background: var(--fg); color: var(--bg); }
-  .tl-chip-n { color: var(--fg-mute); font-size: 0.76rem; }
-  .tl-chip:hover .tl-chip-n, .tl-chip:focus-visible .tl-chip-n { color: var(--bg); }
+  .tl-chip:hover, .tl-chip:focus-visible { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+  .tl-chip-main { color: var(--ink); font-size: 0.86rem; font-weight: 600; }
+  .tl-chip-sub { color: var(--ink); opacity: .72; font-size: 0.72rem; }
+  .tl-chip-n { color: var(--ink); opacity: .6; font-size: 0.7rem; font-variant-numeric: tabular-nums; }
+  .tl-chip[aria-pressed='true'] { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-  .tl-lane { margin-top: 3rem; scroll-margin-top: 2rem; }
-  .tl-lane-head { margin-bottom: 1.25rem; }
-  .tl-lane-head h2 { margin: 0; font-size: 1.3rem; }
-  .tl-lane-sub {
-    margin: 0.25rem 0 0;
-    color: var(--fg-mute);
-    font-size: 0.85rem;
+  .tl-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1.25rem; }
+  .tl-btn {
+    font: inherit; font-size: 0.8rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--rule); border-radius: 3px;
+    background: var(--paper-box); color: var(--fg); cursor: pointer;
   }
+  .tl-btn:hover { background: var(--fg); color: var(--paper); }
+  .tl-filternote { font-size: 0.78rem; color: var(--fg-mute); }
 
-  .tl-events {
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0 1.1rem;
-    border-left: 2px solid var(--line);
+  /* ---- shared box styling (PDF: hairline border + pale tint) ---- */
+  .tl-box {
+    border: 1.2px solid var(--ink);
+    background: var(--fill);
+    border-radius: 4px;
+    padding: 0.5rem 0.6rem;
+    margin-bottom: 0.5rem;
   }
-  .tl-event {
-    position: relative;
-    padding: 0 0 1.6rem 1.1rem;
-    scroll-margin-top: 2rem;
+  .tl-bt { margin: 0; font-size: 0.84rem; line-height: 1.5; color: var(--ink); }
+  .tl-alt { margin: 0.3rem 0 0; font-size: 0.76rem; line-height: 1.45; color: var(--ink); opacity: .72; }
+  .tl-script { margin: 0.3rem 0 0; font-size: 0.78rem; color: var(--ink); opacity: .85; }
+  .tl-orphan { margin: 0.3rem 0 0; font-size: 0.72rem; color: var(--ink); opacity: .7; }
+  .tl-det summary { cursor: pointer; }
+  .tl-det summary::marker { color: var(--ink); }
+  .tl-det[open] summary .tl-bt { display: none; }
+  .tl-bt-full { margin: 0; }
+
+  /* ---- wide matrix ---- */
+  .tl-matrix-scroll { overflow-x: auto; padding-bottom: 1rem; }
+  .tl-matrix { min-width: 1100px; border-top: 1px solid var(--rule); }
+  .tl-mrow {
+    display: grid;
+    grid-template-columns: 7.5rem repeat(8, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
   }
+  .tl-mhead { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 2px solid var(--rule); }
+  .tl-mth { font-size: 0.78rem; }
+  .tl-mcol-head {
+    border: 1.5px solid var(--ink); background: var(--fill);
+    border-radius: 4px; padding: 0.4rem 0.5rem;
+    display: flex; flex-direction: column; gap: 0.12rem;
+  }
+  .tl-mth-main { color: var(--ink); font-weight: 600; font-size: 0.8rem; }
+  .tl-mth-note { color: var(--ink); opacity: .7; font-size: 0.68rem; }
+  .tl-mdate {
+    border: 1.2px solid var(--date-ink); background: var(--date-fill);
+    border-radius: 4px; padding: 0.35rem 0.45rem;
+    display: flex; flex-direction: column; gap: 0.1rem;
+    position: sticky; left: 0; z-index: 1;
+  }
+  .tl-mdate-main { color: var(--date-ink); font-size: 0.78rem; font-weight: 600; }
+  .tl-mdate-alt { color: var(--date-ink); opacity: .7; font-size: 0.68rem; }
+  .tl-mcell { min-height: 1px; }
+  .tl-mcell .tl-box:last-child { margin-bottom: 0; }
+
+  /* dimming when a tradition filter is active */
+  .tl-matrix.is-filtered .tl-mcell:not(.is-on),
+  .tl-matrix.is-filtered .tl-mcol-head:not(.is-on) { opacity: .16; }
+
+  /* ---- narrow lanes ---- */
+  .tl-lanes { display: none; }
+  .tl-lane { margin-top: 2.5rem; scroll-margin-top: 1.5rem; }
+  .tl-lane-head { border-left: 4px solid var(--ink); padding-left: 0.7rem; margin-bottom: 1rem; }
+  .tl-lane-head h2 { margin: 0; font-size: 1.15rem; color: var(--ink); }
+  .tl-lane-sub { margin: 0.2rem 0 0; font-size: 0.8rem; color: var(--ink); opacity: .72; }
+  .tl-events { list-style: none; margin: 0; padding: 0 0 0 0.9rem; border-left: 2px solid var(--ink); }
+  .tl-event { position: relative; padding: 0 0 1.2rem 0.9rem; }
   .tl-event::before {
-    content: '';
-    position: absolute;
-    left: -1.47rem;
-    top: 0.42rem;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--fg);
+    content: ''; position: absolute; left: -1.26rem; top: .4rem;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--ink);
   }
-  .tl-period {
-    font-family: var(--font-serif);
-    font-size: 0.92rem;
-    color: var(--fg-mute);
-    margin-bottom: 0.25rem;
-  }
-  .tl-title { margin: 0; font-size: 0.97rem; line-height: 1.6; }
-  .tl-alt {
-    margin: 0.35rem 0 0;
-    color: var(--fg-mute);
-    font-size: 0.86rem;
-    line-height: 1.55;
-  }
-  .tl-script {
-    margin: 0.4rem 0 0;
-    font-size: 0.88rem;
-    color: var(--fg-mute);
-  }
-  .tl-orphan-tag { margin: 0.4rem 0 0; font-size: 0.78rem; color: var(--fg-mute); }
+  .tl-period { font-size: 0.82rem; color: var(--ink); opacity: .8; margin-bottom: 0.25rem; }
 
-  .tl-details summary {
-    cursor: pointer;
-    list-style: revert;
-  }
-  .tl-details summary::marker { color: var(--fg-mute); }
-  .tl-details[open] summary { margin-bottom: 0.5rem; }
-  .tl-details[open] summary .tl-title { display: none; }
-  .tl-full { margin: 0; }
+  .tl-back { margin-top: 2.5rem; color: var(--fg-mute); font-size: 0.88rem; }
 
-  @media (max-width: 640px) {
-    .tl-events { padding-left: 0.9rem; }
-    .tl-event { padding-left: 0.9rem; }
-    .tl-event::before { left: -1.28rem; }
+  @media (max-width: 900px) {
+    .tl-matrix-scroll { display: none; }
+    .tl-lanes { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tl-chip { transition: none; }
   }
 </style>
+
+<script>
+  // Progressive enhancement only: the full chronology is already in the HTML.
+  const root = document.querySelector('.tl-page');
+  if (root) {
+    const matrix = root.querySelector('.tl-matrix');
+    const chips = Array.from(root.querySelectorAll('.tl-chip'));
+    const clearBtn = root.querySelector('[data-act="clear"]');
+    const note = root.querySelector('.tl-filternote');
+    let active = null;
+
+    const apply = () => {
+      if (!matrix) return;
+      matrix.classList.toggle('is-filtered', active !== null);
+      matrix.querySelectorAll('.tl-mcell, .tl-mcol-head').forEach((el) => {
+        el.classList.toggle('is-on', active === null || el.getAttribute('data-tr') === active);
+      });
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.getAttribute('data-tr') === active)));
+      if (clearBtn) clearBtn.hidden = active === null;
+      if (note) {
+        note.hidden = active === null;
+        if (active) {
+          const chip = chips.find((c) => c.getAttribute('data-tr') === active);
+          note.textContent = chip ? chip.querySelector('.tl-chip-main').textContent : '';
+        }
+      }
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', (e) => {
+        // On wide screens filter in place; on narrow screens let the anchor jump.
+        if (window.matchMedia('(max-width: 900px)').matches) return;
+        e.preventDefault();
+        const id = chip.getAttribute('data-tr');
+        active = active === id ? null : id;
+        apply();
+      });
+    });
+
+    clearBtn?.addEventListener('click', () => { active = null; apply(); });
+
+    root.querySelector('[data-act="expand"]')?.addEventListener('click', () => {
+      root.querySelectorAll('details.tl-det').forEach((d) => d.open = true);
+    });
+    root.querySelector('[data-act="collapse"]')?.addEventListener('click', () => {
+      root.querySelectorAll('details.tl-det').forEach((d) => d.open = false);
+    });
+  }
+</script>
