@@ -1,0 +1,279 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import nodesRaw from '../data/network/nodes.jsonl?raw';
+import linksRaw from '../data/network/links.jsonl?raw';
+import groupsRaw from '../data/network/groups.jsonl?raw';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = lang === 'en' ? '' : `/${lang}`;
+const repoRoot = 'https://github.com/lurongpan47/Sarasvati';
+
+type Group = { id: string; zh: string; en: string; colour: string };
+type Node = {
+  id: string; zh: string; en: string; en_basis: string;
+  sa: string; bo: string; group: string; note_zh: string;
+  pin?: [number, number]; anchor?: [number, number];
+  homonym_warning?: string; needs_review?: string;
+};
+type Link = { a: string; b: string; rel_zh: string };
+
+const parse = <T,>(raw: string): T[] =>
+  raw.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => JSON.parse(l) as T);
+
+const groups = parse<Group>(groupsRaw);
+const nodes = parse<Node>(nodesRaw);
+const links = parse<Link>(linksRaw);
+
+const useZh = lang === 'zh';
+const gLabel = (g: Group) => (useZh ? g.zh : g.en || g.zh);
+const gAlt = (g: Group) => (useZh ? g.en : g.zh);
+const nLabel = (n: Node) => (useZh ? n.zh : n.en || n.zh);
+const nAlt = (n: Node) => (useZh ? n.en : n.zh);
+
+const byGroup = new Map<string, Node[]>();
+for (const g of groups) byGroup.set(g.id, []);
+for (const n of nodes) byGroup.get(n.group)?.push(n);
+
+const colourOf = new Map(groups.map((g) => [g.id, g.colour]));
+const nameOf = new Map(nodes.map((n) => [n.id, n]));
+
+// Relations per node, for the static (no-JS) listing.
+const rels = new Map<string, { other: string; rel: string }[]>();
+for (const l of links) {
+  (rels.get(l.a) ?? rels.set(l.a, []).get(l.a)!).push({ other: l.b, rel: l.rel_zh });
+  (rels.get(l.b) ?? rels.set(l.b, []).get(l.b)!).push({ other: l.a, rel: l.rel_zh });
+}
+
+const homonyms = nodes.filter((n) => n.homonym_warning);
+const payload = JSON.stringify({ nodes, links, groups });
+---
+
+<section class="nw-page">
+  <div class="container">
+    <h1>{t('network.title')}</h1>
+    <p class="section-intro">{t('network.intro')}</p>
+
+    <p class="nw-prov">
+      {nodes.length} nodes · {links.length} relations · {groups.length} lineage groups ·
+      <a href={`${repoRoot}/blob/main/docs/network-data/nodes.jsonl`} rel="noopener">nodes.jsonl</a>
+      · CC BY-SA 4.0
+    </p>
+
+    {homonyms.length > 0 && (
+      <aside class="nw-warn">
+        <strong>{useZh ? '同名异位' : 'Shared names, different referents'}</strong>
+        <ul>
+          {homonyms.map((n) => (
+            <li>
+              <b>{nLabel(n)}</b> <span class="nw-dim">({nAlt(n)})</span> — {n.homonym_warning}
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+
+    <nav class="nw-legend" aria-label="Lineage groups">
+      {groups.map((g) => (
+        <a href={`#g-${g.id}`} class="nw-chip" style={`--c:${g.colour}`}>
+          <span class="nw-chip-main">{gLabel(g)}</span>
+          <span class="nw-chip-sub">{gAlt(g)}</span>
+          <span class="nw-chip-n">{byGroup.get(g.id)!.length}</span>
+        </a>
+      ))}
+    </nav>
+
+    {/* Interactive graph. Rendered only if JS + D3 load; the full roster below
+        is always present, so the page is complete without either. */}
+    <figure class="nw-figure" id="nw-figure" hidden>
+      <svg id="nw-svg" role="img" aria-label={t('network.title')}></svg>
+      <figcaption class="nw-cap">
+        <span class="nw-hint">{useZh ? '点击任一尊查看关系 · 可拖动缩放' : 'Click any figure for its relations · drag and zoom'}</span>
+        <button type="button" id="nw-reset" class="nw-btn">{useZh ? '归心' : 'Recentre'}</button>
+      </figcaption>
+    </figure>
+
+    {/* Static roster: the actual data, readable with JS off. */}
+    <div class="nw-roster">
+      {groups.map((g) => (
+        <section class="nw-group" id={`g-${g.id}`} style={`--c:${g.colour}`}>
+          <header class="nw-group-head">
+            <h2>{gLabel(g)}</h2>
+            <p class="nw-group-sub">{gAlt(g)}</p>
+          </header>
+          <ul class="nw-cards">
+            {byGroup.get(g.id)!.map((n) => (
+              <li class="nw-card" id={`n-${n.id}`}>
+                <p class="nw-name">{nLabel(n)}</p>
+                <p class="nw-alt">{nAlt(n)}</p>
+                {(n.sa || n.bo) && (
+                  <p class="nw-script">
+                    {n.sa && <span class="nw-sa">{n.sa}</span>}
+                    {n.sa && n.bo && <span class="nw-sep"> · </span>}
+                    {n.bo && <span class="nw-bo">{n.bo}</span>}
+                  </p>
+                )}
+                <p class="nw-note">{n.note_zh}</p>
+                {rels.get(n.id) && (
+                  <details class="nw-rels">
+                    <summary>{useZh ? '关系' : 'Relations'} ({rels.get(n.id)!.length})</summary>
+                    <ul>
+                      {rels.get(n.id)!.map((r) => {
+                        const o = nameOf.get(r.other);
+                        return (
+                          <li>
+                            <i>{r.rel}</i>{' '}
+                            <a href={`#n-${r.other}`}>{o ? nLabel(o) : r.other}</a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
+                )}
+                {n.needs_review && <p class="nw-review">{n.needs_review}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <p class="nw-back"><a href={`${p}/`}>← {t('nav.network')}</a></p>
+  </div>
+</section>
+
+<script type="application/json" id="nw-data" set:html={payload}></script>
+
+<style>
+  .nw-page { padding: 3.5rem 0 1rem; }
+  .nw-prov { margin-top: 1rem; color: var(--fg-mute); font-size: .82rem; }
+
+  .nw-warn {
+    margin: 1.5rem 0; padding: .9rem 1.1rem;
+    border-left: 3px solid #C9962F; background: rgba(201,150,47,.08);
+    font-size: .86rem; line-height: 1.6;
+  }
+  .nw-warn ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+  .nw-dim { color: var(--fg-mute); }
+
+  .nw-legend { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.75rem 0 1.25rem; }
+  .nw-chip {
+    display: flex; flex-direction: column; gap: .08rem;
+    padding: .38rem .7rem; border: 1.5px solid var(--c); border-radius: 4px;
+    text-decoration: none; min-width: 7rem;
+    background: color-mix(in srgb, var(--c) 10%, transparent);
+  }
+  .nw-chip-main { color: var(--c); font-size: .84rem; font-weight: 600; }
+  .nw-chip-sub { color: var(--fg-mute); font-size: .7rem; }
+  .nw-chip-n { color: var(--c); opacity: .65; font-size: .7rem; }
+
+  .nw-figure { margin: 0 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: #101728; }
+  #nw-svg { width: 100%; height: min(70vh, 620px); display: block; touch-action: none; }
+  .nw-cap {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: .6rem .9rem; border-top: 1px solid rgba(239,230,210,.14);
+    color: #9AA6BE; font-size: .78rem;
+  }
+  .nw-btn {
+    font: inherit; font-size: .76rem; padding: .25rem .7rem; cursor: pointer;
+    background: transparent; color: #C9962F;
+    border: 1px solid rgba(201,150,47,.5); border-radius: 999px;
+  }
+
+  .nw-group { margin-top: 2.5rem; scroll-margin-top: 1.5rem; }
+  .nw-group-head { border-left: 4px solid var(--c); padding-left: .7rem; margin-bottom: 1rem; }
+  .nw-group-head h2 { margin: 0; font-size: 1.15rem; color: var(--c); }
+  .nw-group-sub { margin: .15rem 0 0; font-size: .8rem; color: var(--fg-mute); }
+
+  .nw-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .nw-card {
+    border: 1px solid var(--line); border-left: 3px solid var(--c);
+    border-radius: 4px; padding: .6rem .75rem; scroll-margin-top: 1.5rem;
+  }
+  .nw-name { margin: 0; font-size: .95rem; font-weight: 600; }
+  .nw-alt { margin: .1rem 0 0; font-size: .8rem; color: var(--fg-mute); }
+  .nw-script { margin: .3rem 0 0; font-size: .82rem; color: var(--c); }
+  .nw-sep { color: var(--fg-mute); }
+  .nw-note { margin: .4rem 0 0; font-size: .8rem; line-height: 1.55; color: var(--fg-mute); }
+  .nw-rels { margin-top: .4rem; font-size: .78rem; }
+  .nw-rels summary { cursor: pointer; color: var(--c); }
+  .nw-rels ul { margin: .35rem 0 0; padding-left: 1rem; }
+  .nw-rels i { font-style: normal; color: var(--fg-mute); margin-right: .35rem; }
+  .nw-review { margin: .35rem 0 0; font-size: .74rem; color: #8a6a2f; }
+  .nw-back { margin-top: 2.5rem; font-size: .88rem; color: var(--fg-mute); }
+</style>
+
+<script>
+  // Progressive enhancement. The roster above is the real content; this only
+  // adds a graph view when D3 is reachable. Failure here must leave the page
+  // fully usable, so the figure stays hidden until D3 actually loads.
+  const el = document.getElementById('nw-data');
+  const fig = document.getElementById('nw-figure');
+  if (el && fig) {
+    const data = JSON.parse(el.textContent || '{}');
+    const useZh = document.documentElement.lang === 'zh';
+    import('https://cdn.jsdelivr.net/npm/d3@7/+esm')
+      .then((d3) => {
+        fig.hidden = false;
+        const colour = new Map(data.groups.map((g) => [g.id, g.colour]));
+        const label = (n) => (useZh ? n.zh : n.en || n.zh);
+        const nodes = data.nodes.map((n) => ({ ...n }));
+        const links = data.links.map((l) => ({ source: l.a, target: l.b, rel: l.rel_zh }));
+
+        const svg = d3.select('#nw-svg');
+        const root = svg.append('g');
+        const gLink = root.append('g');
+        const gNode = root.append('g');
+
+        const link = gLink.selectAll('line').data(links).join('line')
+          .attr('stroke', '#EFE6D2').attr('stroke-opacity', .16).attr('stroke-width', 1);
+
+        const node = gNode.selectAll('g').data(nodes).join('g').style('cursor', 'pointer');
+        node.append('circle')
+          .attr('r', (d) => (d.pin ? 10 : 6))
+          .attr('fill', (d) => colour.get(d.group) || '#C9962F')
+          .attr('stroke', '#101728').attr('stroke-width', 1.4);
+        node.append('text')
+          .attr('text-anchor', 'middle').attr('y', (d) => (d.pin ? -15 : -11))
+          .attr('font-size', (d) => (d.pin ? 12 : 10)).attr('fill', '#E6DECB')
+          .text(label);
+        node.append('title').text((d) => [label(d), d.sa, d.bo].filter(Boolean).join(' · '));
+
+        nodes.forEach((d) => {
+          const a = d.pin || d.anchor;
+          if (a) { d.x = a[0]; d.y = a[1]; }
+          if (d.pin) { d.fx = d.pin[0]; d.fy = d.pin[1]; }
+        });
+
+        d3.forceSimulation(nodes)
+          .force('link', d3.forceLink(links).id((d) => d.id).distance(80).strength(.35))
+          .force('charge', d3.forceManyBody().strength(-240))
+          .force('collide', d3.forceCollide(30))
+          .force('x', d3.forceX((d) => (d.anchor ? d.anchor[0] : 0)).strength(.32))
+          .force('y', d3.forceY((d) => (d.anchor ? d.anchor[1] : 0)).strength(.32))
+          .on('tick', () => {
+            link.attr('x1', (d) => d.source.x).attr('y1', (d) => d.source.y)
+                .attr('x2', (d) => d.target.x).attr('y2', (d) => d.target.y);
+            node.attr('transform', (d) => `translate(${d.x},${d.y})`);
+          });
+
+        const zoom = d3.zoom().scaleExtent([.08, 3]).on('zoom', (e) => root.attr('transform', e.transform));
+        svg.call(zoom);
+        const recentre = () => {
+          const b = svg.node().getBoundingClientRect();
+          svg.transition().duration(400).call(
+            zoom.transform,
+            d3.zoomIdentity.translate(b.width / 2, b.height / 2).scale(Math.min(b.width, b.height) / 1400),
+          );
+        };
+        recentre();
+        document.getElementById('nw-reset')?.addEventListener('click', recentre);
+        node.on('click', (e, d) => {
+          document.getElementById(`n-${d.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      })
+      .catch(() => { /* D3 unreachable: roster below is the content. */ });
+  }
+</script>

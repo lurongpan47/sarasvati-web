@@ -1,0 +1,9 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import NetworkPage from '../../../components/NetworkPage.astro';
+import { useTranslations } from '../../../i18n/ui';
+const t = useTranslations('bo');
+---
+<Layout title={t('network.title') + ' · Sarasvatī'}>
+  <NetworkPage lang="bo" />
+</Layout>
