@@ -6,6 +6,9 @@ import tlTransRaw from '../data/timeline/transmissions.jsonl?raw';
 import netNodesRaw from '../data/network/nodes.jsonl?raw';
 import netGroupsRaw from '../data/network/groups.jsonl?raw';
 import netLinksRaw from '../data/network/links.jsonl?raw';
+import tbSchoolsRaw from '../data/lineage/tibetan/schools.jsonl?raw';
+import tbNodesRaw from '../data/lineage/tibetan/nodes.jsonl?raw';
+import tbEdgesRaw from '../data/lineage/tibetan/edges.jsonl?raw';
 
 interface Props {
   lang: Lang;
@@ -132,6 +135,14 @@ const netGraphPayload = JSON.stringify({
   })),
   links: netLinks.map((l) => ({ a: l.a, b: l.b, rel: l.rel_zh })),
 });
+
+// ---- Tibetan lineage (藏传法脉师承总图) ----
+// Nodes/dates/columns come from the PDF's text layer. Only 3 edges have a
+// textual basis; the ~150 drawn arrows are line geometry and are NOT traced.
+const tbSchools = parseJsonl<any>(tbSchoolsRaw);
+const tbNodes = parseJsonl<any>(tbNodesRaw);
+const tbEdges = parseJsonl<any>(tbEdgesRaw);
+const tbGraphPayload = JSON.stringify({ schools: tbSchools, nodes: tbNodes, edges: tbEdges });
 
 // Local link prefix (empty for en default, /<lang> for others)
 const p = lang === 'en' ? '' : `/${lang}`;
@@ -267,6 +278,30 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   </div>
 </section>
 
+<section id="lineage-tibetan">
+  <div class="container">
+    <h2 class="section-title">{useZh ? '藏传法脉师承总图' : 'Tibetan Buddhist Lineages — Masters and Transmission'}</h2>
+    <p class="section-intro">{useZh
+      ? '纵向为年代（自上而下），横向为教派（自左而右按形成先后）。每框一位祖师：汉文 · 藏文 · 年代。'
+      : 'Vertical axis is time (top to bottom); columns are schools, left to right by date of formation. Each box is one master: Chinese · Tibetan · dates.'}</p>
+    <figure class="gfx" id="tb-figure">
+      <div class="gfx-bar">
+        <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击祖师' : 'Drag to pan · scroll to zoom · click a master'}</span>
+        <button type="button" class="gfx-btn" id="tb-fit">{useZh ? '全览' : 'Fit'}</button>
+      </div>
+      <svg id="tb-svg" role="img" aria-label="Tibetan lineages"></svg>
+      <figcaption class="gfx-cap" id="tb-cap"></figcaption>
+    </figure>
+    <p class="gfx-note">{useZh
+      ? '实线箭头＝PDF 文本层明确记载的师承（仅 3 条）。淡灰线＝同栏年代顺序，不是师承断言。PDF 上其余约 150 条箭头为线条几何，未从像素描取；待逐条补入依据。'
+      : 'Solid arrows = teacher→disciple relations stated in the PDF\'s text (3 only). Faint grey lines = chronological order within a column, not a lineage claim. The ~150 other arrows in the PDF are line geometry and were not traced from pixels; they await sourced entry.'}</p>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href={`${repoRoot}/raw/main/docs/Tibetan-Lineage-Master-Chart.pdf`} rel="noopener">PDF ↗</a>
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/docs/lineage-data/tibetan/nodes.jsonl`} rel="noopener">nodes.jsonl ↗</a>
+    </div>
+  </div>
+</section>
+
 <section id="help">
   <div class="container">
     <h2 class="section-title">{t('help.title')}</h2>
@@ -367,6 +402,7 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   .gfx-cap b { color: var(--fg); }
   .gfx-dark .gfx-cap b { color: #EFE6D2; }
   .gfx-cap i { font-style: normal; color: var(--fg-mute); margin-right: .4rem; }
+  .gfx-note { margin: .6rem 0 0; font-size: .78rem; line-height: 1.5; color: var(--fg-mute); }
   .gfx-nojs { margin-top: 1rem; font-size: .82rem; color: var(--fg-mute); }
 
   @media (max-width: 640px) {
@@ -377,6 +413,7 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
 
 <script type="application/json" id="tl-data" set:html={tlGraphPayload}></script>
 <script type="application/json" id="nw-data" set:html={netGraphPayload}></script>
+<script type="application/json" id="tb-data" set:html={tbGraphPayload}></script>
 
 <script>
   import * as d3 from 'd3';
@@ -658,5 +695,73 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
       link.attr('opacity', 1);
       if (cap) cap.textContent = blank;
     });
+  })();
+
+  /* ---------------- Tibetan lineage: time axis × school columns ---------- */
+  (function tibetanLineage() {
+    const data = read('tb-data'); const svgEl = document.getElementById('tb-svg');
+    if (!data || !svgEl) return;
+    const COL_W = 190, BOX_W = 168, BOX_H = 46, Y0 = 740, Y1 = 2030, PX_PER_YEAR = 1.05;
+    const colOf = new Map(data.schools.map((s, i) => [s.id, i]));
+    const colour = new Map(data.schools.map((s) => [s.id, s.colour]));
+    const yOf = (yr) => (yr - Y0) * PX_PER_YEAR;
+    // place: dated nodes by y0; undated stack at top of their column
+    const nodes = data.nodes.map((n) => ({ ...n, x: colOf.get(n.school) * COL_W, y: n.y0 != null ? yOf(n.y0) : -40 }));
+    // de-overlap within column: sort by y, push down (PDF: 同一栏内过密处略向下错开)
+    data.schools.forEach((s) => {
+      const col = nodes.filter((n) => n.school === s.id).sort((a, b) => a.y - b.y);
+      let last = -Infinity; col.forEach((n) => { if (n.y < last + BOX_H + 6) n.y = last + BOX_H + 6; last = n.y; });
+    });
+    const byId = new Map(nodes.map((n) => [n.id, n]));
+    const svg = d3.select(svgEl); const root = svg.append('g');
+    const gAxis = root.append('g'), gThread = root.append('g'), gEdge = root.append('g'), gNode = root.append('g');
+    svg.append('defs').append('marker').attr('id', 'tb-arrow').attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5)
+      .attr('markerWidth', 7).attr('markerHeight', 7).attr('orient', 'auto')
+      .append('path').attr('d', 'M0,0 L10,5 L0,10 z').attr('fill', '#3a3630');
+    // year ticks
+    for (let yr = 800; yr <= 2000; yr += 100) {
+      gAxis.append('line').attr('x1', -COL_W * 0.55).attr('x2', data.schools.length * COL_W).attr('y1', yOf(yr)).attr('y2', yOf(yr))
+        .attr('stroke', '#d9d0be').attr('stroke-width', .8);
+      gAxis.append('text').attr('x', -COL_W * 0.6).attr('y', yOf(yr) + 4).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#6b5330').text(yr);
+    }
+    // column headers
+    data.schools.forEach((s, i) => {
+      const g = gAxis.append('g').attr('transform', `translate(${i * COL_W},${-120})`);
+      g.append('rect').attr('x', -BOX_W / 2).attr('y', -22).attr('width', BOX_W).attr('height', 44).attr('rx', 4).attr('fill', s.colour).attr('fill-opacity', .12).attr('stroke', s.colour).attr('stroke-width', 1.5);
+      g.append('text').attr('text-anchor', 'middle').attr('y', -4).attr('font-size', 12).attr('font-weight', 600).attr('fill', s.colour).text(s.zh);
+      g.append('text').attr('text-anchor', 'middle').attr('y', 12).attr('font-size', 10).attr('fill', s.colour).attr('opacity', .85).text(s.bo);
+    });
+    // column threads (chronology, NOT lineage)
+    data.schools.forEach((s) => {
+      const col = nodes.filter((n) => n.school === s.id).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < col.length; i++) gThread.append('line')
+        .attr('x1', col[i-1].x).attr('y1', col[i-1].y + BOX_H / 2).attr('x2', col[i].x).attr('y2', col[i].y - BOX_H / 2)
+        .attr('stroke', '#9a9488').attr('stroke-opacity', .35).attr('stroke-width', 1);
+    });
+    // asserted edges
+    data.edges.forEach((e) => {
+      const a = byId.get(e.from), b = byId.get(e.to); if (!a || !b) return;
+      const same = a.school === b.school;
+      gEdge.append('path').attr('fill', 'none').attr('stroke', same ? colour.get(b.school) : '#555').attr('stroke-width', 1.8)
+        .attr('stroke-dasharray', e.kind === 'skip' ? '3,4' : null).attr('marker-end', 'url(#tb-arrow)')
+        .attr('d', `M${a.x},${a.y + BOX_H/2} C${a.x},${(a.y+b.y)/2} ${b.x},${(a.y+b.y)/2} ${b.x},${b.y - BOX_H/2}`)
+        .append('title').text(e.basis);
+    });
+    const clip = (t, n) => (t && t.length > n ? t.slice(0, n) + '…' : (t || ''));
+    const node = gNode.selectAll('g').data(nodes).join('g').attr('transform', (d) => `translate(${d.x},${d.y})`).style('cursor', 'pointer');
+    node.append('rect').attr('x', -BOX_W/2).attr('y', -BOX_H/2).attr('width', BOX_W).attr('height', BOX_H).attr('rx', 3)
+      .attr('fill', (d) => colour.get(d.school) || '#6b5330').attr('fill-opacity', .09)
+      .attr('stroke', (d) => colour.get(d.school) || '#6b5330').attr('stroke-width', 1.2);
+    const t = node.append('text').attr('text-anchor', 'middle');
+    t.append('tspan').attr('x', 0).attr('y', -8).attr('font-size', 10.5).attr('font-weight', 600).attr('fill', (d) => colour.get(d.school) || '#6b5330').text((d) => clip(d.zh, 16));
+    t.append('tspan').attr('x', 0).attr('dy', 12).attr('font-size', 9).attr('fill', (d) => colour.get(d.school) || '#6b5330').attr('opacity', .9).text((d) => clip(d.bo, 22));
+    t.append('tspan').attr('x', 0).attr('dy', 11).attr('font-size', 8.5).attr('fill', '#726a5e').text((d) => clip(d.note, 22));
+    node.append('title').text((d) => `${d.zh}\n${d.bo}\n${d.note}`);
+    const cap = document.getElementById('tb-cap');
+    const blank = useZh ? `${nodes.length} 位祖师 · ${data.schools.length - 1} 派 · 文本依据师承 ${data.edges.length} 条` : `${nodes.length} masters · ${data.schools.length - 1} schools · ${data.edges.length} text-attested lineage links`;
+    if (cap) cap.textContent = blank;
+    node.on('click', (e, d) => { if (cap) cap.innerHTML = `<b>${d.zh}</b><br><span style="color:${colour.get(d.school)}">${d.bo}</span><br><span style="opacity:.75">${d.note || ''}</span>`; });
+    svg.on('click', (e) => { if (!e.target.closest('g') && cap) cap.textContent = blank; });
+    mountZoom(svg, root, nodes, document.getElementById('tb-fit'))();
   })();
 </script>
