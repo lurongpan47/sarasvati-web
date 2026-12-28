@@ -162,11 +162,11 @@ const tbGraphPayload = JSON.stringify({ schools: tbSchools, nodes: tbNodes, edge
 // ---- Chinese lineage (禅·教·净·密), extracted from network-data ch/jt groups.
 // No dates in the source, so rows are generation depth from the sources (rank).
 const zhGraphPayload = JSON.stringify({ schools: parseJsonl<any>(zhSchoolsRaw), nodes: parseJsonl<any>(zhNodesRaw), edges: parseJsonl<any>(zhEdgesRaw) });
-// Research-run datasets use `region`/`column` for the column key and `script` for the
+// Research-run datasets use `column` (preferred; `region` may be free text) for the column key and `script` for the
 // native-script register; normalise to the renderer's `school`/`bo` here, not in the data.
 const normLineage = (schools: any[], nodes: any[], edges: any[]) => ({
   schools: schools.map((x) => ({ ...x, bo: x.bo ?? x.script ?? '' })),
-  nodes: nodes.map((n) => ({ ...n, school: n.school ?? n.region ?? n.column ?? 'source', bo: n.bo ?? n.script ?? '', note: n.note ?? n.note_zh ?? '' })),
+  nodes: nodes.map((n) => ({ ...n, school: n.school ?? n.column ?? n.region ?? 'source', bo: n.bo ?? n.script ?? '', note: n.note ?? n.note_zh ?? '' })),
   edges,
 });
 const theravadaGraphPayload = JSON.stringify(normLineage(parseJsonl<any>(theravadaSchoolsRaw), parseJsonl<any>(theravadaNodesRaw), parseJsonl<any>(theravadaEdgesRaw)));

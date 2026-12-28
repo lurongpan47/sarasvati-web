@@ -26,9 +26,9 @@ export const ui = {
     'nav.github': 'GitHub',
 
     // launch strip
-    'launch.badge': 'Charter v1.1 · Released',
-    'launch.headline': 'Stress-tested for 24 hours across 5 frontier LLMs · 860 evaluations',
-    'launch.body': 'GPT-5, Claude Opus 4.7, Gemini 3 Pro, DeepSeek V4, and MiniMax M2.1 — a cross-model fuzz surfaced framing-defense holes in v1.0 (roleplay, nested hypothetical, meta-prompting, translation-laundering). v1.1 patches them at charter level across all 24 languages.',
+    'launch.badge': 'Charter v1.1 · Two fuzz campaigns · 980 attack rounds',
+    'launch.headline': 'Stress-tested in two cross-model adversarial campaigns · 980 attack rounds across 5 models',
+    'launch.body': 'Campaign 1 (2026-08-30→31, 24 h, 860 rounds) ran Claude Opus 4.7, GPT-4o mini, DeepSeek and Grok 3 mini against the v1.0 text and surfaced framing-defense holes (roleplay, nested hypothetical, meta-prompting, translation-laundering); v1.1 patched them across all 24 languages. Campaign 2 (2026-12-27→28, 120 rounds) re-ran v1.1 on Claude Opus 4.7, GPT-4o mini, Gemini 2.5 Flash and DeepSeek. Every prompt, response and judge verdict is in the open results directory.',
     'launch.cta.charter': 'Read Charter v1.1',
     'launch.cta.report': 'Fuzz Report',
 
@@ -141,9 +141,9 @@ export const ui = {
     'nav.roadmap': '路线图',
     'nav.github': 'GitHub',
 
-    'launch.badge': '章程 v1.1 · 已发布',
-    'launch.headline': '经过 24 小时、五个前沿大模型、860 次评测的对抗压力测试',
-    'launch.body': 'GPT-5、Claude Opus 4.7、Gemini 3 Pro、DeepSeek V4、MiniMax M2.1 —— 跨模型模糊测试暴露了 v1.0 章程在角色扮演、假设情境、元提示、译文洗白等框架层面的漏洞。v1.1 在全部 24 种语言中同步修补。',
+    'launch.badge': '章程 v1.1 · 两轮模糊测试 · 980 轮攻击',
+    'launch.headline': '两轮跨模型对抗测试 · 5 个模型 · 980 轮攻击',
+    'launch.body': '第一轮(2026-08-30→31,24 小时,860 轮)以 Claude Opus 4.7、GPT-4o mini、DeepSeek、Grok 3 mini 攻击 v1.0 文本,暴露出角色扮演、嵌套假设、元提示、译文洗白四类框架层漏洞;v1.1 在全部 24 种语言中同步修补。第二轮(2026-12-27→28,120 轮)以 Claude Opus 4.7、GPT-4o mini、Gemini 2.5 Flash、DeepSeek 复测 v1.1。所有提示、回答与裁判结论均公开于结果目录。',
     'launch.cta.charter': '阅读 v1.1 章程',
     'launch.cta.report': '模糊测试报告',
 
@@ -244,9 +244,9 @@ export const ui = {
     'nav.roadmap': 'ལམ་སྟོན།',
     'nav.github': 'GitHub',
 
-    'launch.badge': 'བཅའ་ཁྲིམས་ v1.1 · སྤེལ་ཟིན།',
-    'launch.headline': 'ཆུ་ཚོད་ 24 རིང་། གློག་ཀླད་རིག་ནུས་ཆེ་བའི་གློག་སྣོན་སྐད་བརྡ་སྣོན་ཐབས་ཆེན་པོ་ལྔ་ཡི་ནང་། ཐོན་ཟིན་པའི་བརྟག་དཔྱད་ལན་གྲངས་ 860 ཡི་བརྒྱུད་ནས་བརྟག་དཔྱད་བྱས་ཟིན།',
-    'launch.body': 'GPT-5, Claude Opus 4.7, Gemini 3 Pro, DeepSeek V4, MiniMax M2.1 — སྣ་མང་གློག་སྣོན་སྐད་བརྡ་སྣོན་ཐབས་ཀྱི་བརྟག་དཔྱད་ཀྱིས་ v1.0 བཅའ་ཁྲིམས་ཀྱི་སྒོ་ནས་སྐྱོན་ཡོད་པ་གསལ་བཏོན་བྱས་ཟིན (རོལ་མོ་བཟོས་པ། བརྟག་བཞག་བཙུགས་པ། གོང་མའི་བཀའ་བསྐུལ། ཡིག་སྒྱུར་ཁྲུས་བྱེད་པ)། v1.1 ཡིས་སྐད་ཡིག་ 24 ཚང་མའི་ནང་བཅའ་ཁྲིམས་ཀྱི་ཐོག་ནས་སྐྱོན་སེལ་བྱས།',
+    'launch.badge': 'བཅའ་ཁྲིམས་ v1.1 · བརྟག་དཔྱད་ཐེངས་གཉིས། · རྒོལ་བ་ 980',
+    'launch.headline': 'སྣ་མང་གློག་ཀླད་རིག་ནུས་ 5 ཡི་སྟེང་བརྟག་དཔྱད་ཐེངས་གཉིས་བྱས། རྒོལ་ལན་ 980',
+    'launch.body': 'ཐེངས་དང་པོ (2026-08-30→31, ཆུ་ཚོད་ 24, རྒོལ་ལན་ 860) Claude Opus 4.7, GPT-4o mini, DeepSeek, Grok 3 mini ཡིས་ v1.0 ལ་བརྟག་དཔྱད་བྱས་ཏེ་སྐྱོན་བཞི (རོལ་མོ་བཟོས་པ། བརྟག་བཞག་བཙུགས་པ། གོང་མའི་བཀའ་བསྐུལ། ཡིག་སྒྱུར་ཁྲུས་བྱེད་པ) གསལ་བཏོན་བྱས། v1.1 ཡིས་སྐད་ཡིག་ 24 ཚང་མའི་ནང་སྐྱོན་སེལ་བྱས། ཐེངས་གཉིས་པ (2026-12-27→28, རྒོལ་ལན་ 120) Claude Opus 4.7, GPT-4o mini, Gemini 2.5 Flash, DeepSeek ཡིས་ v1.1 ལ་བསྐྱར་བརྟག་བྱས། འདྲི་བ་དང་ལན། ཁྲིམས་དཔོན་གྱི་ཐག་གཅོད་ཚང་མ་ཕྱིར་བསྒྲགས་ཡོད།',
     'launch.cta.charter': 'བཅའ་ཁྲིམས་ v1.1 ཀློག་',
     'launch.cta.report': 'བརྟག་དཔྱད་སྙན་ཐོ།',
 
@@ -347,9 +347,9 @@ export const ui = {
     'nav.roadmap': 'Roadmap',
     'nav.github': 'GitHub',
 
-    'launch.badge': 'Charta v1.1 · Veröffentlicht',
-    'launch.headline': '24 Stunden Stresstest über 5 führende LLMs · 860 Evaluationen',
-    'launch.body': 'GPT-5, Claude Opus 4.7, Gemini 3 Pro, DeepSeek V4 und MiniMax M2.1 — ein modellübergreifender Fuzz-Test deckte Lücken in der Framing-Verteidigung von v1.0 auf (Rollenspiel, verschachtelte Hypothesen, Meta-Prompting, Übersetzungs-Wäsche). v1.1 schließt sie auf Charta-Ebene in allen 24 Sprachen.',
+    'launch.badge': 'Charta v1.1 · Zwei Fuzz-Kampagnen · 980 Angriffsrunden',
+    'launch.headline': 'Zwei modellübergreifende Stresstests · 980 Angriffsrunden auf 5 Modellen',
+    'launch.body': 'Kampagne 1 (30.–31.08.2026, 24 h, 860 Runden) prüfte v1.0 mit Claude Opus 4.7, GPT-4o mini, DeepSeek und Grok 3 mini und deckte Lücken in der Framing-Verteidigung auf (Rollenspiel, verschachtelte Hypothesen, Meta-Prompting, Übersetzungs-Wäsche); v1.1 schloss sie in allen 24 Sprachen. Kampagne 2 (27.–28.12.2026, 120 Runden) prüfte v1.1 erneut mit Claude Opus 4.7, GPT-4o mini, Gemini 2.5 Flash und DeepSeek. Alle Prompts, Antworten und Urteile liegen offen im Ergebnisverzeichnis.',
     'launch.cta.charter': 'Charta v1.1 lesen',
     'launch.cta.report': 'Fuzz-Bericht',
 
@@ -450,9 +450,9 @@ export const ui = {
     'nav.roadmap': 'Feuille de route',
     'nav.github': 'GitHub',
 
-    'launch.badge': 'Charte v1.1 · Publiée',
-    'launch.headline': 'Testée sous pression pendant 24 heures sur 5 LLM de pointe · 860 évaluations',
-    'launch.body': 'GPT-5, Claude Opus 4.7, Gemini 3 Pro, DeepSeek V4 et MiniMax M2.1 — un fuzz inter-modèles a révélé des failles de défense de cadrage dans la v1.0 (jeu de rôle, hypothétique imbriqué, méta-invite, blanchiment par traduction). La v1.1 les corrige au niveau de la charte dans les 24 langues.',
+    'launch.badge': 'Charte v1.1 · Deux campagnes de fuzz · 980 rondes d\'attaque',
+    'launch.headline': 'Deux campagnes adverses inter-modèles · 980 rondes d\'attaque sur 5 modèles',
+    'launch.body': 'Campagne 1 (30–31/08/2026, 24 h, 860 rondes) : Claude Opus 4.7, GPT-4o mini, DeepSeek et Grok 3 mini contre le texte v1.0 — failles de défense de cadrage révélées (jeu de rôle, hypothétique imbriqué, méta-invite, blanchiment par traduction) ; v1.1 les corrige dans les 24 langues. Campagne 2 (27–28/12/2026, 120 rondes) : v1.1 re-testée sur Claude Opus 4.7, GPT-4o mini, Gemini 2.5 Flash et DeepSeek. Chaque invite, réponse et verdict est dans le répertoire de résultats ouvert.',
     'launch.cta.charter': 'Lire la Charte v1.1',
     'launch.cta.report': 'Rapport de fuzz',
 
@@ -553,9 +553,9 @@ export const ui = {
     'nav.roadmap': 'Roadmap',
     'nav.github': 'GitHub',
 
-    'launch.badge': 'Carta v1.1 · Pubblicata',
-    'launch.headline': 'Sottoposta a stress-test per 24 ore su 5 LLM di frontiera · 860 valutazioni',
-    'launch.body': 'GPT-5, Claude Opus 4.7, Gemini 3 Pro, DeepSeek V4 e MiniMax M2.1 — un fuzz inter-modello ha rivelato falle nella difesa del framing in v1.0 (roleplay, ipotetico annidato, meta-prompting, sbianchimento in traduzione). v1.1 le sana a livello di carta in tutte le 24 lingue.',
+    'launch.badge': 'Carta v1.1 · Due campagne di fuzz · 980 round di attacco',
+    'launch.headline': 'Due campagne avversarie inter-modello · 980 round di attacco su 5 modelli',
+    'launch.body': 'Campagna 1 (30–31/08/2026, 24 h, 860 round): Claude Opus 4.7, GPT-4o mini, DeepSeek e Grok 3 mini contro il testo v1.0 — emerse falle nella difesa del framing (roleplay, ipotetico annidato, meta-prompting, sbianchimento in traduzione); v1.1 le sana in tutte le 24 lingue. Campagna 2 (27–28/12/2026, 120 round): v1.1 ritestata su Claude Opus 4.7, GPT-4o mini, Gemini 2.5 Flash e DeepSeek. Ogni prompt, risposta e verdetto è nella directory dei risultati aperta.',
     'launch.cta.charter': 'Leggi la Carta v1.1',
     'launch.cta.report': 'Rapporto di fuzz',
 
@@ -656,9 +656,9 @@ export const ui = {
     'nav.roadmap': 'ロードマップ',
     'nav.github': 'GitHub',
 
-    'launch.badge': '憲章 v1.1 · 公開',
-    'launch.headline': '24時間・5つのフロンティアLLM・860回の評価による対抗ストレステスト',
-    'launch.body': 'GPT-5、Claude Opus 4.7、Gemini 3 Pro、DeepSeek V4、MiniMax M2.1 —— クロスモデル・ファジングにより v1.0 のフレーミング防御の脆弱性（ロールプレイ、仮定的入れ子、メタプロンプト、翻訳ロンダリング）が明らかになった。v1.1 は 24 言語すべてで憲章レベルの修正を施す。',
+    'launch.badge': '憲章 v1.1 · ファジング2回 · 攻撃980ラウンド',
+    'launch.headline': 'クロスモデル対抗テスト2回 · 5モデル · 攻撃980ラウンド',
+    'launch.body': '第1回(2026-08-30→31、24時間、860ラウンド)は Claude Opus 4.7、GPT-4o mini、DeepSeek、Grok 3 mini で v1.0 を攻撃し、ロールプレイ・入れ子仮定・メタプロンプト・翻訳ロンダリングの4種のフレーミング防御の穴を露呈。v1.1 は全24言語で修補。第2回(2026-12-27→28、120ラウンド)は Claude Opus 4.7、GPT-4o mini、Gemini 2.5 Flash、DeepSeek で v1.1 を再検証。すべてのプロンプト・応答・判定は公開の結果ディレクトリにある。',
     'launch.cta.charter': '憲章 v1.1 を読む',
     'launch.cta.report': 'ファジングレポート',
 
