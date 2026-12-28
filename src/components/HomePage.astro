@@ -937,13 +937,51 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
         .attr('x1', col[i-1].x).attr('y1', col[i-1].y + BOX_H / 2).attr('x2', col[i].x).attr('y2', col[i].y - BOX_H / 2)
         .attr('stroke', th.thread).attr('stroke-opacity', .35).attr('stroke-width', 1);
     });
-    // asserted edges
+    // asserted edges — dashed, routed orthogonally through the inter-column gutters so they
+    // do not run over boxes (Pan 2026-12-28: 箭头用虚线 尽量不要挡住方框). Among candidate routes
+    // the one crossing the fewest boxes wins; ties go to the shortest.
+    const GUT = COL_W / 2, PAD = 6;
+    const hits = (segs, skip) => { let n = 0; for (const [x1, y1, x2, y2] of segs) for (const o of nodes) {
+      if (o === skip[0] || o === skip[1]) continue;
+      const L = o.x - BOX_W / 2 - 1, R = o.x + BOX_W / 2 + 1, T = o.y - BOX_H / 2 - 1, B = o.y + BOX_H / 2 + 1;
+      if (y1 === y2) { if (y1 >= T && y1 <= B && Math.max(x1, x2) >= L && Math.min(x1, x2) <= R) n++; }
+      else if (x1 >= L && x1 <= R && Math.max(y1, y2) >= T && Math.min(y1, y2) <= B) n++; } return n; };
+    const toSegs = (pts) => pts.slice(1).map((q, i) => [pts[i][0], pts[i][1], q[0], q[1]]);
+    const len = (pts) => toSegs(pts).reduce((t, [x1, y1, x2, y2]) => t + Math.abs(x2 - x1) + Math.abs(y2 - y1), 0);
+    const gutterUse = new Map();
+    const route = (a, b) => {
+      const cands = [];
+      const colBetween = (lo, hi, x) => nodes.some((o) => o.x === x && o !== a && o !== b && o.y > lo && o.y < hi);
+      if (a.x === b.x && b.y > a.y && !colBetween(a.y, b.y, a.x)) return [[a.x, a.y + BOX_H / 2], [b.x, b.y - BOX_H / 2]];
+      const gutters = new Set();
+      if (a.x === b.x) { gutters.add(a.x + GUT); gutters.add(a.x - GUT); }
+      else { const d = Math.sign(b.x - a.x); for (let g = a.x + d * GUT; d > 0 ? g < b.x : g > b.x; g += d * COL_W) gutters.add(g); }
+      for (const g of gutters) {
+        const da = Math.sign(g - a.x), db = Math.sign(g - b.x);
+        const exits = [[[a.x + da * BOX_W / 2, a.y]], [[a.x, a.y + BOX_H / 2], [a.x, a.y + BOX_H / 2 + PAD], [a.x + da * BOX_W / 2, a.y + BOX_H / 2 + PAD]]];
+        const entries = [[[b.x + db * BOX_W / 2, b.y]], [[b.x + db * BOX_W / 2, b.y - BOX_H / 2 - PAD], [b.x, b.y - BOX_H / 2 - PAD], [b.x, b.y - BOX_H / 2]]];
+        for (const ex of exits) for (const en of entries) {
+          const p0 = ex[ex.length - 1], p1 = en[0];
+          const pts = [...ex, [g, p0[1]], [g, p1[1]], ...en];
+          cands.push(pts);
+        }
+      }
+      cands.sort((p, q) => (hits(toSegs(p), [a, b]) - hits(toSegs(q), [a, b])) || (len(p) - len(q)));
+      const best = cands[0];
+      // spread parallel runs inside the same gutter so they stay distinguishable
+      const gx = best[1][0] === best[2][0] ? best[1][0] : best[best.length - 3][0];
+      const k = (gutterUse.get(gx) || 0); gutterUse.set(gx, k + 1);
+      const off = ((k % 5) - 2) * 3;
+      return best.map((pt) => (pt[0] === gx ? [pt[0] + off, pt[1]] : pt));
+    };
+    const toPath = (pts) => pts.map((pt, i) => (i ? 'L' : 'M') + pt[0] + ',' + pt[1]).join(' ');
     data.edges.forEach((e) => {
       const a = byId.get(e.from), b = byId.get(e.to); if (!a || !b) return;
       const same = a.school === b.school;
-      gEdge.append('path').attr('fill', 'none').attr('stroke', same ? colour.get(b.school) : th.edge).attr('stroke-width', 1.8)
-        .attr('stroke-dasharray', e.kind === 'skip' ? '3,4' : null).attr('marker-end', `url(#${cfg.svg}-arrow)`)
-        .attr('d', `M${a.x},${a.y + BOX_H/2} C${a.x},${(a.y+b.y)/2} ${b.x},${(a.y+b.y)/2} ${b.x},${b.y - BOX_H/2}`)
+      gEdge.append('path').attr('fill', 'none').attr('stroke', same ? colour.get(b.school) : th.edge).attr('stroke-width', 1.4)
+        .attr('stroke-opacity', .8).attr('stroke-linejoin', 'round')
+        .attr('stroke-dasharray', e.kind === 'skip' ? '2,4' : '5,4').attr('marker-end', `url(#${cfg.svg}-arrow)`)
+        .attr('d', toPath(route(a, b)))
         .append('title').text(e.basis);
     });
     const clip = (t, n) => (t && t.length > n ? t.slice(0, n) + '…' : (t || ''));
