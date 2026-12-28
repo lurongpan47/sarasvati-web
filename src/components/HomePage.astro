@@ -12,6 +12,18 @@ import tbEdgesRaw from '../data/lineage/tibetan/edges.jsonl?raw';
 import zhSchoolsRaw from '../data/lineage/chinese/schools.jsonl?raw';
 import zhNodesRaw from '../data/lineage/chinese/nodes.jsonl?raw';
 import zhEdgesRaw from '../data/lineage/chinese/edges.jsonl?raw';
+import theravadaSchoolsRaw from '../data/lineage/theravada/schools.jsonl?raw';
+import theravadaNodesRaw from '../data/lineage/theravada/nodes.jsonl?raw';
+import theravadaEdgesRaw from '../data/lineage/theravada/edges.jsonl?raw';
+import sinosphereSchoolsRaw from '../data/lineage/sinosphere/schools.jsonl?raw';
+import sinosphereNodesRaw from '../data/lineage/sinosphere/nodes.jsonl?raw';
+import sinosphereEdgesRaw from '../data/lineage/sinosphere/edges.jsonl?raw';
+import silkroadSchoolsRaw from '../data/lineage/silkroad/schools.jsonl?raw';
+import silkroadNodesRaw from '../data/lineage/silkroad/nodes.jsonl?raw';
+import silkroadEdgesRaw from '../data/lineage/silkroad/edges.jsonl?raw';
+import sanskritSchoolsRaw from '../data/lineage/sanskrit/schools.jsonl?raw';
+import sanskritNodesRaw from '../data/lineage/sanskrit/nodes.jsonl?raw';
+import sanskritEdgesRaw from '../data/lineage/sanskrit/edges.jsonl?raw';
 
 interface Props {
   lang: Lang;
@@ -150,6 +162,17 @@ const tbGraphPayload = JSON.stringify({ schools: tbSchools, nodes: tbNodes, edge
 // ---- Chinese lineage (禅·教·净·密), extracted from network-data ch/jt groups.
 // No dates in the source, so rows are generation depth from the sources (rank).
 const zhGraphPayload = JSON.stringify({ schools: parseJsonl<any>(zhSchoolsRaw), nodes: parseJsonl<any>(zhNodesRaw), edges: parseJsonl<any>(zhEdgesRaw) });
+// Research-run datasets use `region`/`column` for the column key and `script` for the
+// native-script register; normalise to the renderer's `school`/`bo` here, not in the data.
+const normLineage = (schools: any[], nodes: any[], edges: any[]) => ({
+  schools: schools.map((x) => ({ ...x, bo: x.bo ?? x.script ?? '' })),
+  nodes: nodes.map((n) => ({ ...n, school: n.school ?? n.region ?? n.column ?? 'source', bo: n.bo ?? n.script ?? '', note: n.note ?? n.note_zh ?? '' })),
+  edges,
+});
+const theravadaGraphPayload = JSON.stringify(normLineage(parseJsonl<any>(theravadaSchoolsRaw), parseJsonl<any>(theravadaNodesRaw), parseJsonl<any>(theravadaEdgesRaw)));
+const sinosphereGraphPayload = JSON.stringify(normLineage(parseJsonl<any>(sinosphereSchoolsRaw), parseJsonl<any>(sinosphereNodesRaw), parseJsonl<any>(sinosphereEdgesRaw)));
+const silkroadGraphPayload = JSON.stringify(normLineage(parseJsonl<any>(silkroadSchoolsRaw), parseJsonl<any>(silkroadNodesRaw), parseJsonl<any>(silkroadEdgesRaw)));
+const sanskritGraphPayload = JSON.stringify(normLineage(parseJsonl<any>(sanskritSchoolsRaw), parseJsonl<any>(sanskritNodesRaw), parseJsonl<any>(sanskritEdgesRaw)));
 
 // Local link prefix (empty for en default, /<lang> for others)
 const p = lang === 'en' ? '' : `/${lang}`;
@@ -329,6 +352,86 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   </div>
 </section>
 
+<section id="lineage-theravada">
+  <div class="container">
+    <h2 class="section-title">{useZh ? '巴利·东南亚戒脉传承' : 'Theravāda — Ordination Lineages & Councils'}</h2>
+    <p class="section-intro">{useZh ? '节点为僧团、部派、结集与改革者；边为戒脉传递（upasampadā 由 A 传至 B）、结集与改革。非师徒图。' : 'Nodes are saṅgha bodies, nikāyas, councils and reformers; edges are ordination transmissions, councils and reforms. Not a master→disciple chart.'}</p>
+    <figure class="gfx" id="theravada-figure">
+      <div class="gfx-bar">
+        <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击节点' : 'Drag to pan · scroll to zoom · click a node'}</span>
+        <button type="button" class="gfx-btn" id="theravada-fit">{useZh ? '全览' : 'Fit'}</button>
+      </div>
+      <svg id="theravada-svg" role="img" aria-label="Theravāda — Ordination Lineages & Councils"></svg>
+      <figcaption class="gfx-cap" id="theravada-cap"></figcaption>
+    </figure>
+    <p class="gfx-note">{useZh ? '草稿数据（status: machine / cross-verified）。每行附来源；⟨བརྟག⟩ 为未核实项；年代未知者留空而非猜测。' : 'Draft data (status: machine / cross-verified). Every row carries a source; ⟨བརྟག⟩ marks unverified detail; unknown dates are left null, not guessed.'}</p>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/docs/lineage-data/theravada/nodes.jsonl`} rel="noopener">nodes.jsonl ↗</a>
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/proposals/lineage-theravada-2026-12-27.md`} rel="noopener">proposal ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="lineage-sinosphere">
+  <div class="container">
+    <h2 class="section-title">{useZh ? '汉字文化圈法脉：韩国 · 日本 · 越南' : 'Sinosphere Lineages — Korea · Japan · Vietnam'}</h2>
+    <p class="section-intro">{useZh ? '曹溪禅、临济·曹洞·黄檗、净土·真宗、真言、天台、日莲、竹林·临济（越南）。每框：汉文 · 本国文字 · 英文。' : 'Jogye Seon, Rinzai/Sōtō/Ōbaku, Jōdo/Shin, Shingon, Tendai, Nichiren, Trúc Lâm/Lâm Tế. Each box: Chinese · native script · English.'}</p>
+    <figure class="gfx" id="sinosphere-figure">
+      <div class="gfx-bar">
+        <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击节点' : 'Drag to pan · scroll to zoom · click a node'}</span>
+        <button type="button" class="gfx-btn" id="sinosphere-fit">{useZh ? '全览' : 'Fit'}</button>
+      </div>
+      <svg id="sinosphere-svg" role="img" aria-label="Sinosphere Lineages — Korea · Japan · Vietnam"></svg>
+      <figcaption class="gfx-cap" id="sinosphere-cap"></figcaption>
+    </figure>
+    <p class="gfx-note">{useZh ? '草稿数据（status: machine / cross-verified）。每行附来源；⟨བརྟག⟩ 为未核实项；年代未知者留空而非猜测。' : 'Draft data (status: machine / cross-verified). Every row carries a source; ⟨བརྟག⟩ marks unverified detail; unknown dates are left null, not guessed.'}</p>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/docs/lineage-data/sinosphere/nodes.jsonl`} rel="noopener">nodes.jsonl ↗</a>
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/proposals/lineage-sinosphere-2026-12-27.md`} rel="noopener">proposal ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="lineage-silkroad">
+  <div class="container">
+    <h2 class="section-title">{useZh ? '丝路译场与文本传播' : 'Silk Road — Translation Centres & Textual Transmission'}</h2>
+    <p class="section-intro">{useZh ? '节点为译师、译场、写本发现与藏经；边为「某文本/语言译入或携至某地」。非师徒图。' : 'Nodes are translators, centres, manuscript finds and canons; edges are “text/language X translated or carried to Y”. Not a master→disciple chart.'}</p>
+    <figure class="gfx" id="silkroad-figure">
+      <div class="gfx-bar">
+        <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击节点' : 'Drag to pan · scroll to zoom · click a node'}</span>
+        <button type="button" class="gfx-btn" id="silkroad-fit">{useZh ? '全览' : 'Fit'}</button>
+      </div>
+      <svg id="silkroad-svg" role="img" aria-label="Silk Road — Translation Centres & Textual Transmission"></svg>
+      <figcaption class="gfx-cap" id="silkroad-cap"></figcaption>
+    </figure>
+    <p class="gfx-note">{useZh ? '草稿数据（status: machine / cross-verified）。每行附来源；⟨བརྟག⟩ 为未核实项；年代未知者留空而非猜测。' : 'Draft data (status: machine / cross-verified). Every row carries a source; ⟨བརྟག⟩ marks unverified detail; unknown dates are left null, not guessed.'}</p>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/docs/lineage-data/silkroad/nodes.jsonl`} rel="noopener">nodes.jsonl ↗</a>
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/proposals/lineage-silkroad-2026-12-27.md`} rel="noopener">proposal ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="lineage-sanskrit">
+  <div class="container">
+    <h2 class="section-title">{useZh ? '梵文写本谱系' : 'Sanskrit Manuscript Genealogy'}</h2>
+    <p class="section-intro">{useZh ? '节点为写本群、馆藏、校刊本、数字化项目与印度论师；边为获取 / 保存 / 校订 / 数字化。' : 'Nodes are manuscript corpora, collections, critical editions, digital projects and Indian masters; edges are acquires / preserves / edits / digitises.'}</p>
+    <figure class="gfx" id="sanskrit-figure">
+      <div class="gfx-bar">
+        <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击节点' : 'Drag to pan · scroll to zoom · click a node'}</span>
+        <button type="button" class="gfx-btn" id="sanskrit-fit">{useZh ? '全览' : 'Fit'}</button>
+      </div>
+      <svg id="sanskrit-svg" role="img" aria-label="Sanskrit Manuscript Genealogy"></svg>
+      <figcaption class="gfx-cap" id="sanskrit-cap"></figcaption>
+    </figure>
+    <p class="gfx-note">{useZh ? '草稿数据（status: machine / cross-verified）。每行附来源；⟨བརྟག⟩ 为未核实项；年代未知者留空而非猜测。' : 'Draft data (status: machine / cross-verified). Every row carries a source; ⟨བརྟག⟩ marks unverified detail; unknown dates are left null, not guessed.'}</p>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/docs/lineage-data/sanskrit/nodes.jsonl`} rel="noopener">nodes.jsonl ↗</a>
+      <a class="btn btn-ghost" href={`${repoRoot}/blob/main/proposals/lineage-sanskrit-2026-12-27.md`} rel="noopener">proposal ↗</a>
+    </div>
+  </div>
+</section>
+
 <section id="help">
   <div class="container">
     <h2 class="section-title">{t('help.title')}</h2>
@@ -442,6 +545,10 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
 <script type="application/json" id="nw-data" set:html={netGraphPayload}></script>
 <script type="application/json" id="tb-data" set:html={tbGraphPayload}></script>
 <script type="application/json" id="zh-data" set:html={zhGraphPayload}></script>
+<script type="application/json" id="theravada-data" set:html={theravadaGraphPayload}></script>
+<script type="application/json" id="sinosphere-data" set:html={sinosphereGraphPayload}></script>
+<script type="application/json" id="silkroad-data" set:html={silkroadGraphPayload}></script>
+<script type="application/json" id="sanskrit-data" set:html={sanskritGraphPayload}></script>
 
 <script>
   import * as d3 from 'd3';
@@ -729,7 +836,9 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   function lineageGraph(cfg) {
     const data = read(cfg.data); const svgEl = document.getElementById(cfg.svg);
     if (!data || !svgEl) return;
-    const COL_W = 190, BOX_W = 168, BOX_H = 46, Y0 = 740, Y1 = 2030, PX_PER_YEAR = 1.05;
+    const COL_W = 190, BOX_W = 168, BOX_H = 46, PX_PER_YEAR = 1.05;
+    const years = data.nodes.map((n) => n.y0).filter((y) => y != null);
+    const Y0 = years.length ? Math.min(...years) - 20 : 740;
     const colOf = new Map(data.schools.map((s, i) => [s.id, i]));
     const colour = new Map(data.schools.map((s) => [s.id, s.colour]));
     const yOf = (yr) => (yr - Y0) * PX_PER_YEAR;
@@ -749,7 +858,8 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
       .attr('markerWidth', 7).attr('markerHeight', 7).attr('orient', 'auto')
       .append('path').attr('d', 'M0,0 L10,5 L0,10 z').attr('fill', '#3a3630');
     // year ticks
-    if (cfg.y !== 'rank') for (let yr = 800; yr <= 2000; yr += 100) {
+    const yMax = years.length ? Math.max(...years) + 60 : 2000;
+    if (cfg.y !== 'rank') for (let yr = Math.ceil(Y0 / 100) * 100; yr <= yMax; yr += 100) {
       gAxis.append('line').attr('x1', -COL_W * 0.55).attr('x2', data.schools.length * COL_W).attr('y1', yOf(yr)).attr('y2', yOf(yr))
         .attr('stroke', '#d9d0be').attr('stroke-width', .8);
       gAxis.append('text').attr('x', -COL_W * 0.6).attr('y', yOf(yr) + 4).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#6b5330').text(yr);
@@ -796,4 +906,8 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   }
   lineageGraph({ data: 'tb-data', svg: 'tb-svg', fit: 'tb-fit', cap: 'tb-cap', y: 'year' });
   lineageGraph({ data: 'zh-data', svg: 'zh-svg', fit: 'zh-fit', cap: 'zh-cap', y: 'rank' });
+  lineageGraph({ data: 'theravada-data', svg: 'theravada-svg', fit: 'theravada-fit', cap: 'theravada-cap', y: 'year' });
+  lineageGraph({ data: 'sinosphere-data', svg: 'sinosphere-svg', fit: 'sinosphere-fit', cap: 'sinosphere-cap', y: 'year' });
+  lineageGraph({ data: 'silkroad-data', svg: 'silkroad-svg', fit: 'silkroad-fit', cap: 'silkroad-cap', y: 'year' });
+  lineageGraph({ data: 'sanskrit-data', svg: 'sanskrit-svg', fit: 'sanskrit-fit', cap: 'sanskrit-cap', y: 'year' });
 </script>
