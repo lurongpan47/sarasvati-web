@@ -34,8 +34,8 @@ export const ui = {
 
     // hero
     'hero.title': 'Sarasvatī',
-    'hero.subtitle': 'An open archive for cross-lingual protection and translation of world classical canons',
-    'hero.tagline': 'Sanskrit · Pali · Tibetan · Chinese · Latin · Arabic · Persian · Mongolian · Hebrew — an open, verifiable, continuable body of work for those who come after.',
+    'hero.subtitle': 'An eight-branch open archive of the world\'s Buddhist canon, and an ethical charter that plants the Buddha\'s last teachings into AI algorithms.',
+    'hero.tagline': 'India · Sanskrit manuscripts · Pāli · Southeast Asia · Silk Road · Chinese · Sinosphere · Tibetan — public-domain texts, hashed and Bitcoin-anchored, CC BY-SA 4.0.',
     'hero.cta.charter': 'Read the Charter',
     'hero.cta.help': 'How to Help',
 
@@ -130,7 +130,7 @@ export const ui = {
 
     // meta
     'meta.title': 'Sarasvatī · An Open Archive for Cross-Lingual Canon Protection & Translation',
-    'meta.description': 'Sanskrit, Pali, Tibetan, Chinese, Latin, Arabic, Persian, Mongolian, Hebrew — an open, verifiable, continuable body of work for those who come after.',
+    'meta.description': 'An eight-branch open archive of the world\'s Buddhist canon, and an ethical charter that plants the Buddha\'s last teachings into AI algorithms.',
   },
 
   zh: {
@@ -148,8 +148,8 @@ export const ui = {
     'launch.cta.report': '模糊测试报告',
 
     'hero.title': 'Sarasvatī',
-    'hero.subtitle': '世界经典跨语护持与翻译的开放档案',
-    'hero.tagline': '梵 · 巴利 · 藏 · 汉 · 拉丁 · 阿拉伯 · 波斯 · 蒙 · 希伯来—— 一个可核查、可续译、可让后人接着做的开放工程。',
+    'hero.subtitle': '八系佛典的全球开放归档 + 菩提心的 AI 算法植入 —— 一件事的两面。',
+    'hero.tagline': '印度源流 · 梵文写本 · 巴利 · 南传东南亚 · 中亚丝路 · 汉传 · 汉字文化圈 · 藏传 —— 公有领域文本，哈希并锚定比特币，CC BY-SA 4.0。',
     'hero.cta.charter': '阅读章程',
     'hero.cta.help': '如何参与',
 
@@ -233,7 +233,7 @@ export const ui = {
     'launch.cta.network': '查看法脉关系图',
 
     'meta.title': 'Sarasvatī · 世界经典跨语护持与翻译的开放档案',
-    'meta.description': '梵、巴利、藏、汉、拉丁、阿拉伯、波斯、蒙、希伯来—— 一个可核查、可续译、可让后人接着做的开放工程。',
+    'meta.description': '八系佛典的全球开放归档 + 菩提心的 AI 算法植入 —— 一件事的两面。',
   },
 
   bo: {
@@ -251,8 +251,8 @@ export const ui = {
     'launch.cta.report': 'བརྟག་དཔྱད་སྙན་ཐོ།',
 
     'hero.title': 'Sarasvatī',
-    'hero.subtitle': 'འཛམ་གླིང་ཡོངས་ཀྱི་གནའ་བོའི་བཀའ་བསྟན་སྐད་བརྒྱུད་ཀུན་གྱི་ཉར་ཚགས་དང་ལོ་ཙཱའི་གཞི་གྲངས་མཛོད།',
-    'hero.tagline': 'ལེགས་སྦྱར། པཱ་ལི། བོད། རྒྱ། ལ་ཏིན། ཨ་རབ། པ་སིག། སོག་པོ། ཧི་བྷུ་རུ།—— བརྟག་དཔྱད་ཐུབ་ཞིང་། མུ་མཐུད་ལོ་ཙཱ་ཐུབ་པའི། མ་འོངས་མི་བརྒྱུད་ཀྱིས་མཉམ་ལས་ཐུབ་པའི་ལས་གཞི་ཞིག།',
+    'hero.subtitle': 'འཛམ་གླིང་སངས་རྒྱས་བཀའ་བསྟན་ཁྱད་ཆོས་བརྒྱད་ཀྱི་ཀུན་ལ་ཁྱབ་པའི་ཉར་ཚགས་དང་། སངས་རྒྱས་ཀྱི་ཞལ་ཆེམས་མཐར་ཐུག་བློ་བཟོའི་ཐབས་ཤེས་ལ་འཛུགས་པ།',
+    'hero.tagline': 'རྒྱ་གར། ལེགས་སྦྱར་དཔེ་ཆ། པཱ་ལི། ལྷོ་ཤར་ཨེ་ཤེ་ཡ། དར་ལམ། རྒྱ་ནག། རྒྱ་ཡིག་རིག་གནས་ཁུལ། བོད། — CC BY-SA 4.0',
     'hero.cta.charter': 'བཅའ་ཁྲིམས་ཀློག་',
     'hero.cta.help': 'ཇི་ལྟར་མཉམ་ཞུགས།',
 
@@ -336,7 +336,7 @@ export const ui = {
     'launch.cta.network': 'ཆོས་བརྒྱུད་འབྲེལ་བའི་དྲ་བ་ལ་བལྟ',
 
     'meta.title': 'Sarasvatī · འཛམ་གླིང་གནའ་བོའི་བཀའ་བསྟན་སྐད་མང་ཉར་ཚགས་དང་ལོ་ཙཱའི་མཛོད།',
-    'meta.description': 'ལེགས་སྦྱར། པཱ་ལི། བོད། རྒྱ། ལ་ཏིན། ཨ་རབ། པ་སིག། སོག་པོ། ཧི་བྷུ་རུ།—— བརྟག་དཔྱད་ཐུབ་ཞིང་མུ་མཐུད་ཐུབ་པའི་ལས་གཞི།',
+    'meta.description': 'འཛམ་གླིང་སངས་རྒྱས་བཀའ་བསྟན་ཁྱད་ཆོས་བརྒྱད་ཀྱི་ཀུན་ལ་ཁྱབ་པའི་ཉར་ཚགས་དང་། སངས་རྒྱས་ཀྱི་ཞལ་ཆེམས་མཐར་ཐུག་བློ་བཟོའི་ཐབས་ཤེས་ལ་འཛུགས་པ།',
   },
 
   de: {
@@ -354,8 +354,8 @@ export const ui = {
     'launch.cta.report': 'Fuzz-Bericht',
 
     'hero.title': 'Sarasvatī',
-    'hero.subtitle': 'Ein offenes Archiv für die sprachübergreifende Bewahrung und Übersetzung der klassischen Kanons der Welt',
-    'hero.tagline': 'Sanskrit · Pāli · Tibetisch · Chinesisch · Latein · Arabisch · Persisch · Mongolisch · Hebräisch — ein offenes, überprüfbares, fortsetzbares Werk für die, die nach uns kommen.',
+    'hero.subtitle': 'Ein achtzweigiges offenes Archiv des buddhistischen Kanons der Welt und eine ethische Charta, die die letzten Lehren des Buddha in KI-Algorithmen einpflanzt.',
+    'hero.tagline': 'Indien · Sanskrit-Handschriften · Pāli · Südostasien · Seidenstraße · Chinesisch · Sinosphäre · Tibetisch — gemeinfreie Texte, gehasht und in Bitcoin verankert, CC BY-SA 4.0.',
     'hero.cta.charter': 'Charta lesen',
     'hero.cta.help': 'Wie mithelfen',
 
@@ -439,7 +439,7 @@ export const ui = {
     'launch.cta.network': 'Linien-Netzwerk ansehen',
 
     'meta.title': 'Sarasvatī · Offenes Archiv für sprachübergreifende Kanon-Bewahrung & Übersetzung',
-    'meta.description': 'Sanskrit, Pāli, Tibetisch, Chinesisch, Latein, Arabisch, Persisch, Mongolisch, Hebräisch — ein offenes, überprüfbares, fortsetzbares Werk für die, die nach uns kommen.',
+    'meta.description': 'Ein achtzweigiges offenes Archiv des buddhistischen Kanons der Welt und eine ethische Charta, die die letzten Lehren des Buddha in KI-Algorithmen einpflanzt.',
   },
 
   fr: {
@@ -457,8 +457,8 @@ export const ui = {
     'launch.cta.report': 'Rapport de fuzz',
 
     'hero.title': 'Sarasvatī',
-    'hero.subtitle': 'Une archive ouverte pour la sauvegarde et la traduction inter-linguistique des canons classiques du monde',
-    'hero.tagline': 'Sanskrit · Pāli · Tibétain · Chinois · Latin · Arabe · Persan · Mongol · Hébreu — une œuvre ouverte, vérifiable et prolongeable pour celles et ceux qui viendront après.',
+    'hero.subtitle': 'Une archive ouverte à huit branches du canon bouddhique mondial, et une charte éthique qui implante les derniers enseignements du Bouddha dans les algorithmes d\'IA.',
+    'hero.tagline': 'Inde · Manuscrits sanskrits · Pāli · Asie du Sud-Est · Route de la soie · Chinois · Sinosphère · Tibétain — textes du domaine public, hachés et ancrés dans Bitcoin, CC BY-SA 4.0.',
     'hero.cta.charter': 'Lire la Charte',
     'hero.cta.help': 'Comment aider',
 
@@ -542,7 +542,7 @@ export const ui = {
     'launch.cta.network': 'Voir le réseau des lignées',
 
     'meta.title': 'Sarasvatī · Archive ouverte pour la sauvegarde et la traduction des canons classiques',
-    'meta.description': 'Sanskrit, Pāli, Tibétain, Chinois, Latin, Arabe, Persan, Mongol, Hébreu — une œuvre ouverte, vérifiable et prolongeable pour celles et ceux qui viendront après.',
+    'meta.description': 'Une archive ouverte à huit branches du canon bouddhique mondial, et une charte éthique qui implante les derniers enseignements du Bouddha dans les algorithmes d\'IA.',
   },
 
   it: {
@@ -560,8 +560,8 @@ export const ui = {
     'launch.cta.report': 'Rapporto di fuzz',
 
     'hero.title': 'Sarasvatī',
-    'hero.subtitle': 'Un archivio aperto per la salvaguardia e la traduzione inter-linguistica dei canoni classici del mondo',
-    'hero.tagline': 'Sanscrito · Pāli · Tibetano · Cinese · Latino · Arabo · Persiano · Mongolo · Ebraico — un\'opera aperta, verificabile e prolungabile per chi verrà dopo.',
+    'hero.subtitle': 'Un archivio aperto a otto rami del canone buddhista mondiale, e una carta etica che innesta gli ultimi insegnamenti del Buddha negli algoritmi di IA.',
+    'hero.tagline': 'India · Manoscritti sanscriti · Pāli · Sud-est asiatico · Via della seta · Cinese · Sinosfera · Tibetano — testi di pubblico dominio, con hash ancorati in Bitcoin, CC BY-SA 4.0.',
     'hero.cta.charter': 'Leggi la Carta',
     'hero.cta.help': 'Come aiutare',
 
@@ -645,7 +645,7 @@ export const ui = {
     'launch.cta.network': 'Vedi la rete dei lignaggi',
 
     'meta.title': 'Sarasvatī · Archivio aperto per la salvaguardia e la traduzione dei canoni classici',
-    'meta.description': 'Sanscrito, Pāli, Tibetano, Cinese, Latino, Arabo, Persiano, Mongolo, Ebraico — un\'opera aperta, verificabile e prolungabile per chi verrà dopo.',
+    'meta.description': 'Un archivio aperto a otto rami del canone buddhista mondiale, e una carta etica che innesta gli ultimi insegnamenti del Buddha negli algoritmi di IA.',
   },
 
   ja: {
@@ -663,8 +663,8 @@ export const ui = {
     'launch.cta.report': 'ファジングレポート',
 
     'hero.title': 'Sarasvatī',
-    'hero.subtitle': '世界古典典籍の跨言語護持と翻訳のオープンアーカイブ',
-    'hero.tagline': '梵・巴利・チベット・漢・ラテン・アラビア・ペルシャ・モンゴル・ヘブライ ―― 検証可能で、継続翻訳可能で、後世が引き継げるオープンな営為。',
+    'hero.subtitle': '世界仏典八系のオープンアーカイブと、仏陀最後の教えをAIアルゴリズムに植え込む倫理憲章 —— 一つの事業の両面。',
+    'hero.tagline': 'インド · 梵文写本 · パーリ · 東南アジア · シルクロード · 漢伝 · 漢字文化圏 · チベット —— パブリックドメイン文献、ハッシュ化しビットコインに係留、CC BY-SA 4.0。',
     'hero.cta.charter': '憲章を読む',
     'hero.cta.help': '参加方法',
 
@@ -748,7 +748,7 @@ export const ui = {
     'launch.cta.network': '法脈ネットワークを見る',
 
     'meta.title': 'Sarasvatī · 世界古典典籍跨言語護持翻訳オープンアーカイブ',
-    'meta.description': '梵・巴利・チベット・漢・ラテン・アラビア・ペルシャ・モンゴル・ヘブライ ―― 検証可能で、継続翻訳可能で、後世が引き継げるオープンな営為。',
+    'meta.description': '世界仏典八系のオープンアーカイブと、仏陀最後の教えをAIアルゴリズムに植え込む倫理憲章 —— 一つの事業の両面。',
   },
 } as const;
 
