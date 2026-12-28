@@ -314,12 +314,13 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
     <p class="section-intro">{useZh
       ? '纵向为年代（自上而下），横向为教派（自左而右按形成先后）。每框一位祖师：汉文 · 藏文 · 英文（Wylie 转写或既有英译）；点击看年代。'
       : 'Vertical axis is time (top to bottom); columns are schools, left to right by date of formation. Each box is one master: Chinese · Tibetan · English (Wylie transliteration or an existing English form); click for dates.'}</p>
-    <figure class="gfx" id="tb-figure">
+    <figure class="gfx gfx--tibetan" id="tb-figure">
       <div class="gfx-bar">
         <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击祖师' : 'Drag to pan · scroll to zoom · click a master'}</span>
         <button type="button" class="gfx-btn" id="tb-fit">{useZh ? '全览' : 'Fit'}</button>
       </div>
       <svg id="tb-svg" role="img" aria-label="Tibetan lineages"></svg>
+      <span class="gfx-motif" aria-hidden="true"></span>
       <figcaption class="gfx-cap" id="tb-cap"></figcaption>
     </figure>
     <p class="gfx-note">{useZh
@@ -338,12 +339,13 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
     <p class="section-intro">{useZh
       ? '源数据来自诸佛菩萨关系图的汉传两组（36 条师承边）。源文件无年代，纵向为师承代际而非年份。每框：汉文 · 梵/藏 · 英文。'
       : 'Data comes from the two Chinese groups of the deity-relations file (36 lineage links). The source carries no dates, so the vertical axis is generation depth, not years. Each box: Chinese · Sanskrit/Tibetan · English.'}</p>
-    <figure class="gfx" id="zh-figure">
+    <figure class="gfx gfx--chinese" id="zh-figure">
       <div class="gfx-bar">
         <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击祖师' : 'Drag to pan · scroll to zoom · click a master'}</span>
         <button type="button" class="gfx-btn" id="zh-fit">{useZh ? '全览' : 'Fit'}</button>
       </div>
       <svg id="zh-svg" role="img" aria-label="Chinese lineages"></svg>
+      <span class="gfx-motif" aria-hidden="true"></span>
       <figcaption class="gfx-cap" id="zh-cap"></figcaption>
     </figure>
     <div class="btn-row">
@@ -356,12 +358,13 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   <div class="container">
     <h2 class="section-title">{useZh ? '巴利·东南亚戒脉传承' : 'Theravāda — Ordination Lineages & Councils'}</h2>
     <p class="section-intro">{useZh ? '节点为僧团、部派、结集与改革者；边为戒脉传递（upasampadā 由 A 传至 B）、结集与改革。非师徒图。' : 'Nodes are saṅgha bodies, nikāyas, councils and reformers; edges are ordination transmissions, councils and reforms. Not a master→disciple chart.'}</p>
-    <figure class="gfx" id="theravada-figure">
+    <figure class="gfx gfx--theravada" id="theravada-figure">
       <div class="gfx-bar">
         <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击节点' : 'Drag to pan · scroll to zoom · click a node'}</span>
         <button type="button" class="gfx-btn" id="theravada-fit">{useZh ? '全览' : 'Fit'}</button>
       </div>
       <svg id="theravada-svg" role="img" aria-label="Theravāda — Ordination Lineages & Councils"></svg>
+      <span class="gfx-motif" aria-hidden="true"></span>
       <figcaption class="gfx-cap" id="theravada-cap"></figcaption>
     </figure>
     <p class="gfx-note">{useZh ? '草稿数据（status: machine / cross-verified）。每行附来源；⟨བརྟག⟩ 为未核实项；年代未知者留空而非猜测。' : 'Draft data (status: machine / cross-verified). Every row carries a source; ⟨བརྟག⟩ marks unverified detail; unknown dates are left null, not guessed.'}</p>
@@ -376,12 +379,13 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   <div class="container">
     <h2 class="section-title">{useZh ? '汉字文化圈法脉：韩国 · 日本 · 越南' : 'Sinosphere Lineages — Korea · Japan · Vietnam'}</h2>
     <p class="section-intro">{useZh ? '曹溪禅、临济·曹洞·黄檗、净土·真宗、真言、天台、日莲、竹林·临济（越南）。每框：汉文 · 本国文字 · 英文。' : 'Jogye Seon, Rinzai/Sōtō/Ōbaku, Jōdo/Shin, Shingon, Tendai, Nichiren, Trúc Lâm/Lâm Tế. Each box: Chinese · native script · English.'}</p>
-    <figure class="gfx" id="sinosphere-figure">
+    <figure class="gfx gfx--sinosphere" id="sinosphere-figure">
       <div class="gfx-bar">
         <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击节点' : 'Drag to pan · scroll to zoom · click a node'}</span>
         <button type="button" class="gfx-btn" id="sinosphere-fit">{useZh ? '全览' : 'Fit'}</button>
       </div>
       <svg id="sinosphere-svg" role="img" aria-label="Sinosphere Lineages — Korea · Japan · Vietnam"></svg>
+      <span class="gfx-motif" aria-hidden="true"></span>
       <figcaption class="gfx-cap" id="sinosphere-cap"></figcaption>
     </figure>
     <p class="gfx-note">{useZh ? '草稿数据（status: machine / cross-verified）。每行附来源；⟨བརྟག⟩ 为未核实项；年代未知者留空而非猜测。' : 'Draft data (status: machine / cross-verified). Every row carries a source; ⟨བརྟག⟩ marks unverified detail; unknown dates are left null, not guessed.'}</p>
@@ -396,12 +400,13 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   <div class="container">
     <h2 class="section-title">{useZh ? '丝路译场与文本传播' : 'Silk Road — Translation Centres & Textual Transmission'}</h2>
     <p class="section-intro">{useZh ? '节点为译师、译场、写本发现与藏经；边为「某文本/语言译入或携至某地」。非师徒图。' : 'Nodes are translators, centres, manuscript finds and canons; edges are “text/language X translated or carried to Y”. Not a master→disciple chart.'}</p>
-    <figure class="gfx" id="silkroad-figure">
+    <figure class="gfx gfx--silkroad" id="silkroad-figure">
       <div class="gfx-bar">
         <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击节点' : 'Drag to pan · scroll to zoom · click a node'}</span>
         <button type="button" class="gfx-btn" id="silkroad-fit">{useZh ? '全览' : 'Fit'}</button>
       </div>
       <svg id="silkroad-svg" role="img" aria-label="Silk Road — Translation Centres & Textual Transmission"></svg>
+      <span class="gfx-motif" aria-hidden="true"></span>
       <figcaption class="gfx-cap" id="silkroad-cap"></figcaption>
     </figure>
     <p class="gfx-note">{useZh ? '草稿数据（status: machine / cross-verified）。每行附来源；⟨བརྟག⟩ 为未核实项；年代未知者留空而非猜测。' : 'Draft data (status: machine / cross-verified). Every row carries a source; ⟨བརྟག⟩ marks unverified detail; unknown dates are left null, not guessed.'}</p>
@@ -416,12 +421,13 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   <div class="container">
     <h2 class="section-title">{useZh ? '梵文写本谱系' : 'Sanskrit Manuscript Genealogy'}</h2>
     <p class="section-intro">{useZh ? '节点为写本群、馆藏、校刊本、数字化项目与印度论师；边为获取 / 保存 / 校订 / 数字化。' : 'Nodes are manuscript corpora, collections, critical editions, digital projects and Indian masters; edges are acquires / preserves / edits / digitises.'}</p>
-    <figure class="gfx" id="sanskrit-figure">
+    <figure class="gfx gfx--sanskrit" id="sanskrit-figure">
       <div class="gfx-bar">
         <span class="gfx-hint">{useZh ? '拖动平移 · 滚轮缩放 · 点击节点' : 'Drag to pan · scroll to zoom · click a node'}</span>
         <button type="button" class="gfx-btn" id="sanskrit-fit">{useZh ? '全览' : 'Fit'}</button>
       </div>
       <svg id="sanskrit-svg" role="img" aria-label="Sanskrit Manuscript Genealogy"></svg>
+      <span class="gfx-motif" aria-hidden="true"></span>
       <figcaption class="gfx-cap" id="sanskrit-cap"></figcaption>
     </figure>
     <p class="gfx-note">{useZh ? '草稿数据（status: machine / cross-verified）。每行附来源；⟨བརྟག⟩ 为未核实项；年代未知者留空而非猜测。' : 'Draft data (status: machine / cross-verified). Every row carries a source; ⟨བརྟག⟩ marks unverified detail; unknown dates are left null, not guessed.'}</p>
@@ -523,6 +529,44 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   }
   .gfx-dark .gfx-btn { color: #C9962F; border-color: rgba(201,150,47,.5); }
   .gfx svg { width: 100%; height: min(68vh, 560px); display: block; touch-action: none; }
+
+  /* ---- Per-graph aesthetic registers (restrained; data colours stay authoritative) ---- */
+  .gfx { position: relative; }
+  .gfx[class*="gfx--"] { background-color: var(--gfx-bg, #fbf7ee); background-image: var(--gfx-pattern, none); border-color: var(--gfx-line, var(--line)); }
+  .gfx[class*="gfx--"] .gfx-bar { border-bottom-color: var(--gfx-line, var(--line)); background: color-mix(in srgb, var(--gfx-accent, #6b5330) 6%, transparent); }
+  .gfx[class*="gfx--"] .gfx-btn { color: var(--gfx-accent); border-color: color-mix(in srgb, var(--gfx-accent) 55%, transparent); }
+  .gfx[class*="gfx--"] .gfx-cap { border-top: 2px solid var(--gfx-accent); color: var(--gfx-ink, var(--fg-mute)); }
+  .gfx-motif {
+    position: absolute; right: .85rem; bottom: 3.1rem; width: 46px; height: 46px; pointer-events: none;
+    background: var(--gfx-motif) center / contain no-repeat; opacity: .45;
+  }
+  /* Tibetan · thangka: maroon / saffron / gold; endless knot (dpal be'u) */
+  .gfx--tibetan { --gfx-bg: #fbf3e4; --gfx-accent: #8a1c1c; --gfx-ink: #5a3217; --gfx-line: #d9b56a;
+    --gfx-pattern: linear-gradient(90deg, rgba(201,150,47,.07) 1px, transparent 1px);
+    background-size: 190px 100%;
+    --gfx-motif: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23b8862b' stroke-width='2.2' stroke-linecap='round'><path d='M14 10h20l4 4v20l-4 4H14l-4-4V14z'/><path d='M10 24h28M24 10v28M14 14l20 20M34 14L14 34'/><path d='M18 18h12v12H18z'/></svg>"); }
+  /* Chinese · ink-wash: rice paper, ink grey, one vermilion seal */
+  .gfx--chinese { --gfx-bg: #faf8f2; --gfx-accent: #b5362b; --gfx-ink: #3a3a3a; --gfx-line: #cfc9bb;
+    --gfx-pattern: radial-gradient(ellipse at 85% 10%, rgba(42,42,42,.06), transparent 55%);
+    --gfx-motif: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect x='3' y='3' width='42' height='42' rx='3' fill='%23b5362b'/><text x='24' y='31' font-size='17' font-weight='700' text-anchor='middle' fill='%23faf8f2' font-family='serif'>法脈</text></svg>"); }
+  .gfx--chinese .gfx-motif { opacity: .8; }
+  /* Theravāda · palm-leaf: ochre, olive, horizontal leaf ruling; Bodhi leaf */
+  .gfx--theravada { --gfx-bg: #f7efd9; --gfx-accent: #6b5a1a; --gfx-ink: #4a3a16; --gfx-line: #d2c08e;
+    --gfx-pattern: repeating-linear-gradient(180deg, transparent 0 58px, rgba(107,90,26,.08) 58px 60px);
+    --gfx-motif: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%236b5a1a' stroke-width='2'><path d='M24 4c10 6 16 15 14 26-2 8-8 12-14 14-6-2-12-6-14-14C8 19 14 10 24 4z'/><path d='M24 6v38M24 20c4-2 7-5 9-9M24 30c-4-2-7-5-9-9'/></svg>"); }
+  /* Sinosphere · hanji/washi: indigo + cinnabar, asanoha hint */
+  .gfx--sinosphere { --gfx-bg: #f6f4ee; --gfx-accent: #1f3b6b; --gfx-ink: #1f3b6b; --gfx-line: #c3c7d3;
+    --gfx-pattern: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='64' viewBox='0 0 56 64' fill='none' stroke='%231f3b6b' stroke-opacity='.045' stroke-width='1'><path d='M28 0v64M0 16l56 32M56 16L0 48'/></svg>");
+    --gfx-motif: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23a13c3c' stroke-width='2' stroke-linecap='round'><path d='M6 30c0-6 5-9 9-6 2-6 10-6 12 0 4-4 11-1 11 5 3 0 5 3 4 6H8c-3 0-4-3-2-5z'/><path d='M10 40h28'/></svg>"); }
+  /* Silk Road · Dunhuang cave palette: malachite, cinnabar, ochre, lapis; dashed route */
+  .gfx--silkroad { --gfx-bg: #f6ecd8; --gfx-accent: #2d6a52; --gfx-ink: #3a2a16; --gfx-line: #d8b784;
+    --gfx-pattern: linear-gradient(180deg, rgba(160,64,32,.06), transparent 30%), linear-gradient(0deg, rgba(31,58,92,.06), transparent 30%);
+    --gfx-motif: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke-width='2' stroke-linecap='round'><path d='M4 36c8-10 14-6 20-14s12-12 20-10' stroke='%23a04020' stroke-dasharray='3 4'/><circle cx='4' cy='36' r='3' fill='%232d6a52'/><circle cx='24' cy='24' r='3' fill='%23c9962f'/><circle cx='44' cy='12' r='3' fill='%231f3a5c'/></svg>"); }
+  /* Sanskrit · birch-bark / Śāradā: indigo on cream, dharma wheel */
+  .gfx--sanskrit { --gfx-bg: #f8f3e6; --gfx-accent: #1a2b5b; --gfx-ink: #1a2b5b; --gfx-line: #c9c0a8;
+    --gfx-pattern: repeating-linear-gradient(90deg, transparent 0 94px, rgba(26,43,91,.035) 94px 96px);
+    --gfx-motif: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%231a2b5b' stroke-width='2'><circle cx='24' cy='24' r='18'/><circle cx='24' cy='24' r='5'/><path d='M24 6v36M6 24h36M11.3 11.3l25.4 25.4M36.7 11.3L11.3 36.7'/></svg>"); }
+  @media (max-width: 640px) { .gfx-motif { width: 32px; height: 32px; } }
   .gfx-cap {
     padding: .6rem .85rem; font-size: .78rem; line-height: 1.5;
     border-top: 1px solid var(--line); color: var(--fg-mute);
@@ -833,9 +877,24 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
   })();
 
   /* ---------------- Tibetan lineage: time axis × school columns ---------- */
+  // Per-graph aesthetic theme. Each lane picks a culturally grounded register
+  // (thangka, ink-wash, palm-leaf, washi, Dunhuang, birch-bark) for axis ink,
+  // column threads, cross-column edges and year-tick rules. School colours in
+  // the data file remain authoritative for nodes and headers.
+  const THEMES = {
+    tibetan:    { axis: '#8a5a22', tickRule: '#d9c49a', tickText: '#8a5a22', thread: '#c9962f', edge: '#6b1f1f', arrow: '#6b1f1f', ink: '#5a3217' },
+    chinese:    { axis: '#2a2a2a', tickRule: '#c9c3b2', tickText: '#4a4236', thread: '#3a3a3a', edge: '#2a2a2a', arrow: '#2a2a2a', ink: '#2a2a2a' },
+    theravada:  { axis: '#5a4a1a', tickRule: '#c8b982', tickText: '#5a4a1a', thread: '#7a6a2e', edge: '#3f5a26', arrow: '#3f5a26', ink: '#4a3a16' },
+    sinosphere: { axis: '#1f3b6b', tickRule: '#b8b3a4', tickText: '#1f3b6b', thread: '#4a5a7a', edge: '#a13c3c', arrow: '#a13c3c', ink: '#1f3b6b' },
+    silkroad:   { axis: '#1f3a5c', tickRule: '#c4a876', tickText: '#1f3a5c', thread: '#2d6a52', edge: '#a04020', arrow: '#a04020', ink: '#3a2a16' },
+    sanskrit:   { axis: '#1a2b5b', tickRule: '#c8bca0', tickText: '#1a2b5b', thread: '#5a6ba8', edge: '#1a2b5b', arrow: '#1a2b5b', ink: '#1a2b5b' },
+  };
+  const DEFAULT_THEME = { axis: '#6b5330', tickRule: '#d9d0be', tickText: '#6b5330', thread: '#9a9488', edge: '#555', arrow: '#3a3630', ink: '#726a5e' };
+
   function lineageGraph(cfg) {
     const data = read(cfg.data); const svgEl = document.getElementById(cfg.svg);
     if (!data || !svgEl) return;
+    const th = { ...DEFAULT_THEME, ...(cfg.theme || {}) };
     const COL_W = 190, BOX_W = 168, BOX_H = 46, PX_PER_YEAR = 1.05;
     const years = data.nodes.map((n) => n.y0).filter((y) => y != null);
     const Y0 = years.length ? Math.min(...years) - 20 : 740;
@@ -856,13 +915,13 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
     const gAxis = root.append('g'), gThread = root.append('g'), gEdge = root.append('g'), gNode = root.append('g');
     svg.append('defs').append('marker').attr('id', cfg.svg + '-arrow').attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5)
       .attr('markerWidth', 7).attr('markerHeight', 7).attr('orient', 'auto')
-      .append('path').attr('d', 'M0,0 L10,5 L0,10 z').attr('fill', '#3a3630');
+      .append('path').attr('d', 'M0,0 L10,5 L0,10 z').attr('fill', th.arrow);
     // year ticks
     const yMax = years.length ? Math.max(...years) + 60 : 2000;
     if (cfg.y !== 'rank') for (let yr = Math.ceil(Y0 / 100) * 100; yr <= yMax; yr += 100) {
       gAxis.append('line').attr('x1', -COL_W * 0.55).attr('x2', data.schools.length * COL_W).attr('y1', yOf(yr)).attr('y2', yOf(yr))
-        .attr('stroke', '#d9d0be').attr('stroke-width', .8);
-      gAxis.append('text').attr('x', -COL_W * 0.6).attr('y', yOf(yr) + 4).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#6b5330').text(yr);
+        .attr('stroke', th.tickRule).attr('stroke-width', .8);
+      gAxis.append('text').attr('x', -COL_W * 0.6).attr('y', yOf(yr) + 4).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', th.tickText).text(yr);
     }
     // column headers
     data.schools.forEach((s, i) => {
@@ -876,13 +935,13 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
       const col = nodes.filter((n) => n.school === s.id).sort((a, b) => a.y - b.y);
       for (let i = 1; i < col.length; i++) gThread.append('line')
         .attr('x1', col[i-1].x).attr('y1', col[i-1].y + BOX_H / 2).attr('x2', col[i].x).attr('y2', col[i].y - BOX_H / 2)
-        .attr('stroke', '#9a9488').attr('stroke-opacity', .35).attr('stroke-width', 1);
+        .attr('stroke', th.thread).attr('stroke-opacity', .35).attr('stroke-width', 1);
     });
     // asserted edges
     data.edges.forEach((e) => {
       const a = byId.get(e.from), b = byId.get(e.to); if (!a || !b) return;
       const same = a.school === b.school;
-      gEdge.append('path').attr('fill', 'none').attr('stroke', same ? colour.get(b.school) : '#555').attr('stroke-width', 1.8)
+      gEdge.append('path').attr('fill', 'none').attr('stroke', same ? colour.get(b.school) : th.edge).attr('stroke-width', 1.8)
         .attr('stroke-dasharray', e.kind === 'skip' ? '3,4' : null).attr('marker-end', `url(#${cfg.svg}-arrow)`)
         .attr('d', `M${a.x},${a.y + BOX_H/2} C${a.x},${(a.y+b.y)/2} ${b.x},${(a.y+b.y)/2} ${b.x},${b.y - BOX_H/2}`)
         .append('title').text(e.basis);
@@ -895,7 +954,7 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
     const t = node.append('text').attr('text-anchor', 'middle');
     t.append('tspan').attr('x', 0).attr('y', -8).attr('font-size', 10.5).attr('font-weight', 600).attr('fill', (d) => colour.get(d.school) || '#6b5330').text((d) => clip(d.zh, 16));
     t.append('tspan').attr('x', 0).attr('dy', 12).attr('font-size', 9).attr('fill', (d) => colour.get(d.school) || '#6b5330').attr('opacity', .9).text((d) => clip(d.bo, 22));
-    t.append('tspan').attr('x', 0).attr('dy', 11).attr('font-size', 8.5).attr('fill', '#726a5e').text((d) => clip(d.en, 26));
+    t.append('tspan').attr('x', 0).attr('dy', 11).attr('font-size', 8.5).attr('fill', th.ink).text((d) => clip(d.en, 26));
     node.append('title').text((d) => `${d.zh}\n${d.bo}\n${d.en}\n${d.note}`);
     const cap = document.getElementById(cfg.cap);
     const blank = useZh ? `${nodes.length} 位祖师 · ${data.schools.length - 1} 栏 · 师承边 ${data.edges.length} 条` : `${nodes.length} masters · ${data.schools.length - 1} columns · ${data.edges.length} lineage links`;
@@ -904,10 +963,10 @@ const repoRaw = 'https://raw.githubusercontent.com/lurongpan47/Sarasvati/main';
     svg.on('click', (e) => { if (!e.target.closest('g') && cap) cap.textContent = blank; });
     mountZoom(svg, root, nodes, document.getElementById(cfg.fit))();
   }
-  lineageGraph({ data: 'tb-data', svg: 'tb-svg', fit: 'tb-fit', cap: 'tb-cap', y: 'year' });
-  lineageGraph({ data: 'zh-data', svg: 'zh-svg', fit: 'zh-fit', cap: 'zh-cap', y: 'rank' });
-  lineageGraph({ data: 'theravada-data', svg: 'theravada-svg', fit: 'theravada-fit', cap: 'theravada-cap', y: 'year' });
-  lineageGraph({ data: 'sinosphere-data', svg: 'sinosphere-svg', fit: 'sinosphere-fit', cap: 'sinosphere-cap', y: 'year' });
-  lineageGraph({ data: 'silkroad-data', svg: 'silkroad-svg', fit: 'silkroad-fit', cap: 'silkroad-cap', y: 'year' });
-  lineageGraph({ data: 'sanskrit-data', svg: 'sanskrit-svg', fit: 'sanskrit-fit', cap: 'sanskrit-cap', y: 'year' });
+  lineageGraph({ data: 'tb-data', svg: 'tb-svg', fit: 'tb-fit', cap: 'tb-cap', y: 'year', theme: THEMES.tibetan });
+  lineageGraph({ data: 'zh-data', svg: 'zh-svg', fit: 'zh-fit', cap: 'zh-cap', y: 'rank', theme: THEMES.chinese });
+  lineageGraph({ data: 'theravada-data', svg: 'theravada-svg', fit: 'theravada-fit', cap: 'theravada-cap', y: 'year', theme: THEMES.theravada });
+  lineageGraph({ data: 'sinosphere-data', svg: 'sinosphere-svg', fit: 'sinosphere-fit', cap: 'sinosphere-cap', y: 'year', theme: THEMES.sinosphere });
+  lineageGraph({ data: 'silkroad-data', svg: 'silkroad-svg', fit: 'silkroad-fit', cap: 'silkroad-cap', y: 'year', theme: THEMES.silkroad });
+  lineageGraph({ data: 'sanskrit-data', svg: 'sanskrit-svg', fit: 'sanskrit-fit', cap: 'sanskrit-cap', y: 'year', theme: THEMES.sanskrit });
 </script>
