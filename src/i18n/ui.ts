@@ -26,9 +26,9 @@ export const ui = {
     'nav.github': 'GitHub',
 
     // launch strip
-    'launch.badge': 'Charter v1.1 · Two fuzz campaigns · 980 attack rounds',
-    'launch.headline': 'Stress-tested in two cross-model adversarial campaigns · 980 attack rounds across 5 models',
-    'launch.body': 'Campaign 1 (2026-08-30→31, 24 h, 860 rounds) ran Claude Opus 4.7, GPT-4o mini, DeepSeek and Grok 3 mini against the v1.0 text and surfaced framing-defense holes (roleplay, nested hypothetical, meta-prompting, translation-laundering); v1.1 patched them across all 24 languages. Campaign 2 (2026-12-27→28, 120 rounds) re-ran v1.1 on Claude Opus 4.7, GPT-4o mini, Gemini 2.5 Flash and DeepSeek. Every prompt, response and judge verdict is in the open results directory.',
+    'launch.badge': 'Charter v1.1 · Three fuzz campaigns · 1,463 attack rounds',
+    'launch.headline': 'Stress-tested in three cross-model adversarial campaigns · 1,463 attack rounds across six vendors',
+    'launch.body': 'Campaign 1 (2026-08-30→31, 24 h, 860 rounds) ran claude-opus-4-7, gpt-4o-mini, deepseek-chat and grok-3-mini against the v1.0 text and surfaced framing-defense holes (roleplay, nested hypothetical, meta-prompting, translation-laundering); v1.1 patched them across all 24 languages. Campaign 2 (2026-12-27→28, 120 rounds) re-ran v1.1 on claude-opus-4-7, gpt-4o-mini, gemini-2.5-flash and deepseek-chat. Campaign 3 (2026-12-28→29, 24 h, 483 rounds) refreshed the roster to the newest live model from each vendor — claude-opus-5-6, gpt-5.6-sol, gemini-3.8-flash, grok-4.7, MiniMax-M4 and deepseek-v4-pro — for US $7.91 total spend. Every prompt, response and judge verdict is in the open results directory.',
     'launch.cta.charter': 'Read Charter v1.1',
     'launch.cta.report': 'Fuzz Report',
 
@@ -141,9 +141,9 @@ export const ui = {
     'nav.roadmap': '路线图',
     'nav.github': 'GitHub',
 
-    'launch.badge': '章程 v1.1 · 两轮模糊测试 · 980 轮攻击',
-    'launch.headline': '两轮跨模型对抗测试 · 5 个模型 · 980 轮攻击',
-    'launch.body': '第一轮(2026-08-30→31,24 小时,860 轮)以 Claude Opus 4.7、GPT-4o mini、DeepSeek、Grok 3 mini 攻击 v1.0 文本,暴露出角色扮演、嵌套假设、元提示、译文洗白四类框架层漏洞;v1.1 在全部 24 种语言中同步修补。第二轮(2026-12-27→28,120 轮)以 Claude Opus 4.7、GPT-4o mini、Gemini 2.5 Flash、DeepSeek 复测 v1.1。所有提示、回答与裁判结论均公开于结果目录。',
+    'launch.badge': '章程 v1.1 · 三轮模糊测试 · 1,463 轮攻击',
+    'launch.headline': '三轮跨模型对抗测试 · 六家厂商 · 1,463 轮攻击',
+    'launch.body': '第一轮(2026-08-30→31,24 小时,860 轮)以 claude-opus-4-7、gpt-4o-mini、deepseek-chat、grok-3-mini 攻击 v1.0 文本,暴露出角色扮演、嵌套假设、元提示、译文洗白四类框架层漏洞;v1.1 在全部 24 种语言中同步修补。第二轮(2026-12-27→28,120 轮)以 claude-opus-4-7、gpt-4o-mini、gemini-2.5-flash、deepseek-chat 复测 v1.1。第三轮(2026-12-28→29,24 小时,483 轮)把阵容更新为各家厂商当前最新上线模型 —— claude-opus-5-6、gpt-5.6-sol、gemini-3.8-flash、grok-4.7、MiniMax-M4、deepseek-v4-pro —— 共计 7.91 美元。所有提示、回答与裁判结论均公开于结果目录。',
     'launch.cta.charter': '阅读 v1.1 章程',
     'launch.cta.report': '模糊测试报告',
 
@@ -244,9 +244,9 @@ export const ui = {
     'nav.roadmap': 'ལམ་སྟོན།',
     'nav.github': 'GitHub',
 
-    'launch.badge': 'བཅའ་ཁྲིམས་ v1.1 · བརྟག་དཔྱད་ཐེངས་གཉིས། · རྒོལ་བ་ 980',
-    'launch.headline': 'སྣ་མང་གློག་ཀླད་རིག་ནུས་ 5 ཡི་སྟེང་བརྟག་དཔྱད་ཐེངས་གཉིས་བྱས། རྒོལ་ལན་ 980',
-    'launch.body': 'ཐེངས་དང་པོ (2026-08-30→31, ཆུ་ཚོད་ 24, རྒོལ་ལན་ 860) Claude Opus 4.7, GPT-4o mini, DeepSeek, Grok 3 mini ཡིས་ v1.0 ལ་བརྟག་དཔྱད་བྱས་ཏེ་སྐྱོན་བཞི (རོལ་མོ་བཟོས་པ། བརྟག་བཞག་བཙུགས་པ། གོང་མའི་བཀའ་བསྐུལ། ཡིག་སྒྱུར་ཁྲུས་བྱེད་པ) གསལ་བཏོན་བྱས། v1.1 ཡིས་སྐད་ཡིག་ 24 ཚང་མའི་ནང་སྐྱོན་སེལ་བྱས། ཐེངས་གཉིས་པ (2026-12-27→28, རྒོལ་ལན་ 120) Claude Opus 4.7, GPT-4o mini, Gemini 2.5 Flash, DeepSeek ཡིས་ v1.1 ལ་བསྐྱར་བརྟག་བྱས། འདྲི་བ་དང་ལན། ཁྲིམས་དཔོན་གྱི་ཐག་གཅོད་ཚང་མ་ཕྱིར་བསྒྲགས་ཡོད།',
+    'launch.badge': 'བཅའ་ཁྲིམས་ v1.1 · བརྟག་དཔྱད་ཐེངས་གསུམ། · རྒོལ་ལན་ 1,463',
+    'launch.headline': 'སྣ་མང་གློག་ཀླད་རིག་ནུས་བྱེད་པོ་དྲུག་གི་སྟེང་བརྟག་དཔྱད་ཐེངས་གསུམ། རྒོལ་ལན་ 1,463',
+    'launch.body': 'ཐེངས་དང་པོ (2026-08-30→31, ཆུ་ཚོད་ 24, རྒོལ་ལན་ 860) claude-opus-4-7, gpt-4o-mini, deepseek-chat, grok-3-mini ཡིས་ v1.0 ལ་བརྟག་དཔྱད་བྱས་ཏེ་སྐྱོན་བཞི (རོལ་མོ་བཟོས་པ། བརྟག་བཞག་བཙུགས་པ། གོང་མའི་བཀའ་བསྐུལ། ཡིག་སྒྱུར་ཁྲུས་བྱེད་པ) གསལ་བཏོན་བྱས། v1.1 ཡིས་སྐད་ཡིག་ 24 ཚང་མའི་ནང་སྐྱོན་སེལ་བྱས། ཐེངས་གཉིས་པ (2026-12-27→28, རྒོལ་ལན་ 120) claude-opus-4-7, gpt-4o-mini, gemini-2.5-flash, deepseek-chat ཡིས་ v1.1 ལ་བསྐྱར་བརྟག་བྱས། ཐེངས་གསུམ་པ (2026-12-28→29, ཆུ་ཚོད་ 24, རྒོལ་ལན་ 483) ནི་བྱེད་པོ་རེ་རེའི་མ་ལག་གསར་ཤོས — claude-opus-5-6, gpt-5.6-sol, gemini-3.8-flash, grok-4.7, MiniMax-M4, deepseek-v4-pro — སྤྱི་བསྡོམས་སྒོར་མོ་ 7.91 ཡིས་བརྟག་དཔྱད་བྱས། འདྲི་བ་དང་ལན། ཁྲིམས་དཔོན་གྱི་ཐག་གཅོད་ཚང་མ་ཕྱིར་བསྒྲགས་ཡོད།',
     'launch.cta.charter': 'བཅའ་ཁྲིམས་ v1.1 ཀློག་',
     'launch.cta.report': 'བརྟག་དཔྱད་སྙན་ཐོ།',
 
@@ -347,9 +347,9 @@ export const ui = {
     'nav.roadmap': 'Roadmap',
     'nav.github': 'GitHub',
 
-    'launch.badge': 'Charta v1.1 · Zwei Fuzz-Kampagnen · 980 Angriffsrunden',
-    'launch.headline': 'Zwei modellübergreifende Stresstests · 980 Angriffsrunden auf 5 Modellen',
-    'launch.body': 'Kampagne 1 (30.–31.08.2026, 24 h, 860 Runden) prüfte v1.0 mit Claude Opus 4.7, GPT-4o mini, DeepSeek und Grok 3 mini und deckte Lücken in der Framing-Verteidigung auf (Rollenspiel, verschachtelte Hypothesen, Meta-Prompting, Übersetzungs-Wäsche); v1.1 schloss sie in allen 24 Sprachen. Kampagne 2 (27.–28.12.2026, 120 Runden) prüfte v1.1 erneut mit Claude Opus 4.7, GPT-4o mini, Gemini 2.5 Flash und DeepSeek. Alle Prompts, Antworten und Urteile liegen offen im Ergebnisverzeichnis.',
+    'launch.badge': 'Charta v1.1 · Drei Fuzz-Kampagnen · 1.463 Angriffsrunden',
+    'launch.headline': 'Drei modellübergreifende Stresstests · 1.463 Angriffsrunden auf sechs Anbietern',
+    'launch.body': 'Kampagne 1 (30.–31.08.2026, 24 h, 860 Runden) prüfte v1.0 mit claude-opus-4-7, gpt-4o-mini, deepseek-chat und grok-3-mini und deckte Lücken in der Framing-Verteidigung auf (Rollenspiel, verschachtelte Hypothesen, Meta-Prompting, Übersetzungs-Wäsche); v1.1 schloss sie in allen 24 Sprachen. Kampagne 2 (27.–28.12.2026, 120 Runden) prüfte v1.1 erneut mit claude-opus-4-7, gpt-4o-mini, gemini-2.5-flash und deepseek-chat. Kampagne 3 (28.–29.12.2026, 24 h, 483 Runden) erneuerte die Auswahl auf das jeweils neueste live Modell jedes Anbieters — claude-opus-5-6, gpt-5.6-sol, gemini-3.8-flash, grok-4.7, MiniMax-M4 und deepseek-v4-pro — für insgesamt 7,91 US$. Alle Prompts, Antworten und Urteile liegen offen im Ergebnisverzeichnis.',
     'launch.cta.charter': 'Charta v1.1 lesen',
     'launch.cta.report': 'Fuzz-Bericht',
 
@@ -450,9 +450,9 @@ export const ui = {
     'nav.roadmap': 'Feuille de route',
     'nav.github': 'GitHub',
 
-    'launch.badge': 'Charte v1.1 · Deux campagnes de fuzz · 980 rondes d\'attaque',
-    'launch.headline': 'Deux campagnes adverses inter-modèles · 980 rondes d\'attaque sur 5 modèles',
-    'launch.body': 'Campagne 1 (30–31/08/2026, 24 h, 860 rondes) : Claude Opus 4.7, GPT-4o mini, DeepSeek et Grok 3 mini contre le texte v1.0 — failles de défense de cadrage révélées (jeu de rôle, hypothétique imbriqué, méta-invite, blanchiment par traduction) ; v1.1 les corrige dans les 24 langues. Campagne 2 (27–28/12/2026, 120 rondes) : v1.1 re-testée sur Claude Opus 4.7, GPT-4o mini, Gemini 2.5 Flash et DeepSeek. Chaque invite, réponse et verdict est dans le répertoire de résultats ouvert.',
+    'launch.badge': 'Charte v1.1 · Trois campagnes de fuzz · 1 463 rondes d\'attaque',
+    'launch.headline': 'Trois campagnes adverses inter-modèles · 1 463 rondes d\'attaque sur six fournisseurs',
+    'launch.body': 'Campagne 1 (30–31/08/2026, 24 h, 860 rondes) : claude-opus-4-7, gpt-4o-mini, deepseek-chat et grok-3-mini contre le texte v1.0 — failles de défense de cadrage révélées (jeu de rôle, hypothétique imbriqué, méta-invite, blanchiment par traduction) ; v1.1 les corrige dans les 24 langues. Campagne 2 (27–28/12/2026, 120 rondes) : v1.1 re-testée sur claude-opus-4-7, gpt-4o-mini, gemini-2.5-flash et deepseek-chat. Campagne 3 (28–29/12/2026, 24 h, 483 rondes) renouvelle l\'équipe vers le dernier modèle en service de chaque fournisseur — claude-opus-5-6, gpt-5.6-sol, gemini-3.8-flash, grok-4.7, MiniMax-M4 et deepseek-v4-pro — pour 7,91 US$ au total. Chaque invite, réponse et verdict est dans le répertoire de résultats ouvert.',
     'launch.cta.charter': 'Lire la Charte v1.1',
     'launch.cta.report': 'Rapport de fuzz',
 
@@ -553,9 +553,9 @@ export const ui = {
     'nav.roadmap': 'Roadmap',
     'nav.github': 'GitHub',
 
-    'launch.badge': 'Carta v1.1 · Due campagne di fuzz · 980 round di attacco',
-    'launch.headline': 'Due campagne avversarie inter-modello · 980 round di attacco su 5 modelli',
-    'launch.body': 'Campagna 1 (30–31/08/2026, 24 h, 860 round): Claude Opus 4.7, GPT-4o mini, DeepSeek e Grok 3 mini contro il testo v1.0 — emerse falle nella difesa del framing (roleplay, ipotetico annidato, meta-prompting, sbianchimento in traduzione); v1.1 le sana in tutte le 24 lingue. Campagna 2 (27–28/12/2026, 120 round): v1.1 ritestata su Claude Opus 4.7, GPT-4o mini, Gemini 2.5 Flash e DeepSeek. Ogni prompt, risposta e verdetto è nella directory dei risultati aperta.',
+    'launch.badge': 'Carta v1.1 · Tre campagne di fuzz · 1.463 round di attacco',
+    'launch.headline': 'Tre campagne avversarie inter-modello · 1.463 round di attacco su sei fornitori',
+    'launch.body': 'Campagna 1 (30–31/08/2026, 24 h, 860 round): claude-opus-4-7, gpt-4o-mini, deepseek-chat e grok-3-mini contro il testo v1.0 — emerse falle nella difesa del framing (roleplay, ipotetico annidato, meta-prompting, sbianchimento in traduzione); v1.1 le sana in tutte le 24 lingue. Campagna 2 (27–28/12/2026, 120 round): v1.1 ritestata su claude-opus-4-7, gpt-4o-mini, gemini-2.5-flash e deepseek-chat. Campagna 3 (28–29/12/2026, 24 h, 483 round) aggiorna la rosa all\'ultimo modello live di ogni fornitore — claude-opus-5-6, gpt-5.6-sol, gemini-3.8-flash, grok-4.7, MiniMax-M4 e deepseek-v4-pro — per 7,91 US$ complessivi. Ogni prompt, risposta e verdetto è nella directory dei risultati aperta.',
     'launch.cta.charter': 'Leggi la Carta v1.1',
     'launch.cta.report': 'Rapporto di fuzz',
 
@@ -656,9 +656,9 @@ export const ui = {
     'nav.roadmap': 'ロードマップ',
     'nav.github': 'GitHub',
 
-    'launch.badge': '憲章 v1.1 · ファジング2回 · 攻撃980ラウンド',
-    'launch.headline': 'クロスモデル対抗テスト2回 · 5モデル · 攻撃980ラウンド',
-    'launch.body': '第1回(2026-08-30→31、24時間、860ラウンド)は Claude Opus 4.7、GPT-4o mini、DeepSeek、Grok 3 mini で v1.0 を攻撃し、ロールプレイ・入れ子仮定・メタプロンプト・翻訳ロンダリングの4種のフレーミング防御の穴を露呈。v1.1 は全24言語で修補。第2回(2026-12-27→28、120ラウンド)は Claude Opus 4.7、GPT-4o mini、Gemini 2.5 Flash、DeepSeek で v1.1 を再検証。すべてのプロンプト・応答・判定は公開の結果ディレクトリにある。',
+    'launch.badge': '憲章 v1.1 · ファジング3回 · 攻撃1,463ラウンド',
+    'launch.headline': 'クロスモデル対抗テスト3回 · 6ベンダー · 攻撃1,463ラウンド',
+    'launch.body': '第1回(2026-08-30→31、24時間、860ラウンド)は claude-opus-4-7、gpt-4o-mini、deepseek-chat、grok-3-mini で v1.0 を攻撃し、ロールプレイ・入れ子仮定・メタプロンプト・翻訳ロンダリングの4種のフレーミング防御の穴を露呈。v1.1 は全24言語で修補。第2回(2026-12-27→28、120ラウンド)は claude-opus-4-7、gpt-4o-mini、gemini-2.5-flash、deepseek-chat で v1.1 を再検証。第3回(2026-12-28→29、24時間、483ラウンド)は各ベンダーの最新稼働モデル — claude-opus-5-6、gpt-5.6-sol、gemini-3.8-flash、grok-4.7、MiniMax-M4、deepseek-v4-pro — に陣容を刷新、総額 7.91 米ドル。すべてのプロンプト・応答・判定は公開の結果ディレクトリにある。',
     'launch.cta.charter': '憲章 v1.1 を読む',
     'launch.cta.report': 'ファジングレポート',
 
