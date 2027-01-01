@@ -58,7 +58,7 @@
       var saved = window.localStorage.getItem('tbl-atlas-lang');
       if (saved && LANGS.indexOf(saved) >= 0) return saved;
     } catch (e) { /* storage may be unavailable */ }
-    return /^bo\b/i.test(navigator.language || '') ? 'bo' : 'zh';
+    return 'bo'; /* default Tibetan (Pan 2027-01-01); saved choice above still wins */
   }
 
   /* Web Mercator on a 1000-unit square. */
